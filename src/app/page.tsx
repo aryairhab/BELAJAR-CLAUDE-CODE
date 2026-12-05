@@ -41,7 +41,7 @@ const renterSteps = [
 const trust = [
   { t: "Tindak lanjut oleh manusia", d: "Staf kami menghubungi Anda lewat WhatsApp untuk mengonfirmasi detail. Tidak ada otomatisasi WhatsApp yang diklaim." },
   { t: "Kebijakan menyusul", d: "Deposit, pembatalan, denda, biaya antar, dan komisi belum ditetapkan. Semuanya dikonfirmasi sebelum Anda menyetujui apa pun." },
-  { t: "Aturan yang sudah tegas", d: "Tidak ada pembayaran saat permintaan dikirim. Bayar hanya setelah pengantaran, inspeksi, dan persetujuan. Aset pemilik tidak diambil atau ditayangkan sebelum inspeksi fisik dan perjanjian." },
+  { t: "Aturan yang sudah tegas", d: "Tidak ada pembayaran saat permintaan dikirim. Bayar hanya setelah pengantaran, inspeksi, dan persetujuan. Barang pemilik tidak diambil atau ditayangkan sebelum inspeksi fisik dan perjanjian." },
 ];
 
 export default function HomePage() {
@@ -67,8 +67,8 @@ export default function HomePage() {
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <LinkButton href="/sewa" arrow>Jelajahi Produk</LinkButton>
-                <Link href="/titip-aset" className="btn border border-white/25 bg-white/[0.08] text-white backdrop-blur-md hover:bg-white/[0.16]">
-                  Titipkan Aset Anda <ArrowRight width={18} height={18} />
+                <Link href="/titip-barang" className="btn border border-white/25 bg-white/[0.08] text-white backdrop-blur-md hover:bg-white/[0.16]">
+                  Titipkan Barang Anda <ArrowRight width={18} height={18} />
                 </Link>
               </div>
             </div>
@@ -189,7 +189,7 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <div className="mt-12"><LinkButton href="/cara-kerja" variant="outline">Lihat alur lengkap penyewa &amp; pemilik aset</LinkButton></div>
+          <div className="mt-12"><LinkButton href="/cara-kerja" variant="outline">Lihat alur lengkap penyewa &amp; pemilik barang</LinkButton></div>
         </div>
       </section>
 
@@ -221,25 +221,25 @@ export default function HomePage() {
             <h2 id="pemilik" className="h-section">Ada furnitur atau peralatan yang tak terpakai? <span className="text-orange">Biar kami bantu.</span></h2>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/75">
               Titipkan ke kami, lalu kami bantu menyewakannya (<strong>Titip Sewa</strong>) atau menjualkannya (<strong>Titip Jual</strong>).
-              Kami lihat dan periksa asetnya langsung bersama Anda, dan baru menjemputnya setelah semuanya disepakati.
+              Kami lihat dan periksa barangnya langsung bersama Anda, dan baru menjemputnya setelah semuanya disepakati.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <LinkButton href="/titip-aset" arrow>Titipkan Aset</LinkButton>
+              <LinkButton href="/titip-barang" arrow>Titipkan Barang</LinkButton>
               <LinkButton href="/cara-kerja#pemilik" variant="outline">Pelajari prosesnya</LinkButton>
             </div>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-5">
             <ul className="divide-y divide-white/20 rounded-[24px] border border-white/20 bg-white/[0.06] backdrop-blur-xl">
               {[
-                { t: "Titip Sewa", d: "Aset tetap milik Anda dan kami sewakan. Pembagian hasil sewa kita sepakati bersama." },
-                { t: "Titip Jual", d: "Kami bantu menjualkan aset Anda. Komisi dan syarat penjualan kita sepakati bersama." },
+                { t: "Titip Sewa", d: "Barang tetap milik Anda dan kami sewakan. Pembagian hasil sewa kita sepakati bersama." },
+                { t: "Titip Jual", d: "Kami bantu menjualkan barang Anda. Komisi dan syarat penjualan kita sepakati bersama." },
               ].map((x) => (
                 <li key={x.t} className="p-6">
                   <h3 className="text-[22px] font-bold tracking-tight">{x.t}</h3>
                   <p className="mt-1.5 text-[14.5px] text-white/70">{x.d}</p>
                 </li>
               ))}
-              <li className="p-6 text-[14.5px]"><strong className="text-orange">Penting:</strong> mengirim formulir bukan berarti aset diterima. Inspeksi fisik dan perjanjian wajib sebelum aset diambil atau ditayangkan.</li>
+              <li className="p-6 text-[14.5px]"><strong className="text-orange">Penting:</strong> mengirim formulir bukan berarti barang diterima. Inspeksi fisik dan perjanjian wajib sebelum barang diambil atau ditayangkan.</li>
             </ul>
           </Reveal>
         </div>

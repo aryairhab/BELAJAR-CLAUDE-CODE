@@ -105,20 +105,20 @@ export function assetActions(s: AssetState): Action[] {
     });
     if (v === "needs_repair") a.push({ id: "v_reschedule", label: "Jadwalkan ulang inspeksi", set: { verificationStatus: "inspection_scheduled" }, tone: "neutral" });
   }
-  if (!terminal && v !== "approved") a.push({ id: "v_reject", label: "Tolak aset", set: { verificationStatus: "rejected" }, requiresNote: true, tone: "danger" });
+  if (!terminal && v !== "approved") a.push({ id: "v_reject", label: "Tolak barang", set: { verificationStatus: "rejected" }, requiresNote: true, tone: "danger" });
 
   // Downstream tracks are locked until inspection passes. This enforces:
   // no agreement before inspection, no pickup before agreement, no listing before pickup.
   if (v === "approved") {
-    if (s.agreementStatus === "not_started") a.push({ id: "a_pending", label: "Mulai perjanjian aset", set: { agreementStatus: "pending" }, tone: "primary" });
+    if (s.agreementStatus === "not_started") a.push({ id: "a_pending", label: "Mulai perjanjian barang", set: { agreementStatus: "pending" }, tone: "primary" });
     if (s.agreementStatus === "pending") a.push({ id: "a_signed", label: "Catat perjanjian ditandatangani", set: { agreementStatus: "signed" }, requiresNote: true, tone: "primary", hint: "Catat ringkasan syarat yang disepakati. Jangan memakai angka komisi yang belum disetujui." });
   }
   if (v === "approved" && s.agreementStatus === "signed") {
-    if (s.pickupStatus === "not_scheduled") a.push({ id: "p_sched", label: "Jadwalkan pengambilan aset", set: { pickupStatus: "scheduled" }, tone: "primary" });
-    if (s.pickupStatus === "scheduled") a.push({ id: "p_collected", label: "Aset sudah diambil", set: { pickupStatus: "collected" }, tone: "primary" });
+    if (s.pickupStatus === "not_scheduled") a.push({ id: "p_sched", label: "Jadwalkan pengambilan barang", set: { pickupStatus: "scheduled" }, tone: "primary" });
+    if (s.pickupStatus === "scheduled") a.push({ id: "p_collected", label: "Barang sudah diambil", set: { pickupStatus: "collected" }, tone: "primary" });
   }
   if (v === "approved" && s.agreementStatus === "signed" && s.pickupStatus === "collected") {
-    if (s.listingStatus === "not_listed" || s.listingStatus === "withdrawn") a.push({ id: "l_draft", label: "Buat draf listing katalog", set: { listingStatus: "draft" }, tone: "primary", hint: "Siapkan (bersihkan, periksa) aset dulu. Publikasi hanya setelah detail, kondisi, harga, dan ketersediaan terverifikasi." });
+    if (s.listingStatus === "not_listed" || s.listingStatus === "withdrawn") a.push({ id: "l_draft", label: "Buat draf listing katalog", set: { listingStatus: "draft" }, tone: "primary", hint: "Siapkan (bersihkan, periksa) barang dulu. Publikasi hanya setelah detail, kondisi, harga, dan ketersediaan terverifikasi." });
     if (s.listingStatus === "draft") a.push({ id: "l_publish", label: "Tayangkan di katalog", set: { listingStatus: "published" }, requiresNote: true, tone: "primary", hint: "Catat bahwa detail, kondisi, harga, dan ketersediaan sudah diverifikasi." });
     if (s.listingStatus === "published") a.push({ id: "l_withdraw", label: "Tarik dari katalog", set: { listingStatus: "withdrawn" }, requiresNote: true, tone: "neutral" });
   }

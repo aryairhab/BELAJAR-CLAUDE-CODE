@@ -158,7 +158,7 @@ server-side authorization and RLS.
 **Language:** Indonesian UI (assumption, see `docs/ASSUMPTIONS.md`).
 
 **Layout of `src/`:**
-- `app/` routes: `/`, `/sewa`, `/sewa/[slug]`, `/permintaan-sewa`, `/permintaan-sewa/berhasil`, `/titip-aset`, `/cara-kerja`, `/bantuan`, `/admin/*` (protected), `/api/rental-requests`, `/api/asset-submissions`.
+- `app/` routes: `/`, `/sewa`, `/sewa/[slug]`, `/permintaan-sewa`, `/permintaan-sewa/berhasil`, `/titip-barang`, `/cara-kerja`, `/bantuan`, `/admin/*` (protected), `/api/rental-requests`, `/api/asset-submissions`.
 - `lib/catalog.ts` demo catalogue (all `isDemo: true`), business-type recommendations. `lib/catalog-filter.ts` pure filter/sort. `lib/validation.ts` shared zod schemas (client + server). `lib/workflow.ts` rental/asset state machines (enforces payment gate and owner-journey order; covered by `tests/`).
 - `lib/store/` persistence: `supabase.ts` (unverified against a live project), `local.ts` (dev/demo file `.data/` or memory). `index.ts` picks Supabase only if env is set.
 - `lib/admin-auth.ts` interim admin gate (access code → signed HttpOnly cookie). Replace with Supabase Auth + `user_roles` for production.

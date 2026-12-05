@@ -12,7 +12,7 @@ export function SiteFooter() {
           <Logo />
           <p className="mt-4 max-w-md text-[15px] text-on-dark-muted">
             Layanan penyewaan furnitur dan peralatan terintegrasi untuk kebutuhan ruang bisnis F&amp;B,
-            dengan layanan Titip Sewa dan Titip Jual bagi pemilik aset.
+            dengan layanan Titip Sewa dan Titip Jual bagi pemilik barang.
           </p>
           <p className="mt-6 max-w-md rounded-md border border-line px-3 py-2 text-[13px] text-on-dark-muted">
             Situs ini berisi <strong className="text-obsidian">konten demo</strong>: produk, harga, ketersediaan, dan kondisi

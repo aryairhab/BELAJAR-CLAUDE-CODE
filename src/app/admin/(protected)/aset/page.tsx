@@ -8,15 +8,15 @@ export default async function AssetList() {
   const assets = await (await getStore()).listAssets();
   return (
     <>
-      <h1 className="text-[32px]">Aset titipan</h1>
+      <h1 className="text-[32px]">Barang titipan</h1>
       {assets.length === 0 ? (
-        <p className="card mt-8 p-8 text-muted">Belum ada pengajuan aset.</p>
+        <p className="card mt-8 p-8 text-muted">Belum ada pengajuan barang.</p>
       ) : (
         <div className="card mt-8 overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-[14.5px]">
-            <caption className="sr-only">Daftar pengajuan aset</caption>
+            <caption className="sr-only">Daftar pengajuan barang</caption>
             <thead className="border-b border-line bg-sand/50 text-[13px] uppercase tracking-wider text-muted">
-              <tr><th className="p-4">Kode</th><th className="p-4">Aset</th><th className="p-4">Pemilik</th><th className="p-4">Layanan</th><th className="p-4">Verifikasi</th><th className="p-4">Masuk</th></tr>
+              <tr><th className="p-4">Kode</th><th className="p-4">Barang</th><th className="p-4">Pemilik</th><th className="p-4">Layanan</th><th className="p-4">Verifikasi</th><th className="p-4">Masuk</th></tr>
             </thead>
             <tbody className="divide-y divide-line">
               {assets.map((a) => (

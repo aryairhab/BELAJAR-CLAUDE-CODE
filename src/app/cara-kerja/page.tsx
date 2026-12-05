@@ -3,7 +3,7 @@ import { LinkButton } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Cara Kerja",
-  description: "Alur penyewa dan pemilik aset di FURNISHARE, dari permintaan hingga transaksi.",
+  description: "Alur penyewa dan pemilik barang di FURNISHARE, dari permintaan hingga transaksi.",
 };
 
 const renter = [
@@ -21,14 +21,14 @@ const renter = [
 ];
 
 const owner = [
-  ["Registrasi aset", "Daftarkan furnitur/peralatan lewat situs, unggah foto dan informasi produk."],
+  ["Registrasi barang", "Daftarkan furnitur/peralatan lewat situs, unggah foto dan informasi produk."],
   ["Verifikasi awal", "FURNISHARE meninjau informasi dan foto yang dikirim."],
   ["Persetujuan awal", "Jika memenuhi kriteria awal, FURNISHARE menghubungi pemilik lewat WhatsApp. Ini belum penerimaan final."],
   ["Inspeksi akhir", "Inspeksi fisik atas kondisi, fungsi, kelengkapan, dan kesesuaian. Layak: lanjut ke perjanjian. Perlu perbaikan: dibahas dan butuh persetujuan pemilik. Tidak layak: ditolak."],
-  ["Perjanjian aset", "Menyepakati Titip Sewa atau Titip Jual, harga, bagi hasil/komisi, perawatan, penyimpanan, serta syarat pengembalian atau penjualan."],
-  ["Pengambilan aset", "Hanya untuk aset yang sudah lolos inspeksi dan disepakati."],
-  ["Persiapan aset", "Dibersihkan, diperiksa, dan disiapkan."],
-  ["Penayangan produk", "Aset ditayangkan di katalog FURNISHARE setelah detail terverifikasi."],
+  ["Perjanjian barang", "Menyepakati Titip Sewa atau Titip Jual, harga, bagi hasil/komisi, perawatan, penyimpanan, serta syarat pengembalian atau penjualan."],
+  ["Pengambilan barang", "Hanya untuk barang yang sudah lolos inspeksi dan disepakati."],
+  ["Persiapan barang", "Dibersihkan, diperiksa, dan disiapkan."],
+  ["Penayangan produk", "Barang ditayangkan di katalog FURNISHARE setelah detail terverifikasi."],
   ["Transaksi & penyelesaian", "Saat disewa atau terjual, pemilik menerima bagiannya sesuai perjanjian."],
 ];
 
@@ -53,10 +53,10 @@ export default function HowItWorksPage() {
         <div className="container-site py-14 lg:py-20">
           <p className="eyebrow mb-3">Cara kerja</p>
           <h1 className="max-w-3xl text-[38px] sm:text-[52px]">Dua alur, satu platform</h1>
-          <p className="mt-5 max-w-2xl text-[17px] text-muted">Penyewa memperoleh peralatan tanpa investasi besar. Pemilik aset memanfaatkan aset yang menganggur. Kedua alur punya pemeriksaan yang jelas sebelum uang atau aset berpindah.</p>
+          <p className="mt-5 max-w-2xl text-[17px] text-muted">Penyewa memperoleh peralatan tanpa investasi besar. Pemilik barang memanfaatkan barang yang menganggur. Kedua alur punya pemeriksaan yang jelas sebelum uang atau barang berpindah.</p>
           <nav aria-label="Lompat ke alur" className="mt-8 flex flex-wrap gap-3">
             <a className="btn btn-outline btn-sm" href="#penyewa">Alur penyewa</a>
-            <a className="btn btn-outline btn-sm" href="#pemilik">Alur pemilik aset</a>
+            <a className="btn btn-outline btn-sm" href="#pemilik">Alur pemilik barang</a>
           </nav>
         </div>
       </section>
@@ -71,11 +71,11 @@ export default function HowItWorksPage() {
         </section>
 
         <section id="pemilik" aria-labelledby="h-pemilik" className="scroll-mt-24">
-          <p className="eyebrow mb-2">Untuk pemilik aset</p>
+          <p className="eyebrow mb-2">Untuk pemilik barang</p>
           <h2 id="h-pemilik" className="text-[30px]">Dari registrasi hingga penyelesaian</h2>
-          <div className="mt-5 rounded-md bg-orange-tint p-4 text-[14.5px]"><strong>Aturan utama:</strong> aset tidak diambil sebelum inspeksi fisik dan perjanjian. Pengajuan bukan penerimaan.</div>
+          <div className="mt-5 rounded-md bg-orange-tint p-4 text-[14.5px]"><strong>Aturan utama:</strong> barang tidak diambil sebelum inspeksi fisik dan perjanjian. Pengajuan bukan penerimaan.</div>
           <Steps items={owner} />
-          <div className="mt-8 flex gap-3"><LinkButton href="/titip-aset">Titipkan aset</LinkButton></div>
+          <div className="mt-8 flex gap-3"><LinkButton href="/titip-barang">Titipkan barang</LinkButton></div>
         </section>
       </div>
     </>

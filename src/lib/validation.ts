@@ -66,11 +66,11 @@ export const assetSubmissionSchema = z.object({
   ownerName: name("Nama pemilik"),
   email,
   whatsapp,
-  assetName: name("Nama aset"),
-  category: z.enum(categorySlugs, "Mohon pilih kategori aset"),
+  assetName: name("Nama barang"),
+  category: z.enum(categorySlugs, "Mohon pilih kategori barang"),
   brand: z.string().trim().max(80).optional().default(""),
   model: z.string().trim().max(80).optional().default(""),
-  condition: z.enum(conditionOptions.map((c) => c.value) as [string, ...string[]], "Mohon pilih kondisi aset"),
+  condition: z.enum(conditionOptions.map((c) => c.value) as [string, ...string[]], "Mohon pilih kondisi barang"),
   quantity: z.coerce.number("Jumlah harus angka").int("Jumlah harus bilangan bulat").min(1, "Minimal 1 unit").max(500, "Maksimal 500 unit"),
   estimatedValue: z.string().trim().optional().default("")
     .transform((v, ctx) => {
@@ -101,7 +101,7 @@ export function flattenErrors(error: z.ZodError): FieldErrors {
 
 /** Validate photo metadata (type/size/count). Content sniffing happens on the server. */
 export function validatePhotos(files: { name: string; type: string; size: number }[]): string | null {
-  if (files.length < 1) return "Mohon unggah minimal 1 foto aset Anda";
+  if (files.length < 1) return "Mohon unggah minimal 1 foto barang Anda";
   if (files.length > ASSET_PHOTO_MAX) return `Maksimal ${ASSET_PHOTO_MAX} foto`;
   for (const f of files) {
     if (!(ASSET_PHOTO_TYPES as readonly string[]).includes(f.type)) return `${f.name}: hanya JPG, PNG, atau WebP`;

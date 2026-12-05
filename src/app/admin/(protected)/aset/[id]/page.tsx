@@ -21,15 +21,15 @@ export default async function AssetDetail({ params }: { params: Promise<{ id: st
   ];
   return (
     <>
-      <p className="text-[14px]"><Link href="/admin/aset" className="link-underline">← Semua aset</Link></p>
+      <p className="text-[14px]"><Link href="/admin/aset" className="link-underline">← Semua barang</Link></p>
       <h1 className="mt-3 font-mono text-[28px]">{a.code}</h1>
       <ul className="mt-4 grid gap-3 sm:grid-cols-4">
         {tracks.map(([k, v]) => <li key={k} className="card p-4"><p className="text-[12.5px] font-semibold uppercase tracking-wider text-muted">{k}</p><p className="mt-1 font-semibold">{v}</p></li>)}
       </ul>
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-8">
-          <section className="card p-6" aria-labelledby="aset">
-            <h2 id="aset" className="text-[20px]">{a.assetName}</h2>
+          <section className="card p-6" aria-labelledby="barang">
+            <h2 id="barang" className="text-[20px]">{a.assetName}</h2>
             <dl className="mt-4 grid gap-3 text-[15px] sm:grid-cols-2">
               <div><dt className="text-muted">Kategori</dt><dd className="font-semibold">{getCategory(a.category)?.name}</dd></div>
               <div><dt className="text-muted">Layanan</dt><dd className="font-semibold">{a.preferredService === "titip_sewa" ? "Titip Sewa" : "Titip Jual"}</dd></div>
@@ -61,7 +61,7 @@ export default async function AssetDetail({ params }: { params: Promise<{ id: st
             <h2 id="riwayat" className="text-[20px]">Riwayat</h2>
             <ol className="mt-4 space-y-3 border-l-2 border-line pl-5">
               {[...a.log].reverse().map((l, i) => (
-                <li key={i} className="text-[14.5px]"><p className="font-semibold">{l.action === "submitted" ? "Aset diajukan" : l.action}</p><p className="text-muted">{formatDate(l.at)} · {l.actor}</p>{l.note && <p className="mt-1">{l.note}</p>}</li>
+                <li key={i} className="text-[14.5px]"><p className="font-semibold">{l.action === "submitted" ? "Barang diajukan" : l.action}</p><p className="text-muted">{formatDate(l.at)} · {l.actor}</p>{l.note && <p className="mt-1">{l.note}</p>}</li>
               ))}
             </ol>
           </section>

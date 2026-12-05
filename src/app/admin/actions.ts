@@ -46,7 +46,7 @@ export async function assetAction(_prev: Result | undefined, formData: FormData)
   const note = String(formData.get("note") ?? "").trim().slice(0, 1000);
   const store = await getStore();
   const rec = await store.getAsset(id);
-  if (!rec) return { error: "Aset tidak ditemukan." };
+  if (!rec) return { error: "Barang tidak ditemukan." };
   const res = applyAction(rec as unknown as Record<string, unknown>, assetActions(rec), String(formData.get("action") ?? ""), note);
   if (!res.ok) return { error: res.error };
   const at = new Date().toISOString();

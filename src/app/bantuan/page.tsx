@@ -9,7 +9,7 @@ const faqs = [
   ["Apakah harga di situs ini final?", "Belum. Harga dan ketersediaan yang tampil adalah contoh demo. Harga final, biaya antar, dan pemasangan dikonfirmasi oleh tim kami melalui WhatsApp."],
   ["Apakah paket rekomendasi bersifat tetap?", "Tidak. Rekomendasi per jenis bisnis hanyalah saran. Anda bebas menambah, mengurangi, atau memilih produk lain."],
   ["Apakah deposit, denda keterlambatan, dan kebijakan pembatalan sudah ada?", "Belum ditetapkan. Kebijakan tersebut akan dikonfirmasi dan dipublikasikan sebelum layanan diaktifkan secara penuh."],
-  ["Jika aset saya sudah dikirim lewat formulir, apakah sudah diterima?", "Belum. Setelah verifikasi awal, aset tetap perlu inspeksi fisik dan perjanjian. Aset tidak diambil sebelum keduanya selesai."],
+  ["Jika barang saya sudah dikirim lewat formulir, apakah sudah diterima?", "Belum. Setelah verifikasi awal, barang tetap perlu inspeksi fisik dan perjanjian. Barang tidak diambil sebelum keduanya selesai."],
   ["Apakah ada pembayaran online di situs ini?", "Belum. Pembayaran online tidak terintegrasi. Tindak lanjut pembayaran dilakukan manual setelah inspeksi dan persetujuan."],
 ];
 
@@ -39,9 +39,9 @@ export default function HelpPage() {
                 <a className="btn btn-primary mt-5 w-full" href={wa} target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
               </>
             ) : (
-              <p className="mt-2 text-[15px] text-muted">Nomor WhatsApp resmi belum dikonfigurasi pada situs ini. Untuk saat ini, kirim permintaan sewa atau pengajuan aset, dan staf kami akan menghubungi Anda.</p>
+              <p className="mt-2 text-[15px] text-muted">Nomor WhatsApp resmi belum dikonfigurasi pada situs ini. Untuk saat ini, kirim permintaan sewa atau pengajuan barang, dan staf kami akan menghubungi Anda.</p>
             )}
-            <div className="mt-5 flex flex-col gap-2"><LinkButton href="/sewa" variant="outline">Lihat katalog</LinkButton><LinkButton href="/titip-aset" variant="outline">Titip aset</LinkButton></div>
+            <div className="mt-5 flex flex-col gap-2"><LinkButton href="/sewa" variant="outline">Lihat katalog</LinkButton><LinkButton href="/titip-barang" variant="outline">Titip barang</LinkButton></div>
           </div>
         </aside>
       </div>

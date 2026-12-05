@@ -13,7 +13,7 @@ const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"
 export const metadata: Metadata = {
   title: { default: `${site.name} — Sewa Furnitur & Peralatan F&B`, template: `%s · ${site.name}` },
   description:
-    "Sewa furnitur dan peralatan komersial untuk Coffee Shop, Bakery, Restoran, dan F&B Tenant. Titip Sewa dan Titip Jual untuk pemilik aset.",
+    "Sewa furnitur dan peralatan komersial untuk Coffee Shop, Bakery, Restoran, dan F&B Tenant. Titip Sewa dan Titip Jual untuk pemilik barang.",
 };
 
 export const viewport: Viewport = { themeColor: "#131517", width: "device-width", initialScale: 1 };

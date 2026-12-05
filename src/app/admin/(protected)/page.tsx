@@ -8,7 +8,7 @@ export default async function AdminHome() {
   const newAssets = assets.filter((a) => a.verificationStatus === "submitted").length;
   const cards = [
     { href: "/admin/sewa", t: "Permintaan sewa", n: rentals.length, sub: `${newRentals} baru perlu ditinjau` },
-    { href: "/admin/aset", t: "Aset titipan", n: assets.length, sub: `${newAssets} baru perlu verifikasi awal` },
+    { href: "/admin/aset", t: "Barang titipan", n: assets.length, sub: `${newAssets} baru perlu verifikasi awal` },
   ];
   return (
     <>
@@ -23,7 +23,7 @@ export default async function AdminHome() {
         ))}
       </ul>
       <p className="mt-10 max-w-2xl text-[14.5px] text-muted">
-        Alur admin ini menegakkan aturan: pembayaran hanya setelah inspeksi dan persetujuan penyewa; perjanjian, pengambilan, dan listing aset hanya setelah inspeksi lolos.
+        Alur admin ini menegakkan aturan: pembayaran hanya setelah inspeksi dan persetujuan penyewa; perjanjian, pengambilan, dan listing barang hanya setelah inspeksi lolos.
         Manajemen produk, kategori, dan konten situs belum tersedia (lihat tab Katalog).
       </p>
     </>

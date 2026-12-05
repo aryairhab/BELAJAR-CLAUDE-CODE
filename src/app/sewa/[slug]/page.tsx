@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
               { id: "dimensi", name: "Skema dimensi", node: <DimensionDiagram widthCm={widthCm} depthCm={depthCm} heightCm={heightCm} /> },
             ]}
           />
-          <p className="mt-3 text-[12.5px] text-muted">{hasPhoto(product.slug) ? "Foto contoh (demo), belum tentu unit yang dikirim. Foto unit aktual diberikan setelah aset diverifikasi." : "Gambar adalah ilustrasi demo, bukan foto unit sebenarnya. Foto aktual diberikan setelah aset diverifikasi."}</p>
+          <p className="mt-3 text-[12.5px] text-muted">{hasPhoto(product.slug) ? "Foto contoh (demo), belum tentu unit yang dikirim. Foto unit aktual diberikan setelah barang diverifikasi." : "Gambar adalah ilustrasi demo, bukan foto unit sebenarnya. Foto aktual diberikan setelah barang diverifikasi."}</p>
         </div>
 
         <div className="lg:col-span-5">

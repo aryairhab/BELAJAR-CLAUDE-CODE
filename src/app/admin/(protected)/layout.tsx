@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <span className="mr-3 text-orange">ADMIN</span>
             <Link className="rounded-md px-3 py-2 hover:bg-white/10" href="/admin">Ringkasan</Link>
             <Link className="rounded-md px-3 py-2 hover:bg-white/10" href="/admin/sewa">Permintaan sewa</Link>
-            <Link className="rounded-md px-3 py-2 hover:bg-white/10" href="/admin/aset">Aset titipan</Link>
+            <Link className="rounded-md px-3 py-2 hover:bg-white/10" href="/admin/aset">Barang titipan</Link>
             <Link className="rounded-md px-3 py-2 hover:bg-white/10" href="/admin/katalog">Katalog</Link>
           </nav>
           <form action={logoutAction}><button className="btn btn-outline btn-sm">Keluar</button></form>
