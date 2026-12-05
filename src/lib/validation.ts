@@ -19,10 +19,10 @@ const name = (label: string) =>
 
 const email = z.string().trim().toLowerCase().max(160, "Email terlalu panjang").pipe(z.email("Format email tidak valid"));
 
-const whatsapp = z.string().trim().min(1, "Nomor WhatsApp wajib diisi")
+const whatsapp = z.string().trim().min(1, "Mohon isi nomor WhatsApp Anda")
   .transform((v, ctx) => {
     const n = normalizeWhatsapp(v);
-    if (!n) { ctx.addIssue({ code: "custom", message: "Gunakan nomor WhatsApp Indonesia, contoh 0812xxxxxxxx" }); return z.NEVER; }
+    if (!n) { ctx.addIssue({ code: "custom", message: "Mohon gunakan nomor WhatsApp Indonesia, contohnya 0812xxxxxxxx" }); return z.NEVER; }
     return n;
   });
 
@@ -67,10 +67,10 @@ export const assetSubmissionSchema = z.object({
   email,
   whatsapp,
   assetName: name("Nama aset"),
-  category: z.enum(categorySlugs, "Pilih kategori aset"),
+  category: z.enum(categorySlugs, "Mohon pilih kategori aset"),
   brand: z.string().trim().max(80).optional().default(""),
   model: z.string().trim().max(80).optional().default(""),
-  condition: z.enum(conditionOptions.map((c) => c.value) as [string, ...string[]], "Pilih kondisi aset"),
+  condition: z.enum(conditionOptions.map((c) => c.value) as [string, ...string[]], "Mohon pilih kondisi aset"),
   quantity: z.coerce.number("Jumlah harus angka").int("Jumlah harus bilangan bulat").min(1, "Minimal 1 unit").max(500, "Maksimal 500 unit"),
   estimatedValue: z.string().trim().optional().default("")
     .transform((v, ctx) => {
@@ -81,9 +81,9 @@ export const assetSubmissionSchema = z.object({
       }
       return n;
     }),
-  description: z.string().trim().min(20, "Deskripsi minimal 20 karakter").max(1500, "Deskripsi maksimal 1500 karakter"),
-  preferredService: z.enum(["titip_sewa", "titip_jual"], "Pilih layanan Titip Sewa atau Titip Jual"),
-  acknowledged: z.literal("true", "Anda perlu memahami bahwa pengajuan bukan penerimaan aset"),
+  description: z.string().trim().min(20, "Ceritakan sedikit lebih lengkap ya, minimal 20 karakter").max(1500, "Deskripsi maksimal 1500 karakter"),
+  preferredService: z.enum(["titip_sewa", "titip_jual"], "Mohon pilih Titip Sewa atau Titip Jual"),
+  acknowledged: z.literal("true", "Mohon centang pernyataan ini agar kami bisa melanjutkan"),
   website: z.string().max(0).optional().default(""),
 });
 export type AssetSubmissionInput = z.infer<typeof assetSubmissionSchema>;
@@ -101,7 +101,7 @@ export function flattenErrors(error: z.ZodError): FieldErrors {
 
 /** Validate photo metadata (type/size/count). Content sniffing happens on the server. */
 export function validatePhotos(files: { name: string; type: string; size: number }[]): string | null {
-  if (files.length < 1) return "Unggah minimal 1 foto aset";
+  if (files.length < 1) return "Mohon unggah minimal 1 foto aset Anda";
   if (files.length > ASSET_PHOTO_MAX) return `Maksimal ${ASSET_PHOTO_MAX} foto`;
   for (const f of files) {
     if (!(ASSET_PHOTO_TYPES as readonly string[]).includes(f.type)) return `${f.name}: hanya JPG, PNG, atau WebP`;

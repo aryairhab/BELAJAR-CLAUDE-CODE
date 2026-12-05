@@ -218,10 +218,10 @@ export default function HomePage() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0c0d] via-[#0b0c0d]/85 to-[#0b0c0d]/40" />
         <div className="container-site grid items-end gap-12 py-20 lg:grid-cols-12 lg:py-28">
           <Reveal className="lg:col-span-7">
-            <h2 id="pemilik" className="h-section">Furnitur dan peralatan menganggur? <span className="text-orange">Jadikan produktif.</span></h2>
+            <h2 id="pemilik" className="h-section">Ada furnitur atau peralatan yang tak terpakai? <span className="text-orange">Biar kami bantu.</span></h2>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/75">
-              Titipkan aset yang layak kepada FURNISHARE untuk disewakan (<strong>Titip Sewa</strong>) atau dijual (<strong>Titip Jual</strong>).
-              Pengajuan Anda diverifikasi, diinspeksi langsung, dan disepakati lebih dulu sebelum aset diambil atau ditampilkan.
+              Titipkan ke kami, lalu kami bantu menyewakannya (<strong>Titip Sewa</strong>) atau menjualkannya (<strong>Titip Jual</strong>).
+              Kami lihat dan periksa asetnya langsung bersama Anda, dan baru menjemputnya setelah semuanya disepakati.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <LinkButton href="/titip-aset" arrow>Titipkan Aset</LinkButton>
@@ -231,8 +231,8 @@ export default function HomePage() {
           <Reveal delay={120} className="lg:col-span-5">
             <ul className="divide-y divide-white/20 rounded-[24px] border border-white/20 bg-white/[0.06] backdrop-blur-xl">
               {[
-                { t: "Titip Sewa", d: "Aset disewakan oleh FURNISHARE. Pembagian hasil sewa ditetapkan dalam perjanjian." },
-                { t: "Titip Jual", d: "Aset dijual melalui FURNISHARE. Komisi dan syarat penjualan ditetapkan dalam perjanjian." },
+                { t: "Titip Sewa", d: "Aset tetap milik Anda dan kami sewakan. Pembagian hasil sewa kita sepakati bersama." },
+                { t: "Titip Jual", d: "Kami bantu menjualkan aset Anda. Komisi dan syarat penjualan kita sepakati bersama." },
               ].map((x) => (
                 <li key={x.t} className="p-6">
                   <h3 className="text-[22px] font-bold tracking-tight">{x.t}</h3>

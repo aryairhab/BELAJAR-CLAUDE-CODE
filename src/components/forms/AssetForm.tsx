@@ -42,7 +42,7 @@ export function AssetForm() {
     const next = [...photos, ...processed].slice(0, ASSET_PHOTO_MAX);
     setPhotos(next);
     setErrors((e) => { const { photos: _omit, ...rest } = e; void _omit; return rest; });
-    if (photos.length + processed.length > ASSET_PHOTO_MAX) setErrors((e) => ({ ...e, photos: `Maksimal ${ASSET_PHOTO_MAX} foto. Kelebihan foto diabaikan.` }));
+    if (photos.length + processed.length > ASSET_PHOTO_MAX) setErrors((e) => ({ ...e, photos: `Maksimal ${ASSET_PHOTO_MAX} foto. Foto selebihnya tidak kami ikutkan.` }));
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -56,7 +56,7 @@ export function AssetForm() {
     if (!check.success) Object.assign(errs, flattenErrors(check.error));
     const pErr = validatePhotos(photos);
     if (pErr) errs.photos = pErr;
-    else if (photos.reduce((n, f) => n + f.size, 0) > 4_400_000) errs.photos = "Total ukuran foto masih terlalu besar (maksimal ±4 MB). Kurangi jumlah foto atau pakai resolusi lebih kecil.";
+    else if (photos.reduce((n, f) => n + f.size, 0) > 4_400_000) errs.photos = "Foto Anda sedikit terlalu besar (maksimal ±4 MB). Coba kurangi jumlah foto atau pilih yang resolusinya lebih kecil, ya.";
     if (Object.keys(errs).length) { setErrors(errs); requestAnimationFrame(() => focusFirstError(formRef.current)); return; }
     setErrors({});
 
@@ -69,9 +69,9 @@ export function AssetForm() {
       const json = await res.json().catch(() => ({}));
       if (res.status === 201) { setResult(json); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
       if (json.errors) { setErrors(json.errors); requestAnimationFrame(() => focusFirstError(formRef.current)); }
-      else setServerError(json.error ?? "Terjadi kesalahan. Silakan coba lagi.");
+      else setServerError(json.error ?? "Maaf, ada kendala di sisi kami. Silakan coba lagi sebentar lagi.");
     } catch {
-      setServerError("Tidak dapat menghubungi server. Periksa koneksi Anda lalu coba lagi. Isian Anda masih tersimpan di halaman ini.");
+      setServerError("Koneksi sepertinya terputus. Periksa internet Anda lalu coba lagi. Tenang, isian Anda masih aman di halaman ini.");
     } finally { setLoading(false); }
   }
 
@@ -79,24 +79,24 @@ export function AssetForm() {
     return (
       <div className="mx-auto max-w-2xl py-6" role="status">
         <span className="grid h-14 w-14 place-items-center rounded-full bg-ok-tint text-ok"><Check width={28} height={28} /></span>
-        <h2 className="mt-6 text-[34px]">Pengajuan aset diterima</h2>
+        <h2 className="mt-6 text-[34px]">Terima kasih, pengajuan Anda sudah kami terima</h2>
         <p className="mt-3 text-[17px] text-muted">
-          Pengajuan Anda <strong className="text-obsidian">belum berarti aset diterima</strong>. Tim kami akan melakukan verifikasi awal atas data dan foto,
-          lalu menghubungi Anda lewat WhatsApp bila memenuhi kriteria awal.
+          Tim kami akan membaca data dan melihat foto aset Anda terlebih dahulu. Jika tampak sesuai, kami menghubungi Anda lewat WhatsApp.
+          Mohon dipahami, pengajuan ini <strong className="text-obsidian">belum berarti aset diterima</strong>, karena masih ada pemeriksaan langsung dan kesepakatan.
         </p>
         <div className="card mt-6 p-6">
-          <p className="text-[13px] font-semibold uppercase tracking-wider text-muted">Kode pengajuan</p>
+          <p className="text-[13px] font-semibold uppercase tracking-wider text-muted">Simpan kode pengajuan Anda</p>
           <p className="mt-1 font-mono text-[24px] font-bold">{result.code}</p>
         </div>
         <ol className="mt-8 space-y-3 text-[15.5px]">
-          <li>1. Verifikasi awal oleh tim FURNISHARE.</li>
-          <li>2. Bila lolos, kami menghubungi Anda lewat WhatsApp (persetujuan awal, bukan penerimaan final).</li>
-          <li>3. Inspeksi fisik: kondisi, fungsi, kelengkapan, dan kesesuaian.</li>
-          <li>4. Perjanjian aset. Aset baru diambil setelah inspeksi dan perjanjian.</li>
+          <li>1. Kami melihat data dan foto aset Anda.</li>
+          <li>2. Jika tampak sesuai, kami menyapa Anda lewat WhatsApp (baru persetujuan awal, belum keputusan final).</li>
+          <li>3. Kami memeriksa kondisi, fungsi, dan kelengkapan aset secara langsung.</li>
+          <li>4. Kita menyepakati perjanjian bersama. Aset baru kami jemput setelah pemeriksaan dan kesepakatan selesai.</li>
         </ol>
         {result.persistence !== "supabase" && (
           <p className="mt-6 rounded-md border border-line bg-paper p-4 text-[13.5px] text-muted">
-            <strong className="text-obsidian">Catatan mode demo:</strong> database produksi belum dikonfigurasi. Data tersimpan sementara dan <strong>foto tidak disimpan</strong> (hanya metadata).
+            <strong className="text-obsidian">Catatan mode demo:</strong> database produksi belum dihubungkan, jadi data hanya tersimpan sementara dan <strong>foto tidak disimpan</strong> (hanya informasinya).
           </p>
         )}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row"><LinkButton href="/">Kembali ke beranda</LinkButton><LinkButton href="/cara-kerja#pemilik" variant="outline">Lihat alur pemilik aset</LinkButton></div>
@@ -109,18 +109,18 @@ export function AssetForm() {
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-12">
       <section aria-labelledby="pemilik-data" className="space-y-5">
-        <h2 id="pemilik-data" className="text-[24px]">1. Data pemilik</h2>
+        <h2 id="pemilik-data" className="text-[24px]">1. Kenalan dulu</h2>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Nama pemilik" required error={err("ownerName")}>{(a) => <input {...a} name="ownerName" autoComplete="name" className="input" />}</Field>
+          <Field label="Nama Anda" required error={err("ownerName")}>{(a) => <input {...a} name="ownerName" autoComplete="name" className="input" />}</Field>
           <Field label="Email" required error={err("email")}>{(a) => <input {...a} name="email" type="email" autoComplete="email" className="input" />}</Field>
-          <Field label="Nomor WhatsApp" required error={err("whatsapp")} hint="Kami menghubungi Anda lewat WhatsApp setelah verifikasi awal.">
+          <Field label="Nomor WhatsApp" required error={err("whatsapp")} hint="Kami akan menyapa Anda lewat WhatsApp setelah tinjauan awal.">
             {(a) => <input {...a} name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="0812 3456 7890" className="input" />}
           </Field>
         </div>
       </section>
 
       <section aria-labelledby="aset-data" className="space-y-5">
-        <h2 id="aset-data" className="text-[24px]">2. Data aset</h2>
+        <h2 id="aset-data" className="text-[24px]">2. Ceritakan tentang aset Anda</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Nama aset" required error={err("assetName")}>{(a) => <input {...a} name="assetName" placeholder="Contoh: Oven konveksi 5 tray" className="input" />}</Field>
           <Field label="Kategori aset" required error={err("category")}>
@@ -133,7 +133,7 @@ export function AssetForm() {
           </Field>
           <Field label="Merek" error={err("brand")}>{(a) => <input {...a} name="brand" className="input" />}</Field>
           <Field label="Model" error={err("model")}>{(a) => <input {...a} name="model" className="input" />}</Field>
-          <Field label="Kondisi aset" required error={err("condition")} hint="Penilaian akhir dilakukan lewat inspeksi fisik.">
+          <Field label="Kondisi aset" required error={err("condition")} hint="Jawab apa adanya saja. Kondisi sebenarnya kami lihat bersama saat pemeriksaan.">
             {(a) => (
               <select {...a} name="condition" defaultValue="" className="input">
                 <option value="" disabled>Pilih kondisi</option>
@@ -142,23 +142,23 @@ export function AssetForm() {
             )}
           </Field>
           <Field label="Jumlah unit" required error={err("quantity")}>{(a) => <input {...a} name="quantity" type="number" inputMode="numeric" min={1} defaultValue={1} className="input" />}</Field>
-          <Field label="Perkiraan harga (Rp)" error={err("estimatedValue")} hint="Hanya perkiraan Anda. Harga final disepakati dalam perjanjian.">
+          <Field label="Perkiraan harga (Rp)" error={err("estimatedValue")} hint="Boleh perkiraan kasar, boleh dikosongkan. Harga akhir kita sepakati bersama.">
             {(a) => <input {...a} name="estimatedValue" inputMode="numeric" placeholder="Contoh: 5000000" className="input" />}
           </Field>
         </div>
-        <Field label="Deskripsi aset" required error={err("description")} hint="Usia pemakaian, fungsi, kelengkapan, kerusakan (jika ada), dan lokasi aset.">
+        <Field label="Deskripsi aset" required error={err("description")} hint="Ceritakan sudah berapa lama dipakai, apakah masih berfungsi baik, kelengkapannya, bila ada yang rusak, dan di mana asetnya berada.">
           {(a) => <textarea {...a} name="description" className="input" />}
         </Field>
       </section>
 
       <section aria-labelledby="layanan-pilih" className="space-y-5">
-        <h2 id="layanan-pilih" className="text-[24px]">3. Layanan yang diinginkan</h2>
+        <h2 id="layanan-pilih" className="text-[24px]">3. Anda ingin aset ini kami bantu bagaimana?</h2>
         <fieldset aria-describedby={err("preferredService") ? "svc-err" : undefined} data-field-error={err("preferredService") ? "true" : undefined}>
-          <legend className="sr-only">Layanan yang diinginkan</legend>
+          <legend className="sr-only">Pilihan layanan</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              { v: "titip_sewa", t: "Titip Sewa", d: "Aset disewakan melalui FURNISHARE. Pembagian hasil sewa disepakati dalam perjanjian." },
-              { v: "titip_jual", t: "Titip Jual", d: "Aset dijual melalui FURNISHARE. Komisi dan syarat penjualan disepakati dalam perjanjian." },
+              { v: "titip_sewa", t: "Titip Sewa", d: "Aset tetap milik Anda dan kami sewakan ke pelaku usaha F&B. Pembagian hasil sewa kita sepakati bersama." },
+              { v: "titip_jual", t: "Titip Jual", d: "Kami bantu menjualkan aset Anda. Komisi dan syarat penjualan kita sepakati bersama." },
             ].map((o) => (
               <label key={o.v} className="card has-[:checked]:border-obsidian has-[:checked]:bg-orange-tint relative flex cursor-pointer gap-3 p-5 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-obsidian">
                 <input type="radio" name="preferredService" value={o.v} className="mt-1 h-4 w-4 accent-obsidian" />
@@ -171,12 +171,12 @@ export function AssetForm() {
       </section>
 
       <section aria-labelledby="foto" className="space-y-4">
-        <h2 id="foto" className="text-[24px]">4. Foto aset</h2>
+        <h2 id="foto" className="text-[24px]">4. Tunjukkan asetnya</h2>
         <div data-field-error={err("photos") ? "true" : undefined}>
           <label htmlFor="photos" className="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-line bg-paper p-8 text-center transition-colors hover:border-obsidian has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-obsidian">
             <Upload className="text-orange-ink" width={28} height={28} />
-            <span className="font-semibold">Pilih foto aset</span>
-            <span className="text-[13.5px] text-muted">JPG, PNG, atau WebP · maksimal {ASSET_PHOTO_MAX} foto · foto besar dikecilkan otomatis</span>
+            <span className="font-semibold">Pilih foto aset Anda</span>
+            <span className="text-[13.5px] text-muted">JPG, PNG, atau WebP · maksimal {ASSET_PHOTO_MAX} foto · foto besar kami kecilkan otomatis</span>
           </label>
           <input id="photos" type="file" multiple accept={ASSET_PHOTO_TYPES.join(",")} className="sr-only"
             aria-describedby={err("photos") ? "photos-err" : undefined} aria-invalid={!!err("photos")}
@@ -202,23 +202,23 @@ export function AssetForm() {
       <section className="space-y-4">
         <div className="flex gap-3 rounded-md bg-orange-tint p-4 text-[14.5px]">
           <Info className="mt-0.5 shrink-0 text-orange-ink" />
-          <p><strong>Pengajuan bukan penerimaan.</strong> Setelah verifikasi awal, aset tetap harus lolos inspeksi fisik dan disepakati dalam perjanjian sebelum diambil atau ditayangkan di katalog.</p>
+          <p><strong>Satu hal yang perlu Anda tahu:</strong> mengirim formulir belum berarti aset diterima. Kami tetap perlu memeriksanya langsung dan menyepakati perjanjian bersama sebelum aset dijemput atau tampil di katalog.</p>
         </div>
         <div data-field-error={err("acknowledged") ? "true" : undefined}>
           <label className="flex cursor-pointer items-start gap-3">
             <input type="checkbox" name="acknowledged" value="true" className="mt-1 h-5 w-5 accent-obsidian"
               aria-invalid={!!err("acknowledged")} aria-describedby={err("acknowledged") ? "ack-err" : undefined} />
-            <span className="text-[15px]">Saya memahami bahwa pengajuan ini belum berarti aset diterima, dan bahwa inspeksi fisik serta perjanjian diperlukan.</span>
+            <span className="text-[15px]">Saya mengerti bahwa mengirim formulir ini belum berarti aset saya diterima, dan masih ada pemeriksaan langsung serta perjanjian.</span>
           </label>
           {err("acknowledged") && <p id="ack-err" role="alert" className="field-error">{err("acknowledged")}</p>}
         </div>
         <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Jangan diisi<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
 
         {serverError && <div role="alert" className="flex gap-3 rounded-md bg-danger-tint p-4 text-[14.5px] text-danger"><Alert className="mt-0.5 shrink-0" /><p>{serverError}</p></div>}
-        {Object.keys(errors).length > 0 && !serverError && <p role="alert" className="text-[14px] font-semibold text-danger">Periksa kembali {Object.keys(errors).length} isian yang belum sesuai.</p>}
+        {Object.keys(errors).length > 0 && !serverError && <p role="alert" className="text-[14px] font-semibold text-danger">Ada {Object.keys(errors).length} isian yang perlu dilengkapi atau diperbaiki. Mari kita cek lagi.</p>}
 
-        <Button type="submit" loading={loading} className="w-full sm:w-auto">{loading ? "Mengirim…" : "Kirim pengajuan aset"}</Button>
-        <p className="text-[13px] text-muted">Dengan mengirim, Anda setuju dihubungi lewat WhatsApp/email terkait pengajuan ini. <Link href="/bantuan" className="link-underline">Pelajari lebih lanjut</Link>.</p>
+        <Button type="submit" loading={loading} className="w-full sm:w-auto">{loading ? "Mengirim…" : "Kirim cerita aset saya"}</Button>
+        <p className="text-[13px] text-muted">Dengan mengirim, Anda setuju kami hubungi lewat WhatsApp atau email terkait pengajuan ini. <Link href="/bantuan" className="link-underline">Pelajari lebih lanjut</Link>.</p>
       </section>
     </form>
   );
