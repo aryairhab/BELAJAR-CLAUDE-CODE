@@ -9,11 +9,21 @@ const at = (id: number, local: number, file: string, volume = 0.6): Cue => {
   return { frame: s.startFrame + Math.round(local / (s.speed ?? 1)), file, volume };
 };
 
+import words from "./words.json";
+/** Cue on the start of spoken word `i` of scene `id` (real frames, no timeline scaling). */
+const word = (id: number, i: number, file: string, volume = 0.6): Cue => {
+  const sc = scene(id);
+  const w = (words as unknown as Record<string, { t: number }[]>)[String(id)][i];
+  const vs = (timing.scenes.find((x) => x.id === id) as { voStart: number }).voStart;
+  return { frame: sc.startFrame + Math.round(vs + w.t * timing.fps) - 2, file, volume };
+};
+
 /** Sound effects, placed on cuts and on the same local frames the visuals animate on. */
 export const sfxCues: Cue[] = [
-  // scene 1: kinetic words
-  at(1, 14, "sfx-hit", 0.7), at(1, 134, "sfx-tick"), at(1, 158, "sfx-tick"), at(1, 182, "sfx-tick"), at(1, 204, "sfx-tick", 0.8),
-  at(1, 262, "sfx-hit", 0.7),
+  // scene 1: effects land on the spoken words (times come from words.json)
+  word(1, 2, "sfx-tick"), word(1, 4, "sfx-tick"), word(1, 7, "sfx-tick"), word(1, 9, "sfx-hit", 0.55),
+  word(1, 14, "sfx-click"), word(1, 15, "sfx-click"), word(1, 16, "sfx-click"), word(1, 17, "sfx-chime", 0.45),
+  word(1, 26, "sfx-hit", 0.75),
   // scene 2
   at(2, -6, "sfx-whoosh", 0.5), at(2, 75, "sfx-chime", 0.5),
   // scene 3: riser into the reveal, whip pan, chips

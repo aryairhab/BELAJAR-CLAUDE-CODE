@@ -2,8 +2,8 @@
   {
     "id": 1,
     "vo": "Opening a cafe, a bakery or a restaurant takes more than a good idea. Tables, chairs, ovens, espresso machines. The equipment alone can cost a fortune.",
-    "spoken": "Opening a cafe, a bakery or a restaurant takes more than a great idea! Tables, chairs, ovens, espresso machines. The equipment alone can cost a fortune!",
-    "sub": "Membuka kafe, toko roti, atau restoran butuh lebih dari sekadar ide! Meja, kursi, oven, mesin espresso. Peralatannya saja bisa bikin kantong jebol!",
+    "spoken": "Opening a cafe, a bakery or a restaurant takes more than a great idea! Tables, chairs, ovens, espresso machines. But you don't have to buy everything. Just rent it!",
+    "sub": "Membuka kafe, toko roti, atau restoran butuh lebih dari sekadar ide! Meja, kursi, oven, mesin espresso. Tapi Anda tidak harus membeli semuanya. Sewa saja!",
     "spokenEn": "Opening a cafe, a bakery or a restaurant takes more than a good idea. Tables, chairs, ovens, espresso machines. The equipment alone can cost a fortune.",
     "pairs": [
       [
@@ -15,8 +15,8 @@
         "Meja, kursi, oven, mesin espresso."
       ],
       [
-        "The equipment alone can cost a fortune!",
-        "Peralatannya saja bisa bikin kantong jebol!"
+        "But you don't have to buy everything. Just rent it!",
+        "Tapi Anda tidak harus membeli semuanya. Sewa saja!"
       ]
     ]
   },
