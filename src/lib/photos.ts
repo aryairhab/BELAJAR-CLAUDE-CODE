@@ -5,6 +5,10 @@ export const productPhotos: Record<string, string> = {
   "bar-stool-adjustable": "/images/products/bar-stool-adjustable.jpg",
   "counter-kasir": "/images/products/counter-kasir.jpg",
   "deep-fryer-ganda": "/images/products/deep-fryer-ganda.jpg",
+  "display-pendingin-minuman": "/images/products/display-pendingin-minuman.jpg",
+  "exhaust-hood-stainless": "/images/products/exhaust-hood-stainless.jpg",
+  "food-warmer-kaca": "/images/products/food-warmer-kaca.jpg",
+  "ice-maker-50kg": "/images/products/ice-maker-50kg.jpg",
   "kompor-gas-4-tungku": "/images/products/kompor-gas-4-tungku.jpg",
   "kursi-kafe-stackable": "/images/products/kursi-kafe-stackable.jpg",
   "meja-kerja-stainless": "/images/products/meja-kerja-stainless.jpg",
@@ -12,5 +16,7 @@ export const productPhotos: Record<string, string> = {
   "mesin-espresso-2-group": "/images/products/mesin-espresso-2-group.jpg",
   "oven-konveksi-5-tray": "/images/products/oven-konveksi-5-tray.jpg",
   "set-meja-outdoor": "/images/products/set-meja-outdoor.jpg",
+  "showcase-kue-kaca": "/images/products/showcase-kue-kaca.jpg",
+  "sink-stainless-2-bak": "/images/products/sink-stainless-2-bak.jpg",
   "sofa-lounge-2-dudukan": "/images/products/sofa-lounge-2-dudukan.jpg"
 };
