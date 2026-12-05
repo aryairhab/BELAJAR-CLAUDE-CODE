@@ -39,8 +39,8 @@ export default function HomePage() {
         <div className="hero-surface overflow-hidden rounded-[32px] lg:rounded-[56px]">
           {heroPhoto && (
             <>
-              <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-60" />
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-soft/90 via-soft/50 to-transparent" />
+              <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-70" />
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-soft/95 via-soft/65 to-soft/10" />
             </>
           )}
           <div className="container-site grid items-center gap-10 pb-10 pt-14 lg:grid-cols-12 lg:pb-14 lg:pt-20">
@@ -48,7 +48,7 @@ export default function HomePage() {
               <p className="eyebrow mb-6">Sewa furnitur &amp; peralatan F&amp;B</p>
               <h1 id="judul-utama" className="text-[clamp(42px,6.2vw,92px)] font-bold leading-[0.98] tracking-[-0.035em]">
                 Lengkapi bisnis F&amp;B Anda<span className="text-orange">.</span>
-                <span className="block text-obsidian/70">Tanpa investasi besar.</span>
+                <span className="block text-obsidian/85">Tanpa investasi besar.</span>
               </h1>
               <p className="mt-7 max-w-xl text-[18px] text-muted">
                 Temukan dan sewa furnitur serta peralatan komersial berkualitas untuk Coffee Shop, Bakery, Restoran,
@@ -60,14 +60,32 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="relative lg:col-span-5" aria-label="Contoh produk (ilustrasi demo)">
-              <div className="relative mx-auto grid max-w-[460px] grid-cols-2 gap-3">
-                <div className="col-span-2 overflow-hidden rounded-[28px] shadow-[0_40px_90px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-[16/10]"><ProductVisual kind="espresso" slug="mesin-espresso-2-group" label="Mesin espresso" priority /></div></div>
-                <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="oven" slug="oven-konveksi-5-tray" label="Oven konveksi" /></div></div>
-                <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="showcase" slug="showcase-kue-kaca" label="Showcase kue" /></div></div>
+            {heroPhoto ? (
+              <div className="lg:col-span-5">
+                <div className="mx-auto max-w-[440px] rounded-[28px] border border-white/15 bg-soft/55 p-7 shadow-[0_40px_90px_-30px_rgb(0,0,0,0.9)] backdrop-blur-xl">
+                  <p className="eyebrow">Cara yang lebih ringan</p>
+                  <ul className="mt-5 space-y-4 text-[15px]">
+                    {[
+                      ["Tanpa pembayaran saat pengajuan", "Kirim permintaan dulu. Harga dan jadwal dikonfirmasi lewat WhatsApp."],
+                      ["Periksa sebelum membayar", "Bayar hanya setelah produk diantar dan Anda menyetujuinya."],
+                      ["Bebas memilih produk", "Rekomendasi hanya saran, bukan paket tetap."],
+                    ].map(([t, d]) => (
+                      <li key={t} className="flex gap-3"><Check className="mt-1 shrink-0 text-orange" width={18} height={18} /><span><strong className="block">{t}</strong><span className="text-muted">{d}</span></span></li>
+                    ))}
+                  </ul>
+                  <p className="mt-6 text-[12px] text-muted">Foto latar adalah gambar contoh (demo), bukan unit yang disewakan.</p>
+                </div>
               </div>
-              <p className="mt-3 text-center text-[12.5px] text-obsidian/80">Gambar demo. Foto unit asli menyusul setelah aset diverifikasi.</p>
-            </div>
+            ) : (
+            <div className="relative lg:col-span-5" aria-label="Contoh produk (ilustrasi demo)">
+                <div className="relative mx-auto grid max-w-[460px] grid-cols-2 gap-3">
+                  <div className="col-span-2 overflow-hidden rounded-[28px] shadow-[0_40px_90px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-[16/10]"><ProductVisual kind="espresso" slug="mesin-espresso-2-group" label="Mesin espresso" priority /></div></div>
+                  <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="oven" slug="oven-konveksi-5-tray" label="Oven konveksi" /></div></div>
+                  <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="showcase" slug="showcase-kue-kaca" label="Showcase kue" /></div></div>
+                </div>
+                <p className="mt-3 text-center text-[12.5px] text-obsidian/80">Gambar demo. Foto unit asli menyusul setelah aset diverifikasi.</p>
+              </div>
+            )}
           </div>
 
           <ul className="container-site grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 py-7 text-[14px] md:grid-cols-4">

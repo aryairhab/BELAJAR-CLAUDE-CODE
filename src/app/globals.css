@@ -131,6 +131,7 @@ h1, h2, h3, h4 {
       border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
     white-space: nowrap;
   }
+  @media (max-width: 639px) { .btn { white-space: normal; text-align: center; max-width: 100%; padding-block: 12px; line-height: 1.25; } }
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   .btn-sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
