@@ -303,3 +303,9 @@ h1, h2, h3, h4 {
 /* Browser surfaces themed from the palette */
 html { scrollbar-color: #5a3510 #131517; }
 input, textarea, select { caret-color: var(--color-orange); }
+
+/* Page-level headline for inner pages: same editorial voice as the homepage, one step smaller. */
+.h-page {
+  font-size: clamp(36px, 5.2vw, 68px);
+  font-weight: 700; line-height: 1; letter-spacing: -0.035em; text-wrap: balance;
+}

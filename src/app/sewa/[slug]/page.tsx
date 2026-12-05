@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: Props) {
 
         <div className="lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2"><DemoBadge>Produk demo</DemoBadge><AvailabilityBadge value={product.availability} /></div>
-          <h1 className="mt-4 text-[32px] sm:text-[40px]">{product.name}</h1>
+          <h1 className="h-page mt-4" style={{ fontSize: "clamp(32px,4.2vw,54px)" }}>{product.name}</h1>
           <p className="mt-4 text-[17px] text-muted">{product.description}</p>
           <div className="mt-6"><AddToListPanel product={product} /></div>
         </div>

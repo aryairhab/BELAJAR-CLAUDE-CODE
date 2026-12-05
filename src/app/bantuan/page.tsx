@@ -17,8 +17,7 @@ export default function HelpPage() {
   const wa = whatsappLink("Halo FURNISHARE, saya ingin bertanya.");
   return (
     <div className="container-site py-14 lg:py-20">
-      <p className="eyebrow mb-3">Bantuan</p>
-      <h1 className="text-[38px] sm:text-[48px]">Pertanyaan umum</h1>
+      <h1 className="h-page">Pertanyaan umum</h1>
       <div className="mt-10 grid gap-12 lg:grid-cols-12">
         <div className="space-y-3 lg:col-span-8">
           {faqs.map(([q, a]) => (

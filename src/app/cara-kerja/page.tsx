@@ -51,8 +51,7 @@ export default function HowItWorksPage() {
     <>
       <section className="border-b border-line">
         <div className="container-site py-14 lg:py-20">
-          <p className="eyebrow mb-3">Cara kerja</p>
-          <h1 className="max-w-3xl text-[38px] sm:text-[52px]">Dua alur, satu platform</h1>
+          <h1 className="h-page max-w-3xl">Dua alur, satu platform</h1>
           <p className="mt-5 max-w-2xl text-[17px] text-muted">Penyewa memperoleh peralatan tanpa investasi besar. Pemilik barang memanfaatkan barang yang menganggur. Kedua alur punya pemeriksaan yang jelas sebelum uang atau barang berpindah.</p>
           <nav aria-label="Lompat ke alur" className="mt-8 flex flex-wrap gap-3">
             <a className="btn btn-outline btn-sm" href="#penyewa">Alur penyewa</a>
@@ -63,7 +62,6 @@ export default function HowItWorksPage() {
 
       <div className="container-site grid gap-16 py-16 lg:grid-cols-2 lg:gap-20 lg:py-24">
         <section id="penyewa" aria-labelledby="h-penyewa" className="scroll-mt-24">
-          <p className="eyebrow mb-2">Untuk penyewa</p>
           <h2 id="h-penyewa" className="text-[30px]">Dari permintaan hingga sewa selesai</h2>
           <div className="mt-5 rounded-md bg-orange-tint p-4 text-[14.5px]"><strong>Aturan utama:</strong> tidak ada pembayaran saat permintaan dikirim. Pembayaran hanya setelah pengantaran, inspeksi, dan persetujuan Anda.</div>
           <Steps items={renter} />
@@ -71,7 +69,6 @@ export default function HowItWorksPage() {
         </section>
 
         <section id="pemilik" aria-labelledby="h-pemilik" className="scroll-mt-24">
-          <p className="eyebrow mb-2">Untuk pemilik barang</p>
           <h2 id="h-pemilik" className="text-[30px]">Dari registrasi hingga penyelesaian</h2>
           <div className="mt-5 rounded-md bg-orange-tint p-4 text-[14.5px]"><strong>Aturan utama:</strong> barang tidak diambil sebelum inspeksi fisik dan perjanjian. Pengajuan bukan penerimaan.</div>
           <Steps items={owner} />

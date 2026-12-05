@@ -12,7 +12,7 @@ export default function TitipAsetPage() {
       <section className="border-b border-line">
         <div className="container-site grid gap-10 py-12 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-6">
-            <h1 className="text-[36px] sm:text-[48px]">Barang yang tak terpakai, kini bisa berguna lagi</h1>
+            <h1 className="h-page">Barang yang tak terpakai, kini bisa berguna lagi</h1>
             <p className="mt-5 text-[17px] text-muted">
               Di gudang atau sudut usaha Anda mungkin ada meja, kursi, atau mesin yang sudah jarang dipakai. Titipkan ke kami, dan kami bantu
               mencarikan pelaku usaha F&amp;B yang membutuhkannya. Kami temani Anda langkah demi langkah, dari tinjauan awal sampai

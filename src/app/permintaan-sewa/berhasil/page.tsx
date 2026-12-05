@@ -24,7 +24,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
     <div className="container-site py-16 lg:py-24">
       <div className="mx-auto max-w-2xl">
         <span className="grid h-14 w-14 place-items-center rounded-full bg-ok-tint text-ok"><Check width={28} height={28} /></span>
-        <h1 className="mt-6 text-[36px] sm:text-[44px]">Permintaan sewa terkirim</h1>
+        <h1 className="h-page mt-6">Permintaan sewa terkirim</h1>
         <p className="mt-4 text-[17px] text-muted">Terima kasih. Permintaan Anda belum final: kami akan memeriksa ketersediaan lalu menghubungi Anda lewat WhatsApp.</p>
 
         <div className="card mt-8 p-6">
