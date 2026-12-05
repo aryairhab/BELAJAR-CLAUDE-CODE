@@ -1,0 +1,140 @@
+{
+ "1": [
+  {
+   "text": "Membuka kafe, toko roti,",
+   "from": 0.1,
+   "to": 1.908
+  },
+  {
+   "text": "atau restoran butuh lebih dari sekadar ide.",
+   "from": 1.908,
+   "to": 5.147
+  },
+  {
+   "text": "Meja, kursi, oven, mesin espresso.",
+   "from": 5.097,
+   "to": 9.442
+  },
+  {
+   "text": "Peralatannya saja bisa sangat mahal.",
+   "from": 9.442,
+   "to": 12.075
+  }
+ ],
+ "2": [
+  {
+   "text": "Sementara itu,",
+   "from": 0.1,
+   "to": 0.986
+  },
+  {
+   "text": "furnitur dan peralatan yang masih bagus menganggur tak terpakai.",
+   "from": 0.986,
+   "to": 5.038
+  }
+ ],
+ "3": [
+  {
+   "text": "Kenalkan FURNISHARE.",
+   "from": 0.1,
+   "to": 2.271
+  },
+  {
+   "text": "Satu platform yang mempertemukan bisnis yang butuh peralatan dengan pemilik yang punya.",
+   "from": 2.221,
+   "to": 6.845
+  }
+ ],
+ "4": [
+  {
+   "text": "Pilih jenis bisnis Anda untuk mendapat rekomendasi,",
+   "from": 0.1,
+   "to": 3.377
+  },
+  {
+   "text": "atau jelajahi seluruh katalog.",
+   "from": 3.377,
+   "to": 5.304
+  }
+ ],
+ "5": [
+  {
+   "text": "Pilih produk, jumlah,",
+   "from": 0.1,
+   "to": 1.713
+  },
+  {
+   "text": "dan berapa lama Anda membutuhkannya.",
+   "from": 1.713,
+   "to": 4.479
+  }
+ ],
+ "6": [
+  {
+   "text": "Kirim permintaan.",
+   "from": 0.1,
+   "to": 2.041
+  },
+  {
+   "text": "Belum ada pembayaran.",
+   "from": 1.991,
+   "to": 4.103
+  },
+  {
+   "text": "Tim kami mengonfirmasi ketersediaan lewat WhatsApp.",
+   "from": 4.103,
+   "to": 7.476
+  }
+ ],
+ "7": [
+  {
+   "text": "Diantar, diperiksa, disetujui.",
+   "from": 0.1,
+   "to": 3.727
+  },
+  {
+   "text": "Anda membayar hanya setelah menyetujui kondisinya.",
+   "from": 3.677,
+   "to": 7.052
+  }
+ ],
+ "8": [
+  {
+   "text": "Punya peralatan menganggur?",
+   "from": 0.1,
+   "to": 2.247
+  },
+  {
+   "text": "Titipkan.",
+   "from": 2.197,
+   "to": 3.872
+  },
+  {
+   "text": "Kami verifikasi, periksa langsung,",
+   "from": 3.872,
+   "to": 6.106
+  },
+  {
+   "text": "dan sepakati syaratnya sebelum apa pun dijemput.",
+   "from": 6.106,
+   "to": 9.259
+  }
+ ],
+ "9": [
+  {
+   "text": "FURNISHARE.",
+   "from": 0.1,
+   "to": 1.92
+  },
+  {
+   "text": "Sewa lebih cerdas.",
+   "from": 1.87,
+   "to": 3.884
+  },
+  {
+   "text": "Berbagi lebih banyak.",
+   "from": 3.884,
+   "to": 6.008
+  }
+ ]
+}

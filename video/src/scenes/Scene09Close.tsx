@@ -21,7 +21,7 @@ export const Scene09Close: React.FC = () => {
       <AbsoluteFill style={{ background: `rgba(11,12,13,${dim})` }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 24, marginTop: -90 }}>
         <div style={{ opacity: interpolate(f, [60, 78], [0, 1], clamp), display: "flex", alignItems: "center", gap: 30 }}>
-          <Img src={staticFile("img/logo.png")} style={{ height: 150 }} />
+          <Img src={staticFile("img/logo-hd.png")} style={{ height: 150 }} />
           <div style={{ fontFamily: brand.font, fontWeight: 800, fontSize: 140, letterSpacing: "-0.04em", color: brand.orange }}>FURNISHARE</div>
         </div>
         <Headline at={78} size={84}>Rent smarter. Share more.</Headline>

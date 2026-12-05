@@ -81,7 +81,7 @@ roots = [A, F, C, G]
 chords = [[220, 261.63, 329.63], [174.61, 220, 261.63], [261.63, 329.63, 392], [196, 246.94, 293.66]]
 arp_notes = [440, 523.25, 659.25, 523.25]
 OUT = bars - 3  # outro bar
-K, H, B, C2 = (lambda b: b >= 5), (lambda b: b >= 7), (lambda b: b >= 7), (lambda b: b >= 10)
+K, H, B, C2 = (lambda b: b >= 6), (lambda b: b >= 9), (lambda b: b >= 9), (lambda b: b >= 13)
 for bar in range(bars):
     t0 = bar * 4 * beat
     chord = (bar // 2) % 4
@@ -89,7 +89,7 @@ for bar in range(bars):
     outro = bar >= OUT
     if K(bar) and not (outro and bar > OUT):
         for b in range(4): add(kick(), t0 + b * beat, gain=0.9)
-    if bar in (4, 6, 9, 13, 15, 18, 20, OUT - 1): add(clap(), t0 + 3.5 * beat, gain=0.5)  # fills before scene changes
+    if bar in (5, 8, 12, 17, 20, 25, 29, OUT - 1): add(clap(), t0 + 3.5 * beat, gain=0.5)  # fills before scene changes
     if H(bar) and not outro:
         for b in range(8): add(hat(b % 2 == 1), t0 + b * beat / 2, pan=0.3 if b % 2 else -0.3, gain=0.5)
     if C2(bar) and not outro:
@@ -99,9 +99,9 @@ for bar in range(bars):
         for b in range(8):
             f = r * (2 if b % 4 == 3 else 1)
             add(bass(f, beat / 2 * 0.9), t0 + b * beat / 2, gain=0.8)
-    if bar >= 14 and not outro:
+    if bar >= 17 and not outro:
         for b in range(8): add(pluck(arp_notes[(b + bar) % 4] * (0.5 if chord in (1, 3) else 1)), t0 + b * beat / 2 + beat / 4, pan=0.4 if b % 2 else -0.4, gain=0.35)
-    if bar < 5:  # sparse intro: soft sub pulse on beats
+    if bar < 6:  # sparse intro: soft sub pulse on beats
         for b in range(4): add(kick(), t0 + b * beat, gain=0.18)
 add(kick(), OUT * 4 * beat, gain=1.1)
 # gentle master fade out over the last 2 bars

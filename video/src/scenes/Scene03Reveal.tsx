@@ -33,7 +33,7 @@ export const Scene03Reveal: React.FC = () => {
       <Camera keys={[{ f: 0, x: 1400, ry: -30, s: 1.1 }, { f: 16, x: 0, ry: 0, s: 1 }, { f: 100, z: 40 }, { f: 240, y: 160, z: 160, s: 1.05 }]}>
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 40, marginTop: -150 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 36, scale: String(logoScale) }}>
-            <Img src={staticFile("img/logo.png")} style={{ height: 210 }} />
+            <Img src={staticFile("img/logo-hd.png")} style={{ height: 210 }} />
             <div style={{ overflow: "hidden", width: 1130 * wordIn, opacity: wordIn }}>
               <div style={{ fontFamily: brand.font, fontWeight: 800, fontSize: 172, letterSpacing: "-0.04em", color: brand.orange, whiteSpace: "nowrap", paddingRight: 24 }}>FURNISHARE</div>
             </div>
