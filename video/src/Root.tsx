@@ -9,6 +9,7 @@ import { Scene07Delivery } from "./scenes/Scene07Delivery";
 import { Scene08Owner } from "./scenes/Scene08Owner";
 import { Scene09Close } from "./scenes/Scene09Close";
 import { Mix } from "./Mix";
+import { Finish } from "./Finish";
 import timing from "./timing.json";
 import "./fonts";
 
@@ -23,6 +24,7 @@ const Furnishare: React.FC = () => (
       </Series.Sequence>
     ))}
   </Series>
+  <Finish />
   <Mix />
   </>
 );

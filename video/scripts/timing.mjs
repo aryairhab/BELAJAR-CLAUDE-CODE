@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const FPS = 30, BAR = 60, LEAD = 12, TAIL = 18;
+const FPS = 30, BAR = 30, LEAD = 6, TAIL = 10;
+const base = JSON.parse(readFileSync(`${root}/src/baseTiming.json`, "utf8")).scenes;
 const scenes = JSON.parse(readFileSync(`${root}/src/script.json`, "utf8"));
 let start = 0;
 const out = scenes.map((s) => {
@@ -13,7 +14,8 @@ const out = scenes.map((s) => {
   const sec = parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString());
   const voFrames = Math.ceil(sec * FPS);
   const durationFrames = Math.ceil((voFrames + LEAD + TAIL) / BAR) * BAR;
-  const row = { id: s.id, voFrames, voStart: LEAD, startFrame: start, durationFrames };
+  const speed = +(base.find((b) => b.id === s.id).durationFrames / durationFrames).toFixed(4);
+  const row = { id: s.id, voFrames, voStart: LEAD, startFrame: start, durationFrames, speed };
   start += durationFrames;
   return row;
 });

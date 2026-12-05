@@ -1,4 +1,5 @@
-import { interpolate, useCurrentFrame } from "remotion";
+import { useFrame } from "../useFrame";
+import { interpolate } from "remotion";
 import { Bg } from "../Bg";
 import { Camera } from "../Camera";
 import { Device } from "../Device";
@@ -7,7 +8,7 @@ import { Tag, clamp } from "./common";
 import { Easing } from "remotion";
 
 export const Scene05Catalog: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   const scroll = interpolate(f, [0, 170], [250, 1500], { ...clamp, easing: Easing.bezier(0.45, 0, 0.25, 1) });
   return (
     <SceneShell id={5}>

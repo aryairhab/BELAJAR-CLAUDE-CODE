@@ -45,8 +45,11 @@ tt = t(0.9)
 chime = (np.sin(2 * np.pi * 784 * tt) * np.exp(-tt * 5) + np.sin(2 * np.pi * 1175 * np.maximum(tt - 0.12, 0)) * (tt > 0.12) * np.exp(-np.maximum(tt - 0.12, 0) * 5) + 0.3 * np.sin(2 * np.pi * 1568 * tt) * np.exp(-tt * 7))
 save("sfx-chime", chime)
 
-# --- BGM: 120 BPM, A minor, 36 bars (72 s) ---
-BPM = 120; beat = 60 / BPM; bars = 36; total = int(bars * 4 * beat * SR) + SR
+# --- BGM: 120 BPM, A minor, length follows src/timing.json ---
+import json
+timing = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src/timing.json")))
+DUR = timing["totalFrames"] / timing["fps"]
+BPM = 120; beat = 60 / BPM; bars = int(DUR / (4 * beat)) + 1; total = int(bars * 4 * beat * SR) + SR
 mix = np.zeros((total, 2))
 def add(x, at, pan=0.0, gain=1.0):
     i = int(at * SR); j = min(total, i + len(x))
@@ -77,16 +80,16 @@ A, F, C, G = 55.0, 43.65, 65.41, 49.0  # bass roots: A1, F1, C2, G1
 roots = [A, F, C, G]
 chords = [[220, 261.63, 329.63], [174.61, 220, 261.63], [261.63, 329.63, 392], [196, 246.94, 293.66]]
 arp_notes = [440, 523.25, 659.25, 523.25]
-scene_bars = [0, 6, 9, 13, 18, 21, 25, 28, 33]
-K, H, B, C2 = (lambda b: b >= 6), (lambda b: b >= 9), (lambda b: b >= 9), (lambda b: b >= 13)
+OUT = bars - 3  # outro bar
+K, H, B, C2 = (lambda b: b >= 5), (lambda b: b >= 7), (lambda b: b >= 7), (lambda b: b >= 10)
 for bar in range(bars):
     t0 = bar * 4 * beat
     chord = (bar // 2) % 4
-    if bar % 2 == 0: add(pad(chords[chord], 8 * beat), t0, gain=0.9 if bar < 33 else 1.0)
-    outro = bar >= 33
-    if K(bar) and not (outro and bar > 33):
+    if bar % 2 == 0: add(pad(chords[chord], 8 * beat), t0, gain=0.9 if bar < OUT else 1.0)
+    outro = bar >= OUT
+    if K(bar) and not (outro and bar > OUT):
         for b in range(4): add(kick(), t0 + b * beat, gain=0.9)
-    if bar in (5, 8, 12, 17, 20, 24, 27, 32): add(clap(), t0 + 3.5 * beat, gain=0.5)  # fills before scene changes
+    if bar in (4, 6, 9, 13, 15, 18, 20, OUT - 1): add(clap(), t0 + 3.5 * beat, gain=0.5)  # fills before scene changes
     if H(bar) and not outro:
         for b in range(8): add(hat(b % 2 == 1), t0 + b * beat / 2, pan=0.3 if b % 2 else -0.3, gain=0.5)
     if C2(bar) and not outro:
@@ -96,14 +99,14 @@ for bar in range(bars):
         for b in range(8):
             f = r * (2 if b % 4 == 3 else 1)
             add(bass(f, beat / 2 * 0.9), t0 + b * beat / 2, gain=0.8)
-    if bar >= 18 and not outro:
+    if bar >= 14 and not outro:
         for b in range(8): add(pluck(arp_notes[(b + bar) % 4] * (0.5 if chord in (1, 3) else 1)), t0 + b * beat / 2 + beat / 4, pan=0.4 if b % 2 else -0.4, gain=0.35)
-    if bar < 6:  # sparse intro: soft sub pulse on beats
+    if bar < 5:  # sparse intro: soft sub pulse on beats
         for b in range(4): add(kick(), t0 + b * beat, gain=0.18)
-add(kick(), 33 * 4 * beat, gain=1.1)
+add(kick(), OUT * 4 * beat, gain=1.1)
 # gentle master fade out over the last 2 bars
 n = np.arange(total); fade = np.clip((total - n) / (3.5 * SR), 0, 1)
 mix = mix * fade[:, None]
-mix = mix[: int(72 * SR)]
+mix = mix[: int(DUR * SR)]
 save("bgm", mix * 0.9)
 print("ok", {f: os.path.getsize(f"{out}/{f}") // 1024 for f in os.listdir(out) if f.endswith(".wav")})

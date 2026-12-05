@@ -1,4 +1,5 @@
-import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { useFrame } from "./useFrame";
+import { Easing, interpolate } from "remotion";
 import type { CSSProperties, ReactNode } from "react";
 
 export type CamKey = { f: number; x?: number; y?: number; z?: number; rx?: number; ry?: number; rz?: number; s?: number };
@@ -15,7 +16,7 @@ const channel = (keys: CamKey[], frame: number, k: keyof Omit<CamKey, "f">, fall
 export const Camera: React.FC<{ keys: CamKey[]; perspective?: number; style?: CSSProperties; children: ReactNode }> = ({
   keys, perspective = 1600, style, children,
 }) => {
-  const frame = useCurrentFrame();
+  const frame = useFrame();
   const x = channel(keys, frame, "x", 0), y = channel(keys, frame, "y", 0), z = channel(keys, frame, "z", 0);
   const rx = channel(keys, frame, "rx", 0), ry = channel(keys, frame, "ry", 0), rz = channel(keys, frame, "rz", 0);
   const s = channel(keys, frame, "s", 1);

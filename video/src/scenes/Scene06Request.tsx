@@ -1,4 +1,5 @@
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { useFrame } from "../useFrame";
+import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { Bg } from "../Bg";
 import { Camera } from "../Camera";
 import { Device } from "../Device";
@@ -7,9 +8,8 @@ import { Headline, Tag, clamp, outExpo, useReveal } from "./common";
 import { brand } from "../brand";
 
 export const Scene06Request: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   const fly = interpolate(f, [0, 34], [0, 1], { ...clamp, easing: outExpo });
-  const blur = interpolate(f, [0, 20, 96, 130], [10, 0, 0, 0], clamp);
   const ring = useReveal(100, 24);
   return (
     <SceneShell id={6}>
@@ -23,9 +23,9 @@ export const Scene06Request: React.FC = () => {
       </AbsoluteFill>
       {/* phone flies in with a tilt, then a slow tilt-shift settle */}
       <Camera keys={[{ f: 0, rx: 14, ry: -18 }, { f: 240, rx: -4, ry: 10, z: 120 }]} perspective={1400}>
-        <Device kind="phone" shot="request-phone.jpg" style={{
-          left: "72%", transform: `translate3d(0, ${(1 - fly) * 1300}px, 0) rotateZ(${(1 - fly) * 28}deg)`, filter: `blur(${blur}px)`,
-        }} />
+        <div style={{ position: "absolute", inset: 0, transform: `translate3d(0, ${(1 - fly) * 1300}px, 0) rotateZ(${(1 - fly) * 28}deg)`, transformOrigin: "72% 50%" }}>
+          <Device kind="phone" shot="request-phone-s.jpg" style={{ left: "72%" }} />
+        </div>
         <Tag at={120} style={{ left: 1100, top: 760, transform: "translateZ(160px)" }} accent>WhatsApp confirmation</Tag>
       </Camera>
     </SceneShell>

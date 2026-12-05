@@ -1,4 +1,5 @@
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { useFrame } from "../useFrame";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile } from "remotion";
 import { Bg } from "../Bg";
 import { Camera } from "../Camera";
 import { SceneShell } from "../Scene";
@@ -7,7 +8,7 @@ import { brand } from "../brand";
 const items = ["sofa-lounge-2-dudukan", "meja-makan-kayu-4-orang", "kursi-kafe-stackable", "oven-konveksi-5-tray", "mesin-espresso-2-group", "showcase-kue-kaca"];
 
 export const Scene02Idle: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   const lit = interpolate(f, [75, 90], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
   return (
     <SceneShell id={2}>

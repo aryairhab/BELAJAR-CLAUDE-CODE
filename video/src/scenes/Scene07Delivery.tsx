@@ -1,4 +1,5 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { useFrame } from "../useFrame";
+import { AbsoluteFill, interpolate } from "remotion";
 import { Bg } from "../Bg";
 import { Camera } from "../Camera";
 import { SceneShell } from "../Scene";
@@ -9,7 +10,7 @@ const steps = ["Delivery", "Inspection", "Approval", "Payment"];
 const at = [24, 52, 80, 118];
 
 export const Scene07Delivery: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   return (
     <SceneShell id={7}>
       <Bg />

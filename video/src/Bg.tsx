@@ -1,9 +1,10 @@
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { useFrame } from "./useFrame";
+import { AbsoluteFill } from "remotion";
 import { brand } from "./brand";
 
 /** Dark editorial background with slow-drifting orange light pools (same mood as the site). */
 export const Bg: React.FC<{ hue?: number }> = ({ hue = 1 }) => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   const a = Math.sin(f / 70) * 8, b = Math.cos(f / 90) * 8;
   return (
     <AbsoluteFill

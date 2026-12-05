@@ -1,4 +1,5 @@
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { useFrame } from "../useFrame";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile } from "remotion";
 import { Bg } from "../Bg";
 import { Camera } from "../Camera";
 import { SceneShell } from "../Scene";
@@ -8,7 +9,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const out = Easing.bezier(0.16, 1, 0.3, 1);
 
 const Chip: React.FC<{ label: string; x: number; at: number }> = ({ label, x, at }) => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   const p = interpolate(f, [at, at + 14], [0, 1], { ...clamp, easing: out });
   return (
     <div style={{
@@ -20,7 +21,7 @@ const Chip: React.FC<{ label: string; x: number; at: number }> = ({ label, x, at
 };
 
 export const Scene03Reveal: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   // whip pan in (0-14), then match-cut zoom through the logo mark
   const streak = interpolate(f, [0, 8, 14], [1, 1, 0], clamp);
   const logoScale = interpolate(f, [0, 14, 60, 80], [0.9, 1, 1, 1], clamp);
@@ -42,7 +43,7 @@ export const Scene03Reveal: React.FC = () => {
         <Chip label="Owners who have it" x={1160} at={112} />
         <div style={{ position: "absolute", top: 800, left: 1068 - 80 * link, width: 160 * link, height: 6, background: brand.orange, borderRadius: 3, opacity: link > 0 ? 1 : 0 }} />
       </Camera>
-      <AbsoluteFill style={{ background: `linear-gradient(90deg, transparent, rgba(255,121,0,0.85), transparent)`, opacity: streak, mixBlendMode: "screen" }} />
+      <AbsoluteFill style={{ background: `linear-gradient(90deg, transparent, rgba(255,121,0,0.5), transparent)`, opacity: streak * 0.45, mixBlendMode: "screen" }} />
     </SceneShell>
   );
 };

@@ -2,8 +2,12 @@ import timing from "./timing.json";
 
 export type Cue = { frame: number; file: string; volume: number };
 
-const start = (id: number) => timing.scenes.find((s) => s.id === id)!.startFrame;
-const at = (id: number, local: number, file: string, volume = 0.6): Cue => ({ frame: start(id) + local, file, volume });
+const scene = (id: number) => timing.scenes.find((s) => s.id === id)! as { startFrame: number; speed?: number };
+/** `local` is in authored-timeline frames; scenes are compressed by `speed`, so cues scale with them. */
+const at = (id: number, local: number, file: string, volume = 0.6): Cue => {
+  const s = scene(id);
+  return { frame: s.startFrame + Math.round(local / (s.speed ?? 1)), file, volume };
+};
 
 /** Sound effects, placed on cuts and on the same local frames the visuals animate on. */
 export const sfxCues: Cue[] = [

@@ -1,4 +1,5 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { useFrame } from "../useFrame";
+import { AbsoluteFill, interpolate } from "remotion";
 import { Bg } from "../Bg";
 import { Camera } from "../Camera";
 import { Device } from "../Device";
@@ -6,7 +7,7 @@ import { SceneShell } from "../Scene";
 import { Tag, clamp } from "./common";
 
 export const Scene04Needs: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   const toCatalog = interpolate(f, [200, 220], [0, 1], clamp);
   return (
     <SceneShell id={4}>

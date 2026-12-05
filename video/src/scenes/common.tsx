@@ -1,11 +1,12 @@
-import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { useFrame } from "../useFrame";
+import { Easing, interpolate } from "remotion";
 import { brand } from "../brand";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const outExpo = Easing.bezier(0.16, 1, 0.3, 1);
 
 /** 0 -> 1 spring-like reveal starting at local frame `at`. */
-export const useReveal = (at: number, len = 14) => interpolate(useCurrentFrame(), [at, at + len], [0, 1], { ...clamp, easing: outExpo });
+export const useReveal = (at: number, len = 14) => interpolate(useFrame(), [at, at + len], [0, 1], { ...clamp, easing: outExpo });
 
 export const Tag: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSProperties; accent?: boolean }> = ({ at, children, style, accent }) => {
   const p = useReveal(at);

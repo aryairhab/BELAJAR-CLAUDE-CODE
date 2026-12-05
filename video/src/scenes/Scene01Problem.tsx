@@ -1,4 +1,5 @@
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { useFrame } from "../useFrame";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile } from "remotion";
 import { Bg } from "../Bg";
 import { Camera } from "../Camera";
 import { SceneShell } from "../Scene";
@@ -9,7 +10,7 @@ const pop = (f: number, at: number) =>
   interpolate(f, [at, at + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
 
 const Line: React.FC<{ at: number; children: React.ReactNode; size?: number; color?: string }> = ({ at, children, size = 150, color = brand.soft }) => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   const p = pop(f, at);
   return (
     <div style={{ fontFamily: brand.font, fontWeight: 800, fontSize: size, lineHeight: 0.95, letterSpacing: "-0.04em", color, opacity: p, translate: `0 ${(1 - p) * 60}px` }}>
@@ -19,7 +20,7 @@ const Line: React.FC<{ at: number; children: React.ReactNode; size?: number; col
 };
 
 export const Scene01Problem: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   const blur = interpolate(f, [0, 40, 130, 150], [18, 0, 0, 8], { extrapolateRight: "clamp" });
   const dim = interpolate(f, [120, 150], [0.45, 0.82], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (

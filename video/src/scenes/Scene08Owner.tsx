@@ -1,4 +1,5 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { useFrame } from "../useFrame";
+import { AbsoluteFill, interpolate } from "remotion";
 import { Bg } from "../Bg";
 import { Camera } from "../Camera";
 import { Device } from "../Device";
@@ -10,7 +11,7 @@ const steps = ["Submit with photos", "Verification", "In-person inspection", "Ag
 const at = [70, 105, 140, 180, 225];
 
 export const Scene08Owner: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useFrame();
   const scroll = interpolate(f, [30, 280], [0, 900], clamp);
   return (
     <SceneShell id={8}>

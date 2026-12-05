@@ -1,0 +1,69 @@
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "id": 1,
+      "voFrames": 298,
+      "voStart": 12,
+      "startFrame": 0,
+      "durationFrames": 360
+    },
+    {
+      "id": 2,
+      "voFrames": 114,
+      "voStart": 12,
+      "startFrame": 360,
+      "durationFrames": 180
+    },
+    {
+      "id": 3,
+      "voFrames": 167,
+      "voStart": 12,
+      "startFrame": 540,
+      "durationFrames": 240
+    },
+    {
+      "id": 4,
+      "voFrames": 221,
+      "voStart": 12,
+      "startFrame": 780,
+      "durationFrames": 300
+    },
+    {
+      "id": 5,
+      "voFrames": 96,
+      "voStart": 12,
+      "startFrame": 1080,
+      "durationFrames": 180
+    },
+    {
+      "id": 6,
+      "voFrames": 155,
+      "voStart": 12,
+      "startFrame": 1260,
+      "durationFrames": 240
+    },
+    {
+      "id": 7,
+      "voFrames": 144,
+      "voStart": 12,
+      "startFrame": 1500,
+      "durationFrames": 180
+    },
+    {
+      "id": 8,
+      "voFrames": 211,
+      "voStart": 12,
+      "startFrame": 1680,
+      "durationFrames": 300
+    },
+    {
+      "id": 9,
+      "voFrames": 93,
+      "voStart": 12,
+      "startFrame": 1980,
+      "durationFrames": 180
+    }
+  ],
+  "totalFrames": 2160
+}
