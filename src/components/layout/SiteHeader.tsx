@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,7 +11,7 @@ import { Close, List, Menu } from "@/components/ui/Icons";
 export function Logo() {
   return (
     <span className="inline-flex items-center gap-2 text-[19px] font-bold tracking-tight">
-      <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-md bg-orange text-[#17191B] text-[17px] font-extrabold">F</span>
+      <Image src="/images/logo.png" alt="" aria-hidden="true" width={38} height={32} className="h-8 w-auto" priority />
       <span className={"text-obsidian"}>FURNISHARE</span>
     </span>
   );
