@@ -21,16 +21,16 @@ Status: [x] sudah ada foto, [ ] masih ilustrasi.
 | [x] | `deep-fryer-ganda.jpg` | Deep Fryer Ganda | commercial deep fryer |
 | [x] | `oven-konveksi-5-tray.jpg` | Oven Konveksi 5 Tray | commercial convection oven |
 | [x] | `meja-kerja-stainless.jpg` | Meja Kerja Stainless Steel | stainless steel work table kitchen |
-| [ ] | `sink-stainless-2-bak.jpg` | Sink Stainless 2 Bak | stainless steel kitchen sink |
-| [ ] | `exhaust-hood-stainless.jpg` | Exhaust Hood Stainless | kitchen exhaust hood |
+| [x] | `sink-stainless-2-bak.jpg` | Sink Stainless 2 Bak | stainless steel kitchen sink |
+| [x] | `exhaust-hood-stainless.jpg` | Exhaust Hood Stainless | kitchen exhaust hood |
 | [ ] | `chiller-freezer-2-pintu.jpg` | Chiller/Freezer 2 Pintu | commercial refrigerator |
 | [ ] | `dishwasher-undercounter.jpg` | Dishwasher Undercounter | commercial dishwasher |
 | [x] | `mesin-espresso-2-group.jpg` | Mesin Espresso 2 Group | espresso machine |
 | [ ] | `grinder-kopi-komersial.jpg` | Grinder Kopi Komersial | coffee grinder |
 | [ ] | `blender-komersial.jpg` | Blender Komersial | commercial blender |
-| [ ] | `ice-maker-50kg.jpg` | Ice Maker 50 kg/hari | ice machine |
+| [x] | `ice-maker-50kg.jpg` | Ice Maker 50 kg/hari | ice machine |
 | [ ] | `juicer-komersial.jpg` | Juicer Komersial | juice machine |
-| [ ] | `showcase-kue-kaca.jpg` | Showcase Kue Kaca | bakery display case |
-| [ ] | `display-pendingin-minuman.jpg` | Display Pendingin Minuman | beverage display refrigerator |
-| [ ] | `food-warmer-kaca.jpg` | Food Warmer Kaca | food warmer display |
+| [x] | `showcase-kue-kaca.jpg` | Showcase Kue Kaca | bakery display case |
+| [x] | `display-pendingin-minuman.jpg` | Display Pendingin Minuman | beverage display refrigerator |
+| [x] | `food-warmer-kaca.jpg` | Food Warmer Kaca | food warmer display |
 | [ ] | `rak-display-roti.jpg` | Rak Display Roti | bakery bread rack |
