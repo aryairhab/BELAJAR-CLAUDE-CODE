@@ -10,7 +10,7 @@ const items = ["sofa-lounge-2-dudukan", "meja-makan-kayu-4-orang", "kursi-kafe-s
 
 export const Scene02Idle: React.FC = () => {
   const f = useFrame();
-  const lit = interpolate(f, [wordAuthored(2, 6), wordAuthored(2, 6) + 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
+  const lit = interpolate(f, [wordAuthored(2, 3), wordAuthored(2, 3) + 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
   return (
     <SceneShell id={2}>
       <Bg hue={0.7} />
@@ -31,11 +31,11 @@ export const Scene02Idle: React.FC = () => {
           })}
         </div>
       </Camera>
-      <Slot from={wordFrame(2, 1)} to={wordFrame(2, 6)} style={{ position: "absolute", left: 140, top: 110 }}>
-        <WLine at={wordFrame(2, 1)} size={130}>Great gear.</WLine>
-      </Slot>
-      <Slot from={wordFrame(2, 6)} style={{ position: "absolute", left: 140, top: 110 }}>
-        <WLine at={wordFrame(2, 6)} size={130}>Going to <span style={{ color: brand.orange }}>waste.</span></WLine>
+      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(11,12,13,0.9) 0%, rgba(11,12,13,0.55) 45%, transparent 75%)" }} />
+      <Slot from={wordFrame(2, 0)} style={{ position: "absolute", left: 140, top: 150, display: "flex", flexDirection: "column", gap: 10 }}>
+        <WLine at={wordFrame(2, 0)} size={118}>Some need it.</WLine>
+        <WLine at={wordFrame(2, 3)} size={118}>Some own it.</WLine>
+        <WLine at={wordFrame(2, 6)} size={118} color={brand.orange}>They haven't met.</WLine>
       </Slot>
     </SceneShell>
   );

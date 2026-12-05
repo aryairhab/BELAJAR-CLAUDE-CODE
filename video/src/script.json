@@ -23,13 +23,21 @@
   {
     "id": 2,
     "vo": "Meanwhile, perfectly good furniture and equipment sit unused.",
-    "spoken": "Meanwhile, great furniture and equipment are going to waste!",
-    "sub": "Padahal di luar sana, furnitur dan peralatan bagus dibiarkan menganggur!",
+    "spoken": "Some need equipment. Others own it. They just haven't met yet!",
+    "sub": "Ada yang butuh peralatan. Ada yang memilikinya. Mereka hanya belum bertemu!",
     "spokenEn": "Meanwhile, perfectly good furniture and equipment sit unused.",
     "pairs": [
       [
-        "Meanwhile, great furniture and equipment are going to waste!",
-        "Padahal di luar sana, furnitur dan peralatan bagus dibiarkan menganggur!"
+        "Some need equipment.",
+        "Ada yang butuh peralatan."
+      ],
+      [
+        "Others own it.",
+        "Ada yang memilikinya."
+      ],
+      [
+        "They just haven't met yet!",
+        "Mereka hanya belum bertemu!"
       ]
     ]
   },

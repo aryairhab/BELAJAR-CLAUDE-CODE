@@ -25,7 +25,7 @@ export const sfxCues: Cue[] = [
   word(1, 14, "sfx-click"), word(1, 15, "sfx-click"), word(1, 16, "sfx-click"), word(1, 17, "sfx-chime", 0.45),
   word(1, 26, "sfx-hit", 0.75),
   // scene 2
-  at(2, -6, "sfx-whoosh", 0.5), at(2, 75, "sfx-chime", 0.5),
+  at(2, -6, "sfx-whoosh", 0.5), word(2, 0, "sfx-tick"), word(2, 3, "sfx-tick"), word(2, 6, "sfx-chime", 0.45),
   // scene 3: riser into the reveal, whip pan, chips
   at(2, 120, "sfx-riser", 0.55), at(3, 0, "sfx-hit", 0.9), at(3, 0, "sfx-whoosh", 0.6), at(3, 26, "sfx-click"),
   at(3, 100, "sfx-click"), at(3, 112, "sfx-click"), at(3, 140, "sfx-chime", 0.5),

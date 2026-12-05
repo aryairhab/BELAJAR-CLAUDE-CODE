@@ -28,14 +28,19 @@
  ],
  "2": [
   {
-   "text": "Padahal di luar sana,",
+   "text": "Ada yang butuh peralatan.",
    "from": 0.1,
-   "to": 0.958
+   "to": 0.948
   },
   {
-   "text": "furnitur dan peralatan bagus dibiarkan menganggur!",
-   "from": 0.958,
-   "to": 3.001
+   "text": "Ada yang memilikinya.",
+   "from": 1.266,
+   "to": 1.881
+  },
+  {
+   "text": "Mereka hanya belum bertemu!",
+   "from": 2.204,
+   "to": 3.198
   }
  ],
  "3": [

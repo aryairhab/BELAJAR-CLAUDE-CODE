@@ -50,39 +50,60 @@ def fade(x, a=0.004, r=0.03):
 def pan_lr(x, a, b):
     g = np.linspace(a, b, len(x)); return np.stack([x * np.sqrt(0.5 * (1 - g)), x * np.sqrt(0.5 * (1 + g))], 1)
 
-# whoosh: air sweeps up then falls, travelling left to right, with a soft low body
-tt = t(0.8); noise = rng.standard_normal(len(tt)); shape = np.sin(np.pi * (tt / 0.8) ** 0.8) ** 2
-air = sweep_lp(noise, 600, 9000) - sweep_lp(noise, 150, 900)
-body = lowpass(noise, 300) * 1.6
-save("sfx-whoosh", pan_lr(fade((air * 0.9 + body * 0.4) * shape, 0.03, 0.2), -0.8, 0.8))
+# ---- futuristic palette: FM pings, warp sweeps, sub drops, bit-crushed bursts, ping-pong echoes ----
+def chirp(f0, f1, d, expo=True):
+    n = int(d * SR); k = np.linspace(0, 1, n)
+    f = f0 * (f1 / f0) ** k if expo else f0 + (f1 - f0) * k
+    return np.sin(2 * np.pi * np.cumsum(f) / SR)
+def fm(fc, ratio, index, d, decay):
+    tt = t(d); return np.sin(2 * np.pi * fc * tt + index * np.exp(-tt * decay * 1.5) * np.sin(2 * np.pi * fc * ratio * tt)) * np.exp(-tt * decay)
+def pingpong(x, time=0.11, fb=0.38, taps=5):
+    """Stereo ping-pong echo for a mono signal -> stereo."""
+    d = int(time * SR); n = len(x) + d * (taps + 1)
+    L = np.zeros(n); R = np.zeros(n); g = 1.0
+    for i in range(taps + 1):
+        tgt = L if i % 2 == 0 else R
+        tgt[i * d:i * d + len(x)] += x * g; g *= fb
+    return np.stack([L, R], 1)
+def flange(x, depth_ms=4.0, rate=0.7, mix=0.6):
+    n = len(x); idx = np.arange(n); lfo = (np.sin(2 * np.pi * rate * idx / SR) * 0.5 + 0.5) * depth_ms * SR / 1000 + 8
+    src = np.clip((idx - lfo).astype(int), 0, n - 1); return x + mix * x[src]
+def crush(x, bits=4): q = 2 ** bits; return np.round(x * q) / q
 
-# impact: sub boom + thump + noise transient, long reverb tail
-tt = t(1.4); f = 42 + 90 * np.exp(-tt * 14)
-boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 3.0)
-thump = np.sin(2 * np.pi * np.cumsum(70 + 160 * np.exp(-tt * 40)) / SR) * np.exp(-tt * 12)
-crack = (rng.standard_normal(len(tt)) - lowpass(rng.standard_normal(len(tt)), 2500)) * np.exp(-tt * 38) * 0.45
-save("sfx-hit", reverb(fade(boom * 0.9 + thump * 0.7 + crack, 0.001, 0.2), tail=1.4, wet=0.28))
+# warp sweep: rising FM chirp + airy noise, flanged, travelling left -> right
+tt = t(0.9); shape = np.sin(np.pi * (tt / 0.9) ** 0.75) ** 2
+sweep = chirp(160, 5200, 0.9) * 0.7 + (sweep_lp(rng.standard_normal(len(tt)), 400, 10000) - sweep_lp(rng.standard_normal(len(tt)), 100, 600)) * 0.5
+save("sfx-whoosh", pan_lr(fade(flange(sweep) * shape, 0.03, 0.2), -0.85, 0.85))
 
-# riser: rising filtered noise + shimmering fifth stack, ends in a hard cut before the hit
-tt = t(2.0); n = rng.standard_normal(len(tt)); g = (tt / 2.0) ** 2.2
-shim = sum(np.sin(2 * np.pi * np.cumsum(fr * 2 ** (tt * 1.6)) / SR) * 0.12 for fr in (220, 329.6, 440))
-save("sfx-riser", pan_lr(fade((sweep_lp(n, 250, 11000) * 0.8 + shim) * g, 0.1, 0.01), -0.5, 0.5))
-
-# tick: tiny glassy tap
-tt = t(0.14)
-save("sfx-tick", reverb(fade((np.sin(2 * np.pi * 3100 * tt) + 0.4 * np.sin(2 * np.pi * 4650 * tt)) * np.exp(-tt * 70), 0.0008, 0.02), tail=0.3, wet=0.25))
-
-# click: soft, rounded UI press (down tone + body)
-tt = t(0.22)
-body = np.sin(2 * np.pi * np.cumsum(520 * np.exp(-tt * 18) + 380) / SR) * np.exp(-tt * 26)
-top = np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 60) * 0.35
-save("sfx-click", reverb(fade(body + top, 0.001, 0.03), tail=0.35, wet=0.3))
-
-# chime: glass bell, inharmonic partials, long reverb
+# impact: sub drop + detuned saw stack + bit-crushed burst, big tail
 tt = t(1.6)
-bell = sum(a * np.sin(2 * np.pi * fr * tt) * np.exp(-tt * d) for fr, a, d in ((880, 1, 3.2), (2430, 0.45, 4.5), (4750, 0.2, 6.5), (1320, 0.5, 3.8)))
-bell2 = np.concatenate([np.zeros(int(0.11 * SR)), bell[: -int(0.11 * SR)]]) * (np.sin(0.0 * tt) + 0.0)
-save("sfx-chime", reverb(fade(bell, 0.002, 0.3), tail=1.6, wet=0.4))
+sub = np.sin(2 * np.pi * np.cumsum(36 + 130 * np.exp(-tt * 8)) / SR) * np.exp(-tt * 2.4)
+saws = sum(2 * ((tt * f0) % 1) - 1 for f0 in (73.4, 73.9, 110.2)) / 3
+stack = lowpass(saws, 1400) * np.exp(-tt * 5) * 0.5
+burst = crush(rng.standard_normal(len(tt)) - lowpass(rng.standard_normal(len(tt)), 3000), 3) * np.exp(-tt * 28) * 0.35
+save("sfx-hit", reverb(fade(sub * 0.95 + stack + burst, 0.001, 0.25), tail=1.5, wet=0.3))
+
+# riser: saw stack climbing two octaves through a rising filter, plus bright noise; hard cut at the top
+tt = t(2.0); g = (tt / 2.0) ** 2.0
+f = 110 * 2 ** (tt * 1.2)
+saw = sum(2 * ((np.cumsum(f * m) / SR) % 1) - 1 for m in (1.0, 1.007, 0.5)) / 3
+riser = sweep_lp(saw, 250, 9000) * 0.8 + sweep_lp(rng.standard_normal(len(tt)), 600, 12000) * 0.5
+save("sfx-riser", pan_lr(fade(flange(riser, 3.0, 0.4, 0.5) * g, 0.1, 0.01), -0.6, 0.6))
+
+# data blip: 45 ms chirp
+tt = t(0.12); blip = chirp(2400, 5200, 0.12) * np.exp(-tt * 42)
+save("sfx-tick", pingpong(fade(blip, 0.0006, 0.01), 0.06, 0.3, 2))
+
+# holo tap: falling ping with ping-pong echo
+tt = t(0.25); ping = np.sin(2 * np.pi * np.cumsum(900 + 1200 * np.exp(-tt * 20)) / SR) * np.exp(-tt * 22) + 0.3 * np.sin(2 * np.pi * 3600 * tt) * np.exp(-tt * 50)
+save("sfx-click", pingpong(fade(ping, 0.0008, 0.03), 0.09, 0.36, 4))
+
+# confirm: quick rising FM arpeggio E5-B5-E6 with echo
+notes = [(659.3, 0.0), (987.8, 0.075), (1318.5, 0.15)]
+arp = np.zeros(int(1.2 * SR))
+for fr, off in notes:
+    bell = fm(fr, 2.0, 1.6, 0.9, 5.5); i = int(off * SR); arp[i:i + len(bell)] += bell
+save("sfx-chime", reverb(pingpong(fade(arp, 0.002, 0.2), 0.14, 0.4, 4)[:, 0], tail=1.4, wet=0.35))
 
 # --- BGM: 120 BPM, A minor, length follows src/timing.json ---
 import json
