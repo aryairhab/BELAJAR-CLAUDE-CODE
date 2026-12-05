@@ -13,8 +13,7 @@ export default async function AdminLogin() {
   return (
     <div className="container-site grid place-items-center py-20">
       <div className="card w-full max-w-md p-8">
-        <p className="eyebrow">Area terproteksi</p>
-        <h1 className="mt-2 text-[28px]">Masuk Admin</h1>
+        <h1 className="text-[34px] font-bold tracking-tight">Masuk Admin</h1>
         {configured ? (
           <div className="mt-6"><LoginForm /></div>
         ) : (

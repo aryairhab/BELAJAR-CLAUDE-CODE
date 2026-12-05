@@ -15,12 +15,12 @@ const featuredSlugs = [
   "sofa-lounge-2-dudukan", "kompor-gas-4-tungku", "kursi-kafe-stackable",
 ];
 const tileLayout = [
-  "lg:col-span-7 lg:row-span-2 min-h-[460px] lg:min-h-[640px]",
-  "lg:col-span-5 min-h-[300px]",
-  "lg:col-span-5 min-h-[300px]",
-  "lg:col-span-4 min-h-[340px]",
-  "lg:col-span-4 min-h-[340px]",
-  "lg:col-span-4 min-h-[340px]",
+  "lg:col-span-7 lg:row-span-2 min-h-[380px] lg:min-h-[640px]",
+  "lg:col-span-5 min-h-[240px]",
+  "lg:col-span-5 min-h-[240px]",
+  "lg:col-span-4 min-h-[240px]",
+  "lg:col-span-4 min-h-[240px]",
+  "lg:col-span-4 min-h-[240px]",
 ];
 
 const benefits = [
@@ -50,7 +50,7 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section className="px-3 pt-3" aria-labelledby="judul-utama">
-        <div className="relative isolate flex min-h-[860px] flex-col overflow-hidden rounded-[28px] bg-deep lg:h-[calc(100svh-24px)] lg:min-h-[780px] lg:rounded-[40px]">
+        <div className="relative isolate flex min-h-[780px] flex-col overflow-hidden rounded-[28px] bg-deep lg:h-[calc(100svh-24px)] lg:min-h-[780px] lg:rounded-[40px]">
           {heroPhoto && <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="hero-photo -z-30 object-cover object-[68%_50%]" />}
           <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-r from-[#0b0c0d] via-[#0b0c0d]/75 to-[#0b0c0d]/10" />
           <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-t from-[#0b0c0d]/95 via-transparent to-[#0b0c0d]/60" />
@@ -109,7 +109,7 @@ export default function HomePage() {
       <BusinessNeeds />
 
       {/* CATALOGUE */}
-      <section aria-labelledby="unggulan" className="glow-section py-20 lg:py-28">
+      <section aria-labelledby="unggulan" className="glow-section py-14 lg:py-28">
         <div className="container-site">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-8">
@@ -152,7 +152,7 @@ export default function HomePage() {
       </section>
 
       {/* CINEMATIC STATEMENT */}
-      <section aria-labelledby="pernyataan" className="frame relative isolate flex min-h-[620px] items-end overflow-hidden lg:min-h-[720px]">
+      <section aria-labelledby="pernyataan" className="frame relative isolate flex min-h-[460px] items-end overflow-hidden lg:min-h-[720px]">
         {heroPhoto && <Image src={heroPhoto} alt="" fill sizes="100vw" className="-z-20 object-cover object-[12%_70%]" />}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0c0d] via-[#0b0c0d]/55 to-[#0b0c0d]/25" />
         <div className="container-site w-full pb-14 pt-32 lg:pb-20">
@@ -167,7 +167,7 @@ export default function HomePage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section aria-labelledby="alur" className="py-20 lg:py-28">
+      <section aria-labelledby="alur" className="py-14 lg:py-28">
         <div className="container-site">
           <Reveal>
             <h2 id="alur" className="h-section max-w-4xl">Dari pilih produk sampai <span className="text-orange">sewa aktif</span>.</h2>
@@ -190,7 +190,7 @@ export default function HomePage() {
       </section>
 
       {/* BENEFITS + TRUST */}
-      <section aria-labelledby="manfaat" className="frame panel-glow py-20 lg:py-28">
+      <section aria-labelledby="manfaat" className="frame panel-glow py-14 lg:py-28">
         <div className="container-site grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <h2 id="manfaat" className="h-section lg:sticky lg:top-28">Mengapa <span className="text-orange">menyewa</span>, bukan membeli?</h2>
@@ -242,7 +242,7 @@ export default function HomePage() {
       </section>
 
       {/* TRUST */}
-      <section aria-labelledby="layanan" className="py-20 lg:py-28">
+      <section aria-labelledby="layanan" className="py-14 lg:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <h2 id="layanan" className="h-section">Transparan sejak <span className="text-orange">awal</span>.</h2>
