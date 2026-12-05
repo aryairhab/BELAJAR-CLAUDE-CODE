@@ -31,31 +31,71 @@ def sweep_lp(x, f0, f1):
         a = np.exp(-2 * np.pi * fc[i] / SR); s = (1 - a) * x[i] + a * s; y[i] = s
     return y
 
-# --- SFX ---
-tt = t(0.7); noise = rng.standard_normal(len(tt))
-save("sfx-whoosh", env(sweep_lp(noise, 400, 7000) * np.sin(np.pi * tt / 0.7) ** 1.5, 0.02, 0.25))
-tt = t(0.9); f = 110 * np.exp(-tt * 4) + 38
-hit = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 3.2) + 0.5 * lowpass(rng.standard_normal(len(tt)), 3000) * np.exp(-tt * 14)
-save("sfx-hit", hit)
-tt = t(2.0); n = rng.standard_normal(len(tt))
-save("sfx-riser", env(sweep_lp(n, 300, 9000) * (tt / 2.0) ** 2 + 0.25 * np.sin(2 * np.pi * np.cumsum(200 * 2 ** (tt * 2.2)) / SR) * (tt / 2.0), 0.05, 0.03))
-tt = t(0.12); save("sfx-tick", np.sin(2 * np.pi * 1800 * tt) * np.exp(-tt * 55) + 0.3 * rng.standard_normal(len(tt)) * np.exp(-tt * 90))
-tt = t(0.25); save("sfx-click", (np.sin(2 * np.pi * 900 * tt) + 0.5 * np.sin(2 * np.pi * 1350 * tt)) * np.exp(-tt * 28))
-tt = t(0.9)
-chime = (np.sin(2 * np.pi * 784 * tt) * np.exp(-tt * 5) + np.sin(2 * np.pi * 1175 * np.maximum(tt - 0.12, 0)) * (tt > 0.12) * np.exp(-np.maximum(tt - 0.12, 0) * 5) + 0.3 * np.sin(2 * np.pi * 1568 * tt) * np.exp(-tt * 7))
-save("sfx-chime", chime)
+# --- SFX (layered, stereo, with a small synthetic room reverb) ---
+def reverb(x, tail=1.1, wet=0.35, seed=3):
+    """Convolution with an exponentially decaying noise impulse response (stereo decorrelated)."""
+    r = np.random.default_rng(seed); n = int(tail * SR); k = np.arange(n) / SR
+    outc = []
+    for ch in range(2):
+        ir = r.standard_normal(n) * np.exp(-k * 5.5) * (1 - np.exp(-k * 200))
+        ir = ir - lowpass(ir, 600) * 0.0  # keep full band, damp highs below
+        ir = lowpass(ir, 5500)
+        L = len(x) + n; N = 1 << (L - 1).bit_length()
+        y = np.fft.irfft(np.fft.rfft(x, N) * np.fft.rfft(ir, N), N)[:L]
+        outc.append(y / (np.max(np.abs(y)) + 1e-9) * np.max(np.abs(x)) * wet)
+    dry = np.stack([np.pad(x, (0, n)), np.pad(x, (0, n))], 1)
+    return dry + np.stack(outc, 1)
+def fade(x, a=0.004, r=0.03):
+    na, nr = int(a * SR), int(r * SR); x = x.copy(); x[:na] *= np.linspace(0, 1, na); x[-nr:] *= np.linspace(1, 0, nr); return x
+def pan_lr(x, a, b):
+    g = np.linspace(a, b, len(x)); return np.stack([x * np.sqrt(0.5 * (1 - g)), x * np.sqrt(0.5 * (1 + g))], 1)
+
+# whoosh: air sweeps up then falls, travelling left to right, with a soft low body
+tt = t(0.8); noise = rng.standard_normal(len(tt)); shape = np.sin(np.pi * (tt / 0.8) ** 0.8) ** 2
+air = sweep_lp(noise, 600, 9000) - sweep_lp(noise, 150, 900)
+body = lowpass(noise, 300) * 1.6
+save("sfx-whoosh", pan_lr(fade((air * 0.9 + body * 0.4) * shape, 0.03, 0.2), -0.8, 0.8))
+
+# impact: sub boom + thump + noise transient, long reverb tail
+tt = t(1.4); f = 42 + 90 * np.exp(-tt * 14)
+boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 3.0)
+thump = np.sin(2 * np.pi * np.cumsum(70 + 160 * np.exp(-tt * 40)) / SR) * np.exp(-tt * 12)
+crack = (rng.standard_normal(len(tt)) - lowpass(rng.standard_normal(len(tt)), 2500)) * np.exp(-tt * 38) * 0.45
+save("sfx-hit", reverb(fade(boom * 0.9 + thump * 0.7 + crack, 0.001, 0.2), tail=1.4, wet=0.28))
+
+# riser: rising filtered noise + shimmering fifth stack, ends in a hard cut before the hit
+tt = t(2.0); n = rng.standard_normal(len(tt)); g = (tt / 2.0) ** 2.2
+shim = sum(np.sin(2 * np.pi * np.cumsum(fr * 2 ** (tt * 1.6)) / SR) * 0.12 for fr in (220, 329.6, 440))
+save("sfx-riser", pan_lr(fade((sweep_lp(n, 250, 11000) * 0.8 + shim) * g, 0.1, 0.01), -0.5, 0.5))
+
+# tick: tiny glassy tap
+tt = t(0.14)
+save("sfx-tick", reverb(fade((np.sin(2 * np.pi * 3100 * tt) + 0.4 * np.sin(2 * np.pi * 4650 * tt)) * np.exp(-tt * 70), 0.0008, 0.02), tail=0.3, wet=0.25))
+
+# click: soft, rounded UI press (down tone + body)
+tt = t(0.22)
+body = np.sin(2 * np.pi * np.cumsum(520 * np.exp(-tt * 18) + 380) / SR) * np.exp(-tt * 26)
+top = np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 60) * 0.35
+save("sfx-click", reverb(fade(body + top, 0.001, 0.03), tail=0.35, wet=0.3))
+
+# chime: glass bell, inharmonic partials, long reverb
+tt = t(1.6)
+bell = sum(a * np.sin(2 * np.pi * fr * tt) * np.exp(-tt * d) for fr, a, d in ((880, 1, 3.2), (2430, 0.45, 4.5), (4750, 0.2, 6.5), (1320, 0.5, 3.8)))
+bell2 = np.concatenate([np.zeros(int(0.11 * SR)), bell[: -int(0.11 * SR)]]) * (np.sin(0.0 * tt) + 0.0)
+save("sfx-chime", reverb(fade(bell, 0.002, 0.3), tail=1.6, wet=0.4))
 
 # --- BGM: 120 BPM, A minor, length follows src/timing.json ---
 import json
 timing = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src/timing.json")))
 DUR = timing["totalFrames"] / timing["fps"]
 BPM = 120; beat = 60 / BPM; bars = int(DUR / (4 * beat)) + 1; total = int(bars * 4 * beat * SR) + SR
-mix = np.zeros((total, 2))
-def add(x, at, pan=0.0, gain=1.0):
+mix = np.zeros((total, 2)); body = np.zeros((total, 2))
+def add(x, at, pan=0.0, gain=1.0, layer=None):
+    buf = mix if layer is None else layer
     i = int(at * SR); j = min(total, i + len(x))
     if i >= total: return
     seg = x[: j - i] * gain
-    mix[i:j, 0] += seg * (1 - max(pan, 0)); mix[i:j, 1] += seg * (1 + min(pan, 0))
+    buf[i:j, 0] += seg * (1 - max(pan, 0)); buf[i:j, 1] += seg * (1 + min(pan, 0))
 
 def kick():
     tt = t(0.32); f = 48 + 120 * np.exp(-tt * 28)
@@ -85,25 +125,33 @@ K, H, B, C2 = (lambda b: b >= 6), (lambda b: b >= 9), (lambda b: b >= 9), (lambd
 for bar in range(bars):
     t0 = bar * 4 * beat
     chord = (bar // 2) % 4
-    if bar % 2 == 0: add(pad(chords[chord], 8 * beat), t0, gain=0.9 if bar < OUT else 1.0)
+    if bar % 2 == 0: add(pad(chords[chord], 8 * beat), t0, gain=0.9 if bar < OUT else 1.0, layer=body)
     outro = bar >= OUT
     if K(bar) and not (outro and bar > OUT):
         for b in range(4): add(kick(), t0 + b * beat, gain=0.9)
-    if bar in (5, 8, 12, 17, 20, 25, 29, OUT - 1): add(clap(), t0 + 3.5 * beat, gain=0.5)  # fills before scene changes
+    if bar in (5, 8, 12, 17, 20, 25, 29, OUT - 1):  # rising snare roll before scene changes
+        for k in range(8): add(clap(), t0 + 3 * beat + k * beat / 8, gain=0.25 + 0.075 * k)
     if H(bar) and not outro:
-        for b in range(8): add(hat(b % 2 == 1), t0 + b * beat / 2, pan=0.3 if b % 2 else -0.3, gain=0.5)
+        for b in range(16): add(hat(b % 4 == 2), t0 + b * beat / 4, pan=0.3 if b % 2 else -0.3, gain=(0.55 if b % 2 == 0 else 0.3) + (0.15 if b % 4 == 2 else 0))
     if C2(bar) and not outro:
         add(clap(), t0 + 1 * beat, gain=0.8); add(clap(), t0 + 3 * beat, gain=0.8)
     if B(bar) and not outro:
         r = roots[chord]
         for b in range(8):
             f = r * (2 if b % 4 == 3 else 1)
-            add(bass(f, beat / 2 * 0.9), t0 + b * beat / 2, gain=0.8)
+            add(bass(f, beat / 2 * 0.9), t0 + b * beat / 2, gain=0.8, layer=body)
     if bar >= 17 and not outro:
         for b in range(8): add(pluck(arp_notes[(b + bar) % 4] * (0.5 if chord in (1, 3) else 1)), t0 + b * beat / 2 + beat / 4, pan=0.4 if b % 2 else -0.4, gain=0.35)
     if bar < 6:  # sparse intro: soft sub pulse on beats
         for b in range(4): add(kick(), t0 + b * beat, gain=0.18)
 add(kick(), OUT * 4 * beat, gain=1.1)
+# sidechain pump: body layer ducks on every kick
+kicks = [ (bar * 4 + b) * beat for bar in range(bars) if K(bar) and not (bar >= OUT) for b in range(4)]
+duck = np.ones(total)
+for kt in kicks:
+    i = int(kt * SR); n_ = int(0.28 * SR)
+    if i + n_ < total: duck[i:i + n_] = np.minimum(duck[i:i + n_], 0.35 + 0.65 * (np.arange(n_) / n_) ** 1.5)
+mix = mix + body * duck[:, None]
 # gentle master fade out over the last 2 bars
 n = np.arange(total); fade = np.clip((total - n) / (3.5 * SR), 0, 1)
 mix = mix * fade[:, None]

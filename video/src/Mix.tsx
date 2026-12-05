@@ -19,7 +19,7 @@ export const Mix: React.FC = () => (
   <>
     <Audio src={staticFile("audio/bgm.mp3")} volume={bgmVolume} />
     {sfxCues.map((c, i) => (
-      <Sequence key={i} from={c.frame} durationInFrames={90} name={`sfx ${c.file}`}>
+      <Sequence key={i} from={c.frame} durationInFrames={150} name={`sfx ${c.file}`}>
         <Audio src={staticFile(`audio/${c.file}.wav`)} volume={c.volume} />
       </Sequence>
     ))}

@@ -10,6 +10,7 @@ import { Scene08Owner } from "./scenes/Scene08Owner";
 import { Scene09Close } from "./scenes/Scene09Close";
 import { Mix } from "./Mix";
 import { Finish } from "./Finish";
+import { Punch } from "./Punch";
 import timing from "./timing.json";
 import "./fonts";
 
@@ -17,6 +18,7 @@ const scenes = [Scene01Problem, Scene02Idle, Scene03Reveal, Scene04Needs, Scene0
 
 const Furnishare: React.FC = () => (
   <>
+  <Punch>
   <Series>
     {scenes.map((S, i) => (
       <Series.Sequence key={i} durationInFrames={timing.scenes[i].durationFrames} name={`Scene ${i + 1}`}>
@@ -24,6 +26,7 @@ const Furnishare: React.FC = () => (
       </Series.Sequence>
     ))}
   </Series>
+  </Punch>
   <Finish />
   <Mix />
   </>

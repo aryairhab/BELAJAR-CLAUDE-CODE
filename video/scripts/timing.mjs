@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const FPS = 30, BAR = 30, LEAD = 12, TAIL = 14, MAX_SPEED = 1.15;
+const FPS = 30, BAR = 30, LEAD = 12, TAIL = 14, MAX_SPEED = 1.2;
 const base = JSON.parse(readFileSync(`${root}/src/baseTiming.json`, "utf8")).scenes;
 const scenes = JSON.parse(readFileSync(`${root}/src/script.json`, "utf8"));
 let start = 0;

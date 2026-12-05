@@ -3,7 +3,8 @@ import json, os, re, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 scenes = json.load(open(f"{root}/src/script.json"))
 exe = sys.argv[1]  # path to edge-tts executable
-rate = sys.argv[2] if len(sys.argv) > 2 else "+3%"
+rate = sys.argv[2] if len(sys.argv) > 2 else "+12%"
+pitch = sys.argv[3] if len(sys.argv) > 3 else "+6Hz"
 proxy = os.environ.get("HTTPS_PROXY", "")
 os.makedirs(f"{root}/public/audio", exist_ok=True)
 
@@ -27,7 +28,7 @@ def split_phrases(text, a, b, maxlen=44):
 subs = {}
 for s in scenes:
     base = f"{root}/public/audio/vo-{s['id']:02d}"
-    cmd = [exe, "--voice", "id-ID-ArdiNeural", f"--rate={rate}", "--text", s["spoken"], "--write-media", base + ".mp3", "--write-subtitles", base + ".vtt"]
+    cmd = [exe, "--voice", "id-ID-ArdiNeural", f"--rate={rate}", f"--pitch={pitch}", "--text", s["spoken"], "--write-media", base + ".mp3", "--write-subtitles", base + ".vtt"]
     if proxy: cmd[1:1] = ["--proxy", proxy]
     subprocess.run(cmd, check=True)
     cues = []
