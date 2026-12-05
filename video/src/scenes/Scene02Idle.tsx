@@ -4,12 +4,13 @@ import { Bg } from "../Bg";
 import { Camera } from "../Camera";
 import { SceneShell } from "../Scene";
 import { brand } from "../brand";
+import { Slot, WLine, wordFrame, wordAuthored } from "../wordsync";
 
 const items = ["sofa-lounge-2-dudukan", "meja-makan-kayu-4-orang", "kursi-kafe-stackable", "oven-konveksi-5-tray", "mesin-espresso-2-group", "showcase-kue-kaca"];
 
 export const Scene02Idle: React.FC = () => {
   const f = useFrame();
-  const lit = interpolate(f, [75, 90], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
+  const lit = interpolate(f, [wordAuthored(2, 6), wordAuthored(2, 6) + 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) });
   return (
     <SceneShell id={2}>
       <Bg hue={0.7} />
@@ -30,11 +31,12 @@ export const Scene02Idle: React.FC = () => {
           })}
         </div>
       </Camera>
-      <AbsoluteFill style={{ justifyContent: "flex-start", padding: "110px 140px" }}>
-        <div style={{ fontFamily: brand.font, fontWeight: 800, fontSize: 130, letterSpacing: "-0.04em", lineHeight: 0.95, color: brand.soft, opacity: interpolate(f, [8, 22], [0, 1], { extrapolateRight: "clamp" }) }}>
-          Sitting <span style={{ color: brand.orange }}>unused.</span>
-        </div>
-      </AbsoluteFill>
+      <Slot from={wordFrame(2, 1)} to={wordFrame(2, 6)} style={{ position: "absolute", left: 140, top: 110 }}>
+        <WLine at={wordFrame(2, 1)} size={130}>Great gear.</WLine>
+      </Slot>
+      <Slot from={wordFrame(2, 6)} style={{ position: "absolute", left: 140, top: 110 }}>
+        <WLine at={wordFrame(2, 6)} size={130}>Going to <span style={{ color: brand.orange }}>waste.</span></WLine>
+      </Slot>
     </SceneShell>
   );
 };

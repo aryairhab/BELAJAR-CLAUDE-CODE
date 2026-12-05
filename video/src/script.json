@@ -23,13 +23,13 @@
   {
     "id": 2,
     "vo": "Meanwhile, perfectly good furniture and equipment sit unused.",
-    "spoken": "Meanwhile, perfectly good furniture and equipment are sitting unused!",
-    "sub": "Padahal di luar sana, banyak furnitur dan peralatan bagus yang menganggur!",
+    "spoken": "Meanwhile, great furniture and equipment are going to waste!",
+    "sub": "Padahal di luar sana, furnitur dan peralatan bagus dibiarkan menganggur!",
     "spokenEn": "Meanwhile, perfectly good furniture and equipment sit unused.",
     "pairs": [
       [
-        "Meanwhile, perfectly good furniture and equipment are sitting unused!",
-        "Padahal di luar sana, banyak furnitur dan peralatan bagus yang menganggur!"
+        "Meanwhile, great furniture and equipment are going to waste!",
+        "Padahal di luar sana, furnitur dan peralatan bagus dibiarkan menganggur!"
       ]
     ]
   },
