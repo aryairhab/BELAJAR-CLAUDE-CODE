@@ -106,7 +106,7 @@ detail action.
 
 ### Navigation
 
-Primary navigation: Beranda, Sewa, Titip Aset, Cara Kerja. Sewa opens
+Primary navigation: Beranda, Sewa, Titip Barang, Cara Kerja. Sewa opens
 the full catalog. Business Needs Selection on the homepage opens a
 recommended/filtered catalog.
 
@@ -136,7 +136,7 @@ and status messaging that does not rely on color alone.
 -   **Catalog:** search, filters, sorting, clear cards and pricing.
 -   **Product detail:** specifications, dimensions, condition,
     availability, and rental action.
--   **Titip Aset:** explain Titip Sewa and Titip Jual; clarify that
+-   **Titip Barang:** explain Titip Sewa and Titip Jual; clarify that
     submission is not acceptance and inspection/agreement are required.
 -   **Rental request:** clarify submission is a request, not paid
     checkout; payment follows delivery inspection and approval.

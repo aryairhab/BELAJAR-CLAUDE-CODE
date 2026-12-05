@@ -1,7 +1,7 @@
 # Assumptions & open business decisions
 
 ## Assumptions made (change if wrong)
-1. **Language:** Indonesian UI; nav = Beranda, Sewa, Titip Aset, Cara Kerja (per DESIGN_GUIDELINES). Hero headline is the Indonesian rendering of "Equip Your F&B Business, Without the Heavy Investment."
+1. **Language:** Indonesian UI; nav = Beranda, Sewa, Titip Barang, Cara Kerja (per DESIGN_GUIDELINES). Hero headline is the Indonesian rendering of "Equip Your F&B Business, Without the Heavy Investment."
 2. **Public browsing & guest requests:** no login needed to browse, submit a rental request, or register an asset (guest checkout is an open decision in DATABASE_SCHEMA §7).
 3. **Demo catalogue:** 24 products in code, all marked demo (price, availability, condition). Prices are monthly IDR examples. Images are illustrations, not photos.
 4. **Durations 1/3/6/12 months** are illustrative; 1–36 accepted by validation.
@@ -15,3 +15,11 @@ Rental prices and billing rules; duration limits; deposit; delivery/pickup/insta
 
 ## Schema deviations from DATABASE_SCHEMA.md (see supabase/migrations/0001_init.sql, marked EXT)
 `assets` gets `request_code`, `owner_name/email/whatsapp`; `rental_request_items` gets `product_slug/product_name` (catalogue is still in code); new `status_changes` audit table; DB check constraints enforce the owner-journey order and a trigger enforces the payment gate.
+
+## Pembaruan desain dan bahasa (redesain editorial)
+
+- **Istilah:** UI memakai kata "barang", bukan "aset" (permintaan pengguna). Rute publik: `/titip-barang`. Rute dan nama variabel internal admin (`/admin/aset`, `assetName`) tidak berubah.
+- **Nada bahasa:** halaman Titip Barang memakai bahasa percakapan yang hangat. Aturan bisnis tetap: pengajuan bukan penerimaan; tidak ada penjemputan sebelum inspeksi dan perjanjian; bagi hasil, komisi, perawatan, dan penyimpanan disepakati tertulis (tidak ditetapkan di situs).
+- **Desain:** tema gelap editorial. Tipografi besar (`.display`, `.h-section`, `.h-page`), bingkai membulat, kolam cahaya oranye, gerak muncul saat scroll (menghormati `prefers-reduced-motion`). Label kecil di atas judul (eyebrow) tidak dipakai.
+- **Foto:** foto produk dibuat pengguna (GPT) dan foto hero CC BY 2.0 (lihat `docs/PHOTO_CREDITS.md`); semua tetap berlabel demo. Beberapa foto beresolusi rendah dan perlu diganti bila ada versi lebih tajam.
+- **Hasil `impeccable detect`:** 9 temuan (kartu bersarang di beberapa komponen, marquee kategori) dan 1 catatan kontras pada kredit foto hero (4.3:1). Belum diperbaiki.

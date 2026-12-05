@@ -5,7 +5,7 @@ equipment for F&B businesses, with consignment flows for asset owners.
 
 ## Project status
 
-**Implemented & tested (local production build, Playwright + 23 unit tests):** responsive public site (home, Business Needs Selection, Sewa catalog with search/filter/sort, product detail, rental request with validation and **no payment**, Titip Aset form with photo validation, How It Works, Help), protected admin (access-code gate) with rental and asset workflows that enforce the payment gate and the inspection-before-agreement-before-pickup-before-listing order.
+**Implemented & tested (local production build, Playwright + 23 unit tests):** responsive public site (home, Business Needs Selection, Sewa catalog with search/filter/sort, product detail, rental request with validation and **no payment**, Titip Barang form with photo validation, How It Works, Help), protected admin (access-code gate) with rental and asset workflows that enforce the payment gate and the inspection-before-agreement-before-pickup-before-listing order.
 
 **Prepared but NOT verified:** Supabase persistence/storage (`supabase/migrations/0001_init.sql`, `src/lib/store/supabase.ts`) has not been run against a real project.
 
@@ -49,7 +49,7 @@ See [DESIGN_GUIDELINES.md](./DESIGN_GUIDELINES.md).
 ## Main website areas
 
 Homepage and Business Needs Selection; Sewa catalog; product detail;
-rental request; Titip Aset; How It Works; protected admin area.
+rental request; Titip Barang; How It Works; protected admin area.
 
 ## Important business rules
 
