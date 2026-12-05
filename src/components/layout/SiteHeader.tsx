@@ -39,20 +39,20 @@ export function SiteHeader() {
     </Link>
   );
 
+  const home = pathname === "/";
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3">
+    <header className={`sticky top-0 z-40 px-6 pt-4 sm:px-9 ${home ? "-mb-[76px]" : "bg-gradient-to-b from-soft via-soft/85 to-transparent pb-2"}`}>
       <a href="#konten" className="sr-only-focusable fixed left-3 top-3 z-50 rounded-md bg-orange px-4 py-2 text-[#17191B]">Lewati ke konten</a>
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 rounded-full border border-white/10 bg-soft/70 pl-5 pr-2 shadow-[0_20px_60px_-20px_rgb(0,0,0,0.8)] backdrop-blur-xl">
+      <div className={`relative mx-auto flex h-[60px] items-center justify-between gap-4 ${home ? "" : "max-w-[1240px]"}`}>
         <Link href="/" aria-label="FURNISHARE, ke beranda"><Logo /></Link>
 
-        <nav aria-label="Navigasi utama" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Navigasi utama" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
+          <ul className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.08] p-1.5 shadow-[0_20px_60px_-20px_rgb(0,0,0,0.8)] backdrop-blur-xl">
             {nav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
-                  className={`relative rounded-md px-4 py-2 text-[15px] font-semibold transition-colors hover:bg-obsidian/5 ${isActive(n.href) ? "text-obsidian" : "text-muted"}`}>
+                  className={`block rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors ${isActive(n.href) ? "bg-orange text-[#17191B]" : "text-white/85 hover:bg-white/10"}`}>
                   {n.label}
-                  {isActive(n.href) && <span className="absolute inset-x-4 -bottom-[6px] h-[3px] rounded-full bg-orange" />}
                 </Link>
               </li>
             ))}
@@ -61,7 +61,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">{listLink}</div>
-          <button type="button" className="btn btn-ghost md:hidden" aria-expanded={open} aria-controls="menu-mobile"
+          <button type="button" className="btn border border-white/20 bg-white/[0.08] backdrop-blur-md md:hidden" aria-expanded={open} aria-controls="menu-mobile"
             aria-label={open ? "Tutup menu" : "Buka menu"} onClick={() => setOpen((o) => !o)}>
             {open ? <Close /> : <Menu />}
           </button>

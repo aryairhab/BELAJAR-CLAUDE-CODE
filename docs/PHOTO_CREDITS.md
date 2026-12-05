@@ -6,7 +6,8 @@ Semua foto di situs ini adalah **foto contoh (demo)** dan bukan unit sewa sebena
 |---|---|---|---|
 | `public/images/products/mesin-espresso-2-group.jpg` | [Wikimedia Commons: Espresso coffee machine in a cafe closeup.jpg](https://commons.wikimedia.org/wiki/File:Espresso_coffee_machine_in_a_cafe_closeup.jpg) | Shixart1985 | CC BY 2.0 (diubah ukurannya) |
 | `public/images/logo-wordmark.png` | Logo lengkap milik pemilik proyek (latar putih dijadikan transparan) | Pemilik proyek | n/a |
+| `public/images/hero.jpg` | [Wikimedia Commons: Espresso coffee machine in a cafe closeup.jpg](https://commons.wikimedia.org/wiki/File:Espresso_coffee_machine_in_a_cafe_closeup.jpg) | Shixart1985 | CC BY 2.0 (diubah ukurannya) |
 | `public/images/logo.png`, `src/app/icon.png` | Logo milik pemilik proyek (latar putih dijadikan transparan) | Pemilik proyek | n/a |
-| `public/images/hero.jpg`, `public/images/products/meja-makan-kayu-4-orang.jpg` | Dihasilkan AI (Canva) | n/a | n/a |
+| `public/images/products/meja-makan-kayu-4-orang.jpg` | Dihasilkan AI (Canva) | n/a | n/a |
 
 Foto berlisensi CC BY wajib mencantumkan atribusi; jangan hapus tabel ini saat menambah foto baru.

@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/catalog/ProductCard";
 import { ProductVisual } from "@/components/catalog/ProductVisual";
 import { LinkButton } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Check, Repeat, Shield, Truck, Wallet, ArrowRight, Clipboard, Chat } from "@/components/ui/Icons";
+import { Repeat, Shield, Truck, Wallet, ArrowRight, Clipboard, Chat } from "@/components/ui/Icons";
 import { businessTypes, categories, getProduct, products } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
@@ -36,75 +36,58 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section className="px-3 pt-3" aria-labelledby="judul-utama">
-        <div className="hero-surface overflow-hidden rounded-[32px] lg:rounded-[56px]">
-          {heroPhoto && (
-            <>
-              <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-70" />
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-soft/95 via-soft/65 to-soft/10" />
-            </>
-          )}
-          <div className="container-site grid items-center gap-10 pb-10 pt-14 lg:grid-cols-12 lg:pb-14 lg:pt-20">
-            <div className="rise lg:col-span-7">
-              <p className="eyebrow mb-6">Sewa furnitur &amp; peralatan F&amp;B</p>
-              <h1 id="judul-utama" className="text-[clamp(42px,6.2vw,92px)] font-bold leading-[0.98] tracking-[-0.035em]">
-                Lengkapi bisnis F&amp;B Anda<span className="text-orange">.</span>
-                <span className="block text-obsidian/85">Tanpa investasi besar.</span>
+        <div className="relative isolate flex min-h-[840px] flex-col overflow-hidden rounded-[28px] bg-deep lg:h-[calc(100svh-24px)] lg:min-h-[720px] lg:rounded-[36px]">
+          {heroPhoto && <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="-z-30 object-cover object-[68%_50%]" />}
+          <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-r from-[#0b0c0d] via-[#0b0c0d]/75 to-[#0b0c0d]/10" />
+          <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-t from-[#0b0c0d]/95 via-transparent to-[#0b0c0d]/60" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: "radial-gradient(55% 60% at 88% 38%, rgb(255 121 0 / 0.28), transparent 70%)" }} />
+
+          <div className="container-site relative flex flex-1 items-center pb-10 pt-32">
+            <div className="rise max-w-5xl">
+              <p className="inline-flex rounded-full border border-white/20 bg-white/[0.08] px-4 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md">
+                Sewa furnitur &amp; peralatan F&amp;B
+              </p>
+              <h1 id="judul-utama" className="mt-6 text-[clamp(36px,4.4vw,66px)] font-medium leading-[1.04] tracking-[-0.03em]">
+                Lengkapi Bisnis F&amp;B Anda
+                <span className="block">Tanpa Investasi Besar<span className="text-orange">.</span></span>
               </h1>
-              <p className="mt-7 max-w-xl text-[18px] text-muted">
-                Temukan dan sewa furnitur serta peralatan komersial berkualitas untuk Coffee Shop, Bakery, Restoran,
-                dan F&amp;B Tenant melalui satu platform terpadu.
+              <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/70">
+                Sewa furnitur dan peralatan komersial berkualitas untuk Coffee Shop, Bakery, Restoran, dan F&amp;B Tenant
+                melalui satu platform terpadu.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <LinkButton href="/sewa" arrow>Jelajahi Produk</LinkButton>
-                <LinkButton href="/titip-aset" variant="outline">Titipkan Aset Anda</LinkButton>
+                <Link href="/titip-aset" className="btn border border-white/25 bg-white/[0.08] text-white backdrop-blur-md hover:bg-white/[0.16]">
+                  Titipkan Aset Anda <ArrowRight width={18} height={18} />
+                </Link>
               </div>
             </div>
-
-            {heroPhoto ? (
-              <div className="lg:col-span-5">
-                <div className="mx-auto max-w-[440px] rounded-[28px] border border-white/15 bg-soft/55 p-7 shadow-[0_40px_90px_-30px_rgb(0,0,0,0.9)] backdrop-blur-xl">
-                  <p className="eyebrow">Cara yang lebih ringan</p>
-                  <ul className="mt-5 space-y-4 text-[15px]">
-                    {[
-                      ["Tanpa pembayaran saat pengajuan", "Kirim permintaan dulu. Harga dan jadwal dikonfirmasi lewat WhatsApp."],
-                      ["Periksa sebelum membayar", "Bayar hanya setelah produk diantar dan Anda menyetujuinya."],
-                      ["Bebas memilih produk", "Rekomendasi hanya saran, bukan paket tetap."],
-                    ].map(([t, d]) => (
-                      <li key={t} className="flex gap-3"><Check className="mt-1 shrink-0 text-orange" width={18} height={18} /><span><strong className="block">{t}</strong><span className="text-muted">{d}</span></span></li>
-                    ))}
-                  </ul>
-                  <p className="mt-6 text-[12px] text-muted">Foto latar adalah gambar contoh (demo), bukan unit yang disewakan.</p>
-                </div>
-              </div>
-            ) : (
-            <div className="relative lg:col-span-5" aria-label="Contoh produk (ilustrasi demo)">
-                <div className="relative mx-auto grid max-w-[460px] grid-cols-2 gap-3">
-                  <div className="col-span-2 overflow-hidden rounded-[28px] shadow-[0_40px_90px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-[16/10]"><ProductVisual kind="espresso" slug="mesin-espresso-2-group" label="Mesin espresso" priority /></div></div>
-                  <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="oven" slug="oven-konveksi-5-tray" label="Oven konveksi" /></div></div>
-                  <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="showcase" slug="showcase-kue-kaca" label="Showcase kue" /></div></div>
-                </div>
-                <p className="mt-3 text-center text-[12.5px] text-obsidian/80">Gambar demo. Foto unit asli menyusul setelah aset diverifikasi.</p>
-              </div>
-            )}
           </div>
 
-          <ul className="container-site grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 py-7 text-[14px] md:grid-cols-4">
-            {categories.map((c, i) => (
-              <li key={c.slug}>
-                <Link href={`/sewa?kategori=${c.slug}`} className="group block">
-                  <span className="font-bold text-orange">#0{i + 1}</span>
-                  <span className="mt-1 block font-semibold transition-colors group-hover:text-orange-ink">{c.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="container-site relative pb-6">
+            <ul className="grid overflow-hidden rounded-[24px] border border-white/15 bg-white/[0.07] shadow-[0_30px_80px_-30px_rgb(0,0,0,0.8)] backdrop-blur-xl md:grid-cols-3 lg:ml-auto lg:w-[80%]">
+              {[
+                ["Tanpa bayar di awal", "Kirim permintaan dulu. Harga dan jadwal dikonfirmasi lewat WhatsApp."],
+                ["Periksa sebelum bayar", "Bayar hanya setelah produk diantar dan Anda menyetujui kondisinya."],
+                ["Bebas memilih", "Rekomendasi hanya saran, bukan paket tetap. Tambah atau ganti sesuka Anda."],
+              ].map(([t, d]) => (
+                <li key={t} className="relative border-white/15 px-7 py-6 before:absolute before:left-4 before:top-4 before:h-2.5 before:w-2.5 before:border-l before:border-t before:border-white/60 before:content-[''] max-md:border-b max-md:last:border-b-0 md:border-l md:first:border-l-0">
+                  <h2 className="text-[21px] font-medium tracking-tight">{t}</h2>
+                  <p className="mt-2 text-[13.5px] leading-snug text-white/65">{d}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[11.5px] text-white/55 lg:ml-auto lg:w-[80%]">
+              Foto latar: Shixart1985 / Wikimedia Commons, CC BY 2.0. Gambar contoh (demo), bukan unit yang disewakan.
+            </p>
+          </div>
         </div>
 
-        {/* "Made for" band, in the spirit of a logo strip but with no invented partners */}
-        <div className="-mt-6 rounded-b-[32px] bg-deep px-6 pb-6 pt-12 lg:rounded-b-[56px]">
+        {/* "Made for" band: business types only, no invented partners */}
+        <div className="mt-3 rounded-[28px] bg-deep px-6 py-7 lg:rounded-[36px]">
           <div className="container-site flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-[10rem] text-[13px] leading-snug text-muted">Dirancang untuk bisnis F&amp;B seperti</p>
-            <ul className="flex flex-wrap gap-x-10 gap-y-3 text-[17px] font-semibold">
+            <ul className="flex flex-wrap gap-x-10 gap-y-3 text-[17px] font-medium">
               {businessTypes.map((bt) => <li key={bt.slug}><Link href={`/sewa?kebutuhan=${bt.slug}`} className="transition-colors hover:text-orange-ink">{bt.name}</Link></li>)}
             </ul>
           </div>
