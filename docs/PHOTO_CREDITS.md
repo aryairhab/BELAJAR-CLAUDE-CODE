@@ -11,3 +11,5 @@ Semua foto di situs ini adalah **foto contoh (demo)** dan bukan unit sewa sebena
 | `public/images/products/meja-makan-kayu-4-orang.jpg` | Dihasilkan AI (Canva) | n/a | n/a |
 
 Foto berlisensi CC BY wajib mencantumkan atribusi; jangan hapus tabel ini saat menambah foto baru.
+
+| `public/images/products/` (10 berkas: kursi-kafe-stackable, sofa-lounge-2-dudukan, bar-stool-adjustable, bar-counter-modular, set-meja-outdoor, counter-kasir, kompor-gas-4-tungku, deep-fryer-ganda, oven-konveksi-5-tray, meja-kerja-stainless) | Dihasilkan AI oleh pemilik proyek (GPT), dipotong dari satu kolase | Pemilik proyek | n/a |
