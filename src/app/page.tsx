@@ -84,7 +84,7 @@ export default function HomePage() {
         </div>
 
         {/* "Made for" band: business types only, no invented partners */}
-        <div className="mt-3 rounded-[28px] bg-deep px-6 py-7 lg:rounded-[36px]">
+        <div className="mt-3 panel-glow rounded-[28px] px-6 py-7 lg:rounded-[36px]">
           <div className="container-site flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-[10rem] text-[13px] leading-snug text-muted">Dirancang untuk bisnis F&amp;B seperti</p>
             <ul className="flex flex-wrap gap-x-10 gap-y-3 text-[17px] font-medium">
@@ -141,7 +141,7 @@ export default function HomePage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section aria-labelledby="alur" className="section mx-3 rounded-[32px] bg-deep text-obsidian lg:rounded-[56px]">
+      <section aria-labelledby="alur" className="section panel-glow mx-3 rounded-[32px] text-obsidian lg:rounded-[56px]">
         <div className="container-site">
           <div className="max-w-2xl">
             <p className="eyebrow mb-3">Cara kerja</p>

@@ -6,7 +6,7 @@ import { Logo } from "./SiteHeader";
 export function SiteFooter() {
   const wa = whatsappLink();
   return (
-    <footer className="mt-auto border-t border-line bg-deep text-obsidian">
+    <footer className="mt-auto border-t border-line panel-glow text-obsidian">
       <div className="container-site grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo />
