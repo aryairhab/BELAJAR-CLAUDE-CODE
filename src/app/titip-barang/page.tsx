@@ -50,7 +50,7 @@ export default function TitipAsetPage() {
             </ol>
           </aside>
           <div className="lg:col-span-8">
-            <div className="card p-6 sm:p-10">
+            <div className="border-t border-line pt-8 lg:border-t-0 lg:pt-0">
               <h2 className="sr-only">Formulir pendaftaran barang</h2>
               <AssetForm />
             </div>

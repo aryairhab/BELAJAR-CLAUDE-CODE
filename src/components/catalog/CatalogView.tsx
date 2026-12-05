@@ -123,6 +123,7 @@ export function CatalogView() {
         <aside className="hidden lg:block" aria-label="Filter produk">{filters}</aside>
 
         <section aria-label="Hasil pencarian">
+          <h2 className="sr-only">Hasil katalog</h2>
           <p className="mb-5 text-[14px] text-muted" aria-live="polite">
             Menampilkan <strong className="text-obsidian">{items.length}</strong> dari {products.length} produk demo
           </p>

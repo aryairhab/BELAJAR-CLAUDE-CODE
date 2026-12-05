@@ -6,7 +6,7 @@ import { Logo } from "./SiteHeader";
 export function SiteFooter() {
   const wa = whatsappLink();
   return (
-    <footer className="mt-auto border-t border-line panel-glow text-obsidian">
+    <footer className="mt-auto border-t border-line text-obsidian">
       <div className="container-site grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo />
@@ -14,7 +14,7 @@ export function SiteFooter() {
             Layanan penyewaan furnitur dan peralatan terintegrasi untuk kebutuhan ruang bisnis F&amp;B,
             dengan layanan Titip Sewa dan Titip Jual bagi pemilik barang.
           </p>
-          <p className="mt-6 max-w-md rounded-md border border-line px-3 py-2 text-[13px] text-on-dark-muted">
+          <p className="mt-6 max-w-md border-l-2 border-orange pl-3 text-[13px] text-on-dark-muted">
             Situs ini berisi <strong className="text-obsidian">konten demo</strong>: produk, harga, ketersediaan, dan kondisi
             hanyalah contoh sampai diverifikasi oleh FURNISHARE.
           </p>

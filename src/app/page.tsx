@@ -75,7 +75,7 @@ export default function HomePage() {
           </div>
 
           <div className="container-site relative pb-6">
-            <ul className="grid overflow-hidden rounded-[24px] border border-white/15 bg-white/[0.07] shadow-[0_30px_80px_-30px_rgb(0,0,0,0.8)] backdrop-blur-xl md:grid-cols-3 lg:ml-auto lg:w-[80%]">
+            <ul className="grid overflow-hidden border-t border-white/20 md:grid-cols-3 lg:ml-auto lg:w-[80%]">
               {[
                 ["Tanpa bayar di awal", "Kirim permintaan dulu. Harga dan jadwal dikonfirmasi lewat WhatsApp."],
                 ["Periksa sebelum bayar", "Bayar hanya setelah produk diantar dan Anda menyetujui kondisinya."],
@@ -87,27 +87,23 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-[11.5px] text-white/55 lg:ml-auto lg:w-[80%]">
+            <p className="mt-3 text-[12.5px] text-white/75 lg:ml-auto lg:w-[80%]">
               Foto latar: Shixart1985 / Wikimedia Commons, CC BY 2.0. Gambar contoh (demo), bukan unit yang disewakan.
             </p>
           </div>
         </div>
 
-        {/* Category marquee: decorative; the categories are also linked from the catalogue section below */}
-        <div aria-hidden="true" className="mt-3 overflow-hidden rounded-[28px] border border-white/10 py-7 lg:rounded-[40px]">
-          <div className="marquee">
-            {[0, 1].map((half) => (
-              <div key={half} className="flex shrink-0 items-center">
-                {[...categories, ...categories].map((c, i) => (
-                  <span key={`${half}-${i}`} className="flex items-center">
-                    <span className="px-8 text-[clamp(26px,3.6vw,52px)] font-semibold tracking-[-0.03em] text-white/90">{c.name}</span>
-                    <span className="h-3 w-3 rounded-full bg-orange" />
-                  </span>
-                ))}
-              </div>
+        {/* Category strip: static, each category links to the filtered catalogue */}
+        <nav aria-label="Kategori produk" className="mt-3 rounded-[28px] border border-white/10 px-6 py-7 lg:rounded-[40px] lg:px-10">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {categories.map((c) => (
+              <li key={c.slug} className="group flex items-center gap-6">
+                <Link href={`/sewa?kategori=${c.slug}`} className="text-[clamp(24px,3.4vw,48px)] font-semibold tracking-[-0.03em] text-white/90 transition-colors hover:text-orange">{c.name}</Link>
+                <span aria-hidden="true" className="h-3 w-3 rounded-full bg-orange group-last:hidden" />
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </nav>
       </section>
 
       <BusinessNeeds />

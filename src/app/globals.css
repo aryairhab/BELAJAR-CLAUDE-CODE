@@ -21,7 +21,7 @@
   --color-muted: #a7abaf; /* secondary text (>=7:1 on canvas) */
   --color-orange-ink: #ff9a45; /* orange used as TEXT on dark (>=8:1) */
   --color-orange-tint: #3a2410; /* orange-tinted surface */
-  --color-on-dark-muted: #a7abaf;
+  --color-on-dark-muted: #c2c5c9;
 
   /* Status (always paired with text/icon) */
   --color-ok: #7fd69c;
@@ -179,7 +179,7 @@ h1, h2, h3, h4 {
     transition: border-color 160ms ease, box-shadow 160ms ease;
   }
   textarea.input { min-height: 112px; resize: vertical; }
-  .input::placeholder { color: #7d8187; }
+  .input::placeholder { color: #9a9fa6; }
   .input:hover { border-color: #5a6066; }
   .input:focus { outline: none; border-color: var(--color-obsidian); box-shadow: 0 0 0 3px rgb(255 121 0 / 0.55); }
   .input[aria-invalid="true"] { border-color: var(--color-danger); }
@@ -269,7 +269,7 @@ h1, h2, h3, h4 {
 
 /* ===== Editorial system (dark editorial / creative-agency) ===== */
 .display {
-  font-size: clamp(46px, 8.2vw, 96px);
+  font-size: clamp(44px, 7vw, 80px);
   font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; text-wrap: balance;
 }
 .h-section {
@@ -309,3 +309,5 @@ input, textarea, select { caret-color: var(--color-orange); }
   font-size: clamp(36px, 5.2vw, 68px);
   font-weight: 700; line-height: 1; letter-spacing: -0.035em; text-wrap: balance;
 }
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
