@@ -1,4 +1,8 @@
+import Image from "next/image";
 import type { VisualKind } from "@/lib/types";
+import { productPhotos } from "@/lib/photos";
+
+export const hasPhoto = (slug?: string) => !!slug && slug in productPhotos;
 
 /**
  * Consistent line-art ILLUSTRATIONS used as placeholders for product photos.
@@ -164,8 +168,15 @@ function Shapes({ kind }: { kind: VisualKind }) {
 }
 
 export function ProductVisual({
-  kind, label, className = "",
-}: { kind: VisualKind; label: string; className?: string }) {
+  kind, label, className = "", slug, priority = false,
+}: { kind: VisualKind; label: string; className?: string; slug?: string; priority?: boolean }) {
+  if (slug && productPhotos[slug]) {
+    return (
+      <div className={`relative h-full w-full bg-sand ${className}`}>
+        <Image src={productPhotos[slug]} alt={label} fill sizes="(min-width:1024px) 400px, 90vw" className="object-cover" priority={priority} />
+      </div>
+    );
+  }
   return (
     <svg
       viewBox="0 0 400 300"

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "photos": "node scripts/sync-photos.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

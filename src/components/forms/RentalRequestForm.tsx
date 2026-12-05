@@ -94,7 +94,7 @@ export function RentalRequestForm() {
               const p = getProduct(it.slug)!;
               return (
                 <li key={it.slug} className="card grid gap-4 p-4 sm:grid-cols-[120px_1fr]">
-                  <div className="aspect-[4/3] overflow-hidden rounded-md"><ProductVisual kind={p.kind} label={p.name} /></div>
+                  <div className="aspect-[4/3] overflow-hidden rounded-md"><ProductVisual kind={p.kind} slug={p.slug} label={p.name} /></div>
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <Link href={`/sewa/${p.slug}`} className="text-[17px] font-semibold hover:text-orange-ink">{p.name}</Link>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToListPanel } from "@/components/catalog/AddToListPanel";
 import { ProductCard } from "@/components/catalog/ProductCard";
-import { DimensionDiagram, ProductVisual } from "@/components/catalog/ProductVisual";
+import { DimensionDiagram, ProductVisual, hasPhoto } from "@/components/catalog/ProductVisual";
 import { Gallery } from "@/components/catalog/Gallery";
 import { AvailabilityBadge, DemoBadge } from "@/components/ui/Badges";
 import { getCategory, getProduct, products, relatedProducts } from "@/lib/catalog";
@@ -49,11 +49,11 @@ export default async function ProductPage({ params }: Props) {
           <Gallery
             label={product.name}
             slides={[
-              { id: "utama", name: "Tampak utama", node: <ProductVisual kind={product.kind} label={product.name} /> },
+              { id: "utama", name: "Tampak utama", node: <ProductVisual kind={product.kind} slug={product.slug} label={product.name} priority /> },
               { id: "dimensi", name: "Skema dimensi", node: <DimensionDiagram widthCm={widthCm} depthCm={depthCm} heightCm={heightCm} /> },
             ]}
           />
-          <p className="mt-3 text-[12.5px] text-muted">Gambar adalah ilustrasi demo, bukan foto unit sebenarnya. Foto aktual diberikan setelah aset diverifikasi.</p>
+          <p className="mt-3 text-[12.5px] text-muted">{hasPhoto(product.slug) ? "Foto contoh (demo), belum tentu unit yang dikirim. Foto unit aktual diberikan setelah aset diverifikasi." : "Gambar adalah ilustrasi demo, bukan foto unit sebenarnya. Foto aktual diberikan setelah aset diverifikasi."}</p>
         </div>
 
         <div className="lg:col-span-5">

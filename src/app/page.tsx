@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { heroPhoto } from "@/lib/photos";
 import { BusinessNeeds } from "@/components/home/BusinessNeeds";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { ProductVisual } from "@/components/catalog/ProductVisual";
@@ -35,6 +37,12 @@ export default function HomePage() {
       {/* HERO */}
       <section className="px-3 pt-3" aria-labelledby="judul-utama">
         <div className="hero-surface overflow-hidden rounded-[32px] lg:rounded-[56px]">
+          {heroPhoto && (
+            <>
+              <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-60" />
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-soft/90 via-soft/50 to-transparent" />
+            </>
+          )}
           <div className="container-site grid items-center gap-10 pb-10 pt-14 lg:grid-cols-12 lg:pb-14 lg:pt-20">
             <div className="rise lg:col-span-7">
               <p className="eyebrow mb-6">Sewa furnitur &amp; peralatan F&amp;B</p>
@@ -54,11 +62,11 @@ export default function HomePage() {
 
             <div className="relative lg:col-span-5" aria-label="Contoh produk (ilustrasi demo)">
               <div className="relative mx-auto grid max-w-[460px] grid-cols-2 gap-3">
-                <div className="col-span-2 overflow-hidden rounded-[28px] shadow-[0_40px_90px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-[16/10]"><ProductVisual kind="espresso" label="Mesin espresso" /></div></div>
-                <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="oven" label="Oven konveksi" /></div></div>
-                <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="showcase" label="Showcase kue" /></div></div>
+                <div className="col-span-2 overflow-hidden rounded-[28px] shadow-[0_40px_90px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-[16/10]"><ProductVisual kind="espresso" slug="mesin-espresso-2-group" label="Mesin espresso" priority /></div></div>
+                <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="oven" slug="oven-konveksi-5-tray" label="Oven konveksi" /></div></div>
+                <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="showcase" slug="showcase-kue-kaca" label="Showcase kue" /></div></div>
               </div>
-              <p className="mt-3 text-center text-[12.5px] text-obsidian/80">Ilustrasi demo. Foto produk asli menyusul setelah aset diverifikasi.</p>
+              <p className="mt-3 text-center text-[12.5px] text-obsidian/80">Gambar demo. Foto unit asli menyusul setelah aset diverifikasi.</p>
             </div>
           </div>
 
@@ -102,7 +110,7 @@ export default function HomePage() {
               return (
                 <li key={c.slug}>
                   <Link href={`/sewa?kategori=${c.slug}`} className="group block overflow-hidden rounded-lg border border-line bg-soft transition-all hover:-translate-y-0.5 hover:shadow-lift">
-                    <div className="aspect-[4/3] overflow-hidden"><ProductVisual kind={sample.kind} label={c.name} className="transition-transform duration-500 group-hover:scale-105" /></div>
+                    <div className="aspect-[4/3] overflow-hidden"><ProductVisual kind={sample.kind} slug={sample.slug} label={c.name} className="transition-transform duration-500 group-hover:scale-105" /></div>
                     <div className="p-5">
                       <h3 className="text-[19px]">{c.name}</h3>
                       <p className="mt-1 line-clamp-2 text-[14px] text-muted">{c.description}</p>

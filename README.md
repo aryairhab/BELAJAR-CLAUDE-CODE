@@ -110,3 +110,9 @@ testimonials, and transaction records as demo content until verified.
 -   [DESIGN_GUIDELINES.md](./DESIGN_GUIDELINES.md)
 -   [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md)
 -   [PROJECT_ROADMAP.md](./PROJECT_ROADMAP.md)
+
+## Foto produk & font
+
+**Foto:** taruh file di `public/images/products/<slug-produk>.jpg` (slug ada di `src/lib/catalog.ts`, mis. `mesin-espresso-2-group.jpg`) dan foto hero di `public/images/hero.jpg`, lalu jalankan `npm run photos`. Produk yang punya foto otomatis memakai foto; sisanya tetap memakai ilustrasi. Gunakan hanya foto yang Anda miliki atau berlisensi, rasio ±4:3, lebar ≥1200px. Selama bukan foto unit sebenarnya, badge tetap bertanda "Demo".
+
+**Font:** Gotham adalah font komersial (Hoefler&Co) dan tidak disertakan. Situs memakai Montserrat (gratis, paling mirip) sebagai cadangan; jika Gotham terpasang di perangkat atau Anda menambahkan `@font-face` berlisensi di `globals.css`, Gotham otomatis dipakai lebih dulu.
