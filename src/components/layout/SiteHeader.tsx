@@ -10,10 +10,7 @@ import { Close, List, Menu } from "@/components/ui/Icons";
 
 export function Logo() {
   return (
-    <span className="inline-flex items-center gap-2 text-[19px] font-bold tracking-tight">
-      <Image src="/images/logo.png" alt="" aria-hidden="true" width={38} height={32} className="h-8 w-auto" priority />
-      <span className={"text-obsidian"}>FURNISHARE</span>
-    </span>
+    <Image src="/images/logo-wordmark.png" alt="FURNISHARE" width={1111} height={233} className="h-8 w-auto sm:h-9" priority />
   );
 }
 
