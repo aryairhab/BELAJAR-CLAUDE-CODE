@@ -5,7 +5,7 @@ import { ProductVisual } from "@/components/catalog/ProductVisual";
 import { LinkButton } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Check, Repeat, Shield, Truck, Wallet, ArrowRight, Clipboard, Chat } from "@/components/ui/Icons";
-import { categories, getProduct, products } from "@/lib/catalog";
+import { businessTypes, categories, getProduct, products } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
 const featuredSlugs = [
@@ -33,36 +33,54 @@ export default function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="border-b border-line">
-        <div className="container-site grid items-center gap-12 py-14 lg:grid-cols-12 lg:py-24">
-          <div className="rise lg:col-span-6">
-            <p className="eyebrow mb-5">Sewa furnitur &amp; peralatan F&amp;B</p>
-            <h1 className="text-[40px] sm:text-[52px] lg:text-[60px]">
-              Lengkapi bisnis F&amp;B Anda, <span className="text-orange-ink">tanpa investasi besar.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-[18px] text-muted">
-              Temukan dan sewa furnitur serta peralatan komersial berkualitas untuk Coffee Shop, Bakery, Restoran,
-              dan F&amp;B Tenant melalui satu platform terpadu.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <LinkButton href="/sewa">Jelajahi Produk <ArrowRight width={18} height={18} /></LinkButton>
-              <LinkButton href="/titip-aset" variant="outline">Titipkan Aset Anda</LinkButton>
+      <section className="px-3 pt-3" aria-labelledby="judul-utama">
+        <div className="hero-surface overflow-hidden rounded-[32px] lg:rounded-[56px]">
+          <div className="container-site grid items-center gap-10 pb-10 pt-14 lg:grid-cols-12 lg:pb-14 lg:pt-20">
+            <div className="rise lg:col-span-7">
+              <p className="eyebrow mb-6">Sewa furnitur &amp; peralatan F&amp;B</p>
+              <h1 id="judul-utama" className="text-[clamp(42px,6.2vw,92px)] font-bold leading-[0.98] tracking-[-0.035em]">
+                Lengkapi bisnis F&amp;B Anda<span className="text-orange">.</span>
+                <span className="block text-obsidian/70">Tanpa investasi besar.</span>
+              </h1>
+              <p className="mt-7 max-w-xl text-[18px] text-muted">
+                Temukan dan sewa furnitur serta peralatan komersial berkualitas untuk Coffee Shop, Bakery, Restoran,
+                dan F&amp;B Tenant melalui satu platform terpadu.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <LinkButton href="/sewa" arrow>Jelajahi Produk</LinkButton>
+                <LinkButton href="/titip-aset" variant="outline">Titipkan Aset Anda</LinkButton>
+              </div>
             </div>
-            <ul className="mt-10 grid gap-3 text-[14.5px] sm:grid-cols-3">
-              {["Tanpa pembayaran saat pengajuan", "Bayar setelah inspeksi & persetujuan", "Konfirmasi lewat WhatsApp"].map((t) => (
-                <li key={t} className="flex items-start gap-2"><Check className="mt-0.5 shrink-0 text-orange-ink" width={18} height={18} /><span>{t}</span></li>
-              ))}
-            </ul>
+
+            <div className="relative lg:col-span-5" aria-label="Contoh produk (ilustrasi demo)">
+              <div className="relative mx-auto grid max-w-[460px] grid-cols-2 gap-3">
+                <div className="col-span-2 overflow-hidden rounded-[28px] shadow-[0_40px_90px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-[16/10]"><ProductVisual kind="espresso" label="Mesin espresso" /></div></div>
+                <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="oven" label="Oven konveksi" /></div></div>
+                <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgb(0,0,0,0.9)] ring-1 ring-white/15"><div className="aspect-square"><ProductVisual kind="showcase" label="Showcase kue" /></div></div>
+              </div>
+              <p className="mt-3 text-center text-[12.5px] text-obsidian/80">Ilustrasi demo. Foto produk asli menyusul setelah aset diverifikasi.</p>
+            </div>
           </div>
 
-          <div className="lg:col-span-6" aria-hidden="false">
-            <div className="grid grid-cols-6 grid-rows-[auto_auto] gap-3">
-              <div className="col-span-4 overflow-hidden rounded-xl border border-line"><div className="aspect-[4/3]"><ProductVisual kind="espresso" label="Mesin espresso" /></div></div>
-              <div className="col-span-2 overflow-hidden rounded-xl border border-line"><div className="aspect-[3/4] sm:aspect-auto sm:h-full"><ProductVisual kind="chair" label="Kursi kafe" /></div></div>
-              <div className="col-span-2 overflow-hidden rounded-xl border border-line"><div className="aspect-square"><ProductVisual kind="oven" label="Oven konveksi" /></div></div>
-              <div className="col-span-4 overflow-hidden rounded-xl border border-line"><div className="aspect-[16/9]"><ProductVisual kind="showcase" label="Showcase kue" /></div></div>
-            </div>
-            <p className="mt-3 text-[12.5px] text-muted">Ilustrasi demo. Foto produk asli akan ditampilkan setelah aset diverifikasi.</p>
+          <ul className="container-site grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 py-7 text-[14px] md:grid-cols-4">
+            {categories.map((c, i) => (
+              <li key={c.slug}>
+                <Link href={`/sewa?kategori=${c.slug}`} className="group block">
+                  <span className="font-bold text-orange">#0{i + 1}</span>
+                  <span className="mt-1 block font-semibold transition-colors group-hover:text-orange-ink">{c.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* "Made for" band, in the spirit of a logo strip but with no invented partners */}
+        <div className="-mt-6 rounded-b-[32px] bg-deep px-6 pb-6 pt-12 lg:rounded-b-[56px]">
+          <div className="container-site flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-[10rem] text-[13px] leading-snug text-muted">Dirancang untuk bisnis F&amp;B seperti</p>
+            <ul className="flex flex-wrap gap-x-10 gap-y-3 text-[17px] font-semibold">
+              {businessTypes.map((bt) => <li key={bt.slug}><Link href={`/sewa?kebutuhan=${bt.slug}`} className="transition-colors hover:text-orange-ink">{bt.name}</Link></li>)}
+            </ul>
           </div>
         </div>
       </section>
@@ -70,7 +88,7 @@ export default function HomePage() {
       <BusinessNeeds />
 
       {/* CATEGORIES */}
-      <section aria-labelledby="kategori" className="section bg-paper border-y border-line">
+      <section aria-labelledby="kategori" className="section glow-section">
         <div className="container-site">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow="Kategori" title="Empat kategori untuk ruang bisnis F&B" />
@@ -99,7 +117,7 @@ export default function HomePage() {
       </section>
 
       {/* FEATURED */}
-      <section aria-labelledby="unggulan" className="section">
+      <section aria-labelledby="unggulan" className="section glow-section" style={{ "--glow-x": "-10%", "--glow-y": "10%" } as React.CSSProperties}>
         <div className="container-site">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow="Produk pilihan" title="Contoh produk yang bisa disewa"
@@ -114,11 +132,11 @@ export default function HomePage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section aria-labelledby="alur" className="section bg-deep text-obsidian">
+      <section aria-labelledby="alur" className="section mx-3 rounded-[32px] bg-deep text-obsidian lg:rounded-[56px]">
         <div className="container-site">
           <div className="max-w-2xl">
             <p className="eyebrow mb-3">Cara kerja</p>
-            <h2 id="alur" className="text-[30px] sm:text-[36px]">Dari pilih produk sampai sewa aktif</h2>
+            <h2 id="alur" className="text-[34px] sm:text-[44px] lg:text-[52px]">Dari pilih produk sampai sewa aktif</h2>
             <p className="mt-4 text-[17px] text-on-dark-muted">Pengajuan tidak memerlukan pembayaran. Anda membayar hanya setelah produk diantar dan Anda menyetujuinya.</p>
           </div>
           <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-5">
@@ -152,17 +170,17 @@ export default function HomePage() {
       </section>
 
       {/* OWNER INVITATION */}
-      <section aria-labelledby="pemilik" className="section border-y border-line bg-paper">
+      <section aria-labelledby="pemilik" className="section glow-section">
         <div className="container-site grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="eyebrow mb-3">Untuk pemilik aset</p>
-            <h2 id="pemilik" className="text-[30px] sm:text-[36px]">Furnitur dan peralatan menganggur? Jadikan produktif.</h2>
+            <h2 id="pemilik" className="text-[34px] sm:text-[44px] lg:text-[52px]">Furnitur dan peralatan menganggur? Jadikan produktif.</h2>
             <p className="mt-4 text-[17px] text-muted">
               Titipkan aset yang layak kepada FURNISHARE untuk disewakan (<strong>Titip Sewa</strong>) atau dijual (<strong>Titip Jual</strong>).
               Pengajuan Anda diverifikasi, diinspeksi langsung, dan disepakati lebih dulu sebelum aset diambil atau ditampilkan.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <LinkButton href="/titip-aset">Titipkan Aset</LinkButton>
+              <LinkButton href="/titip-aset" arrow>Titipkan Aset</LinkButton>
               <LinkButton href="/cara-kerja#pemilik" variant="outline">Pelajari prosesnya</LinkButton>
             </div>
           </div>
@@ -171,12 +189,12 @@ export default function HomePage() {
               { t: "Titip Sewa", d: "Aset disewakan oleh FURNISHARE. Pembagian hasil sewa ditetapkan dalam perjanjian." },
               { t: "Titip Jual", d: "Aset dijual melalui FURNISHARE. Komisi dan syarat penjualan ditetapkan dalam perjanjian." },
             ].map((x) => (
-              <li key={x.t} className="rounded-lg border border-line bg-soft p-6">
+              <li key={x.t} className="card p-7">
                 <h3 className="text-[21px]">{x.t}</h3>
                 <p className="mt-2 text-[14.5px] text-muted">{x.d}</p>
               </li>
             ))}
-            <li className="rounded-lg border border-line bg-deep p-6 text-obsidian sm:col-span-2">
+            <li className="rounded-[24px] border border-orange/30 bg-orange-tint/60 p-6 sm:col-span-2">
               <p className="text-[14.5px]"><strong className="text-orange">Penting:</strong> mengirim formulir bukan berarti aset diterima. Inspeksi fisik dan perjanjian wajib sebelum aset diambil atau ditayangkan.</p>
             </li>
           </ul>

@@ -42,9 +42,9 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-soft/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 px-3 pt-3">
       <a href="#konten" className="sr-only-focusable fixed left-3 top-3 z-50 rounded-md bg-orange px-4 py-2 text-[#17191B]">Lewati ke konten</a>
-      <div className="container-site flex h-[68px] items-center justify-between gap-6">
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 rounded-full border border-white/10 bg-soft/70 pl-5 pr-2 shadow-[0_20px_60px_-20px_rgb(0,0,0,0.8)] backdrop-blur-xl">
         <Link href="/" aria-label="FURNISHARE, ke beranda"><Logo /></Link>
 
         <nav aria-label="Navigasi utama" className="hidden md:block">
@@ -54,7 +54,7 @@ export function SiteHeader() {
                 <Link href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
                   className={`relative rounded-md px-4 py-2 text-[15px] font-semibold transition-colors hover:bg-obsidian/5 ${isActive(n.href) ? "text-obsidian" : "text-muted"}`}>
                   {n.label}
-                  {isActive(n.href) && <span className="absolute inset-x-4 -bottom-[13px] h-[3px] rounded-full bg-orange" />}
+                  {isActive(n.href) && <span className="absolute inset-x-4 -bottom-[6px] h-[3px] rounded-full bg-orange" />}
                 </Link>
               </li>
             ))}
@@ -71,7 +71,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="menu-mobile" aria-label="Navigasi seluler" className="border-t border-line bg-soft md:hidden">
+        <nav id="menu-mobile" aria-label="Navigasi seluler" className="mx-auto mt-2 max-w-[1240px] rounded-3xl border border-white/10 bg-soft/95 backdrop-blur-xl md:hidden">
           <ul className="container-site flex flex-col py-3">
             {nav.map((n) => (
               <li key={n.href}>

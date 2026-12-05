@@ -7,7 +7,7 @@ const icons = { "coffee-shop": Coffee, bakery: Bread, restoran: Fork, "tenant-fn
 
 export function BusinessNeeds() {
   return (
-    <section aria-labelledby="kebutuhan" className="section">
+    <section aria-labelledby="kebutuhan" className="section glow-section">
       <div className="container-site">
         <SectionHeading
           eyebrow="Pilih kebutuhan bisnis"

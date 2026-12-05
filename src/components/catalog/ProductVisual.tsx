@@ -169,6 +169,7 @@ export function ProductVisual({
   return (
     <svg
       viewBox="0 0 400 300"
+      preserveAspectRatio="xMidYMid slice"
       role="img"
       aria-label={`Ilustrasi demo: ${label}`}
       className={`block h-full w-full ${className}`}

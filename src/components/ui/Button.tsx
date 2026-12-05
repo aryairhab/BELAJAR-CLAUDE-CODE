@@ -1,21 +1,27 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
+import { ArrowRight } from "./Icons";
 
 type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger";
 
-interface Common { variant?: Variant; size?: "md" | "sm"; className?: string }
+interface Common { variant?: Variant | "light"; size?: "md" | "sm"; className?: string; arrow?: boolean }
 
-const cls = (v: Variant, s: "md" | "sm", extra = "") =>
+const cls = (v: string, s: "md" | "sm", extra = "") =>
   `btn btn-${v} ${s === "sm" ? "btn-sm" : ""} ${extra}`.trim();
 
 export function LinkButton({
-  variant = "primary", size = "md", className, ...props
+  variant = "primary", size = "md", className, arrow, children, ...props
 }: Common & ComponentProps<typeof Link>) {
-  return <Link {...props} className={cls(variant, size, className)} />;
+  return (
+    <Link {...props} className={cls(variant, size, className)}>
+      {children}
+      {arrow && <span className="btn-arrow"><ArrowRight width={16} height={16} /></span>}
+    </Link>
+  );
 }
 
 export function Button({
-  variant = "primary", size = "md", className, loading, children, ...props
+  variant = "primary", size = "md", className, loading, children, arrow: _arrow, ...props
 }: Common & ComponentProps<"button"> & { loading?: boolean }) {
   return (
     <button

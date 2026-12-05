@@ -179,5 +179,7 @@ and status messaging that does not rely on color alone.
 
 ## 12. Dark theme (current default)
 
+**Premium style update:** pill buttons with circular arrow, floating pill header, large rounded hero surface (`.hero-surface`) with a soft orange glow, 24px cards with inner highlight and soft shadow, ambient section glows (`.glow-section`), oversized headlines. Glow focus moves to bottom-right on mobile to keep text readable.
+
 Requested by the project owner: the site uses a dark ambience. Brand colours are unchanged; Obsidian `#17191B` family is the canvas, Soft White `#F1EEE7` is the text colour, Electric Orange remains the CTA.
 For continuity the token names were kept, so in `globals.css`: `obsidian` = foreground ink (`#F1EEE7`), `soft` = canvas (`#131517`), `deep` = deepest sections (`#0B0C0D`), `paper`/`sand`/`line` = raised surfaces and borders. Orange text uses `orange-ink` (`#FF9A45`). Buttons on orange use fixed `#17191B` text. Product illustrations stay on light wells so they read like studio shots. The light theme is the earlier palette in §11 and can be restored by reverting the token block.

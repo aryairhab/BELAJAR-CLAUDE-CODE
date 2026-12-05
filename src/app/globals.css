@@ -15,7 +15,7 @@
   --color-obsidian: #f1eee7; /* foreground ink (Soft White) */
   --color-soft: #131517; /* page canvas */
   --color-deep: #0b0c0d; /* deepest sections: footer, process, admin bar */
-  --color-paper: #1b1e21; /* raised surface / cards */
+  --color-paper: #1a1d20; /* raised surface / cards */
   --color-sand: #272b2f; /* wells, subtle fills */
   --color-line: #34393e; /* borders */
   --color-muted: #a7abaf; /* secondary text (>=7:1 on canvas) */
@@ -37,8 +37,8 @@
   /* Radius & shadow */
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 14px 36px rgb(0 0 0 / 0.5);
 
@@ -50,6 +50,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -64,8 +65,8 @@ body {
 }
 
 h1, h2, h3, h4 {
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   font-weight: 650;
 }
 
@@ -119,11 +120,11 @@ h1, h2, h3, h4 {
     gap: 8px;
     min-height: 48px;
     padding: 0 22px;
-    border-radius: var(--radius-md);
+    border-radius: 999px;
     font-size: 15px;
     font-weight: 600;
     line-height: 1;
-    border: 2px solid transparent;
+    border: 1.5px solid transparent;
     cursor: pointer;
     text-decoration: none;
     transition: background-color 160ms ease, color 160ms ease,
@@ -160,10 +161,10 @@ h1, h2, h3, h4 {
   .input {
     width: 100%;
     min-height: 48px;
-    padding: 10px 14px;
-    background: var(--color-paper);
+    padding: 10px 16px;
+    background: rgb(255 255 255 / 0.04);
     border: 1.5px solid var(--color-line);
-    border-radius: var(--radius-md);
+    border-radius: 14px;
     font: inherit;
     color: var(--color-obsidian);
     transition: border-color 160ms ease, box-shadow 160ms ease;
@@ -175,10 +176,47 @@ h1, h2, h3, h4 {
   .input[aria-invalid="true"] { border-color: var(--color-danger); }
 
   .card {
-    background: var(--color-paper);
-    border: 1px solid var(--color-line);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0)) , var(--color-paper);
+    border: 1px solid rgb(255 255 255 / 0.08);
     border-radius: var(--radius-lg);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 50px -28px rgb(0 0 0 / 0.8);
   }
+
+  /* Premium hero surface: soft orange glow on near-black, rounded, with a diffuse outer glow */
+  .hero-surface {
+    position: relative;
+    isolation: isolate;
+    --hx: 85%; --hy: 88%; /* glow focus: bottom-right on mobile so the headline stays readable */
+    background:
+      radial-gradient(62% 62% at var(--hx) var(--hy), rgb(255 121 0 / 0.85), rgb(255 121 0 / 0.25) 45%, transparent 72%),
+      radial-gradient(45% 45% at 100% 0%, rgb(255 170 90 / 0.4), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgb(255 121 0 / 0.16), transparent 72%),
+      linear-gradient(180deg, #1c1511 0%, #131517 70%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07) inset, 0 50px 140px -50px rgb(255 121 0 / 0.45);
+  }
+  @media (min-width: 1024px) { .hero-surface { --hx: 82%; --hy: 35%; } }
+  .hero-surface::after { /* fine vignette so text stays readable */
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, rgb(19 21 23 / 0.55), transparent 55%);
+  }
+
+  /* Subtle ambient glow behind sections */
+  .glow-section { position: relative; isolation: isolate; overflow-x: clip; }
+  .glow-section::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    width: 70%; height: 70%; left: var(--glow-x, 60%); top: var(--glow-y, 0%);
+    background: radial-gradient(closest-side, rgb(255 121 0 / 0.12), transparent);
+    filter: blur(20px);
+  }
+
+  .btn-arrow {
+    display: grid; place-items: center; width: 28px; height: 28px; margin-right: -12px; margin-left: 4px;
+    border-radius: 999px; background: #17191b; color: var(--color-orange);
+  }
+  .btn-light { background: var(--color-obsidian); color: #17191b; }
+  .btn-light:hover:not(:disabled) { background: #fff; }
+  .btn-light .btn-arrow { background: var(--color-orange); color: #17191b; }
+  .btn-primary .btn-arrow { background: #17191b; color: var(--color-obsidian); }
 
   .badge {
     display: inline-flex; align-items: center; gap: 6px;
