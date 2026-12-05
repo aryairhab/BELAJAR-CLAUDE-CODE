@@ -33,14 +33,14 @@ export const Scene03Reveal: React.FC = () => {
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 40, marginTop: -150 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 36, scale: String(logoScale) }}>
             <Img src={staticFile("img/logo.png")} style={{ height: 210 }} />
-            <div style={{ overflow: "hidden", width: 1200 * wordIn, opacity: wordIn }}>
-              <div style={{ fontFamily: brand.font, fontWeight: 800, fontSize: 190, letterSpacing: "-0.04em", color: brand.orange, whiteSpace: "nowrap" }}>FURNISHARE</div>
+            <div style={{ overflow: "hidden", width: 1130 * wordIn, opacity: wordIn }}>
+              <div style={{ fontFamily: brand.font, fontWeight: 800, fontSize: 172, letterSpacing: "-0.04em", color: brand.orange, whiteSpace: "nowrap", paddingRight: 24 }}>FURNISHARE</div>
             </div>
           </div>
         </div>
         <Chip label="Businesses that need equipment" x={220} at={100} />
         <Chip label="Owners who have it" x={1160} at={112} />
-        <div style={{ position: "absolute", top: 836, left: 960 - 220 * link, width: 440 * link, height: 6, background: brand.orange, borderRadius: 3, opacity: link > 0 ? 1 : 0 }} />
+        <div style={{ position: "absolute", top: 800, left: 1068 - 80 * link, width: 160 * link, height: 6, background: brand.orange, borderRadius: 3, opacity: link > 0 ? 1 : 0 }} />
       </Camera>
       <AbsoluteFill style={{ background: `linear-gradient(90deg, transparent, rgba(255,121,0,0.85), transparent)`, opacity: streak, mixBlendMode: "screen" }} />
     </SceneShell>
