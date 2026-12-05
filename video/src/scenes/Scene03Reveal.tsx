@@ -1,4 +1,6 @@
 import { useFrame } from "../useFrame";
+import { useCurrentFrame } from "remotion";
+import { wordFrame } from "../wordsync";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile } from "remotion";
 import { Bg } from "../Bg";
 import { Camera } from "../Camera";
@@ -7,16 +9,46 @@ import { brand } from "../brand";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const out = Easing.bezier(0.16, 1, 0.3, 1);
+const ease2 = Easing.bezier(0.16, 1, 0.3, 1);
 
-const Chip: React.FC<{ label: string; x: number; at: number }> = ({ label, x, at }) => {
-  const f = useFrame();
-  const p = interpolate(f, [at, at + 14], [0, 1], { ...clamp, easing: out });
+const overshoot = Easing.bezier(0.34, 1.35, 0.64, 1);
+
+/** Chip that glides in on an arc from its side, then is pulled toward the other chip and bumps into it on `contact`. */
+const Chip: React.FC<{ label: string; rest: number; width: number; side: -1 | 1; at: number; contact: number }> = ({ label, rest, width, side, at, contact }) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [at, at + 24], [0, 1], { ...clamp, easing: overshoot });
+  const pull = interpolate(f, [contact - 12, contact], [0, 1], { ...clamp, easing: Easing.bezier(0.5, 0, 0.2, 1) });
+  const since = Math.max(0, f - contact);
+  const bump = f >= contact ? 1 + 0.06 * Math.exp(-since / 5) * Math.cos(since / 2) : 1;
+  const x = rest + side * (1 - p) * 1100 - side * pull * 80 + 0;
   return (
     <div style={{
-      position: "absolute", top: 760, left: x, opacity: p, translate: `0 ${(1 - p) * 40}px`,
-      fontFamily: brand.font, fontWeight: 700, fontSize: 40, color: brand.soft, padding: "18px 38px",
-      borderRadius: 999, border: "2px solid rgba(241,238,231,0.35)", background: "rgba(23,25,27,0.8)",
+      position: "absolute", top: 760, left: x, width, textAlign: "center", whiteSpace: "nowrap", opacity: Math.min(1, p * 3),
+      transform: `rotateZ(${side * (1 - p) * -7}deg) scale(${bump})`,
+      fontFamily: brand.font, fontWeight: 700, fontSize: 40, color: brand.soft, padding: "18px 0",
+      borderRadius: 999, border: `2px solid ${pull > 0.9 ? "rgba(255,121,0,0.9)" : "rgba(241,238,231,0.35)"}`, background: "rgba(23,25,27,0.8)",
     }}>{label}</div>
+  );
+};
+
+/** Contact moment: two expanding rings and a burst of sparks. */
+const Burst: React.FC<{ at: number }> = ({ at }) => {
+  const f = useCurrentFrame();
+  const k = f - at;
+  if (k < 0 || k > 34) return null;
+  const ring = (delay: number) => {
+    const q = interpolate(k - delay, [0, 24], [0, 1], { ...clamp, easing: ease2 });
+    return <div style={{ position: "absolute", left: 1070 - 20 - 230 * q, top: 800 - 20 - 230 * q, width: 40 + 460 * q, height: 40 + 460 * q, borderRadius: 999, border: `${4 * (1 - q) + 1}px solid ${brand.orange}`, opacity: (1 - q) * 0.9 }} />;
+  };
+  const q = interpolate(k, [0, 30], [0, 1], { ...clamp, easing: ease2 });
+  return (
+    <>
+      {ring(0)}{ring(6)}
+      {Array.from({ length: 12 }).map((_, i) => {
+        const ang = (i / 12) * Math.PI * 2 + 0.3, dist = 40 + 190 * q * (0.7 + 0.3 * ((i * 7) % 3) / 2);
+        return <div key={i} style={{ position: "absolute", left: 1070 + Math.cos(ang) * dist - 5, top: 800 + Math.sin(ang) * dist * 0.62 - 5, width: 10, height: 10, borderRadius: 999, background: i % 2 ? brand.orange : brand.soft, opacity: (1 - q) * 0.95 }} />;
+      })}
+    </>
   );
 };
 
@@ -26,7 +58,6 @@ export const Scene03Reveal: React.FC = () => {
   const streak = interpolate(f, [0, 8, 14], [1, 1, 0], clamp);
   const logoScale = interpolate(f, [0, 14, 60, 80], [0.9, 1, 1, 1], clamp);
   const wordIn = interpolate(f, [26, 44], [0, 1], { ...clamp, easing: out });
-  const link = interpolate(f, [120, 170], [0, 1], { ...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1) });
   return (
     <SceneShell id={3}>
       <Bg />
@@ -39,9 +70,9 @@ export const Scene03Reveal: React.FC = () => {
             </div>
           </div>
         </div>
-        <Chip label="Businesses that need equipment" x={220} at={100} />
-        <Chip label="Owners who have it" x={1160} at={112} />
-        <div style={{ position: "absolute", top: 800, left: 1068 - 80 * link, width: 160 * link, height: 6, background: brand.orange, borderRadius: 3, opacity: link > 0 ? 1 : 0 }} />
+        <Chip label="Businesses that need equipment" rest={188} width={780} side={-1} at={wordFrame(3, 6)} contact={wordFrame(3, 14)} />
+        <Chip label="Owners who have it" rest={1172} width={560} side={1} at={wordFrame(3, 11)} contact={wordFrame(3, 14)} />
+        <Burst at={wordFrame(3, 14)} />
       </Camera>
       <AbsoluteFill style={{ background: `linear-gradient(90deg, transparent, rgba(255,121,0,0.5), transparent)`, opacity: streak * 0.45, mixBlendMode: "screen" }} />
     </SceneShell>

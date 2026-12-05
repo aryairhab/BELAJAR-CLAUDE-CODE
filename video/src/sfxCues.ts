@@ -28,7 +28,7 @@ export const sfxCues: Cue[] = [
   at(2, -6, "sfx-whoosh", 0.5), word(2, 0, "sfx-tick"), word(2, 3, "sfx-tick"), word(2, 6, "sfx-chime", 0.45),
   // scene 3: riser into the reveal, whip pan, chips
   at(2, 120, "sfx-riser", 0.55), at(3, 0, "sfx-hit", 0.9), at(3, 0, "sfx-whoosh", 0.6), at(3, 26, "sfx-click"),
-  at(3, 100, "sfx-click"), at(3, 112, "sfx-click"), at(3, 140, "sfx-chime", 0.5),
+  word(3, 6, "sfx-tick"), word(3, 11, "sfx-tick"), word(3, 14, "sfx-chime", 0.55),
   // scene 4
   at(4, -6, "sfx-whoosh", 0.5), at(4, 50, "sfx-click"), at(4, 80, "sfx-click"), at(4, 110, "sfx-click"), at(4, 140, "sfx-click"), at(4, 205, "sfx-whoosh", 0.4),
   // scene 5
@@ -38,7 +38,7 @@ export const sfxCues: Cue[] = [
   // scene 7
   at(7, -6, "sfx-whoosh", 0.5), at(7, 22, "sfx-hit", 0.5), at(7, 24, "sfx-tick"), at(7, 52, "sfx-tick"), at(7, 80, "sfx-tick"), at(7, 118, "sfx-chime", 0.8),
   // scene 8
-  at(8, -6, "sfx-whoosh", 0.5), at(8, 70, "sfx-tick"), at(8, 105, "sfx-tick"), at(8, 140, "sfx-tick"), at(8, 180, "sfx-tick"), at(8, 225, "sfx-chime", 0.6),
+  at(8, -6, "sfx-whoosh", 0.5), word(8, 3, "sfx-click"), word(8, 4, "sfx-tick"), word(8, 6, "sfx-tick"), word(8, 7, "sfx-tick"), word(8, 11, "sfx-tick"), word(8, 17, "sfx-chime", 0.55),
   // scene 9
   at(8, 270, "sfx-riser", 0.5), at(9, 0, "sfx-hit", 0.8), at(9, 60, "sfx-whoosh", 0.5), at(9, 78, "sfx-chime", 0.7),
 ].filter((c) => c.frame >= 0);
