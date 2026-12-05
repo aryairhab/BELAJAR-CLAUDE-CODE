@@ -1,25 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
-import { heroPhoto } from "@/lib/photos";
+import { heroPhoto, productPhotos } from "@/lib/photos";
 import { BusinessNeeds } from "@/components/home/BusinessNeeds";
-import { ProductCard } from "@/components/catalog/ProductCard";
-import { ProductVisual } from "@/components/catalog/ProductVisual";
+import { Reveal } from "@/components/home/Reveal";
 import { LinkButton } from "@/components/ui/Button";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Repeat, Shield, Truck, Wallet, ArrowRight, Clipboard, Chat } from "@/components/ui/Icons";
-import { businessTypes, categories, getProduct, products } from "@/lib/catalog";
+import { ArrowRight } from "@/components/ui/Icons";
+import { categories, getProduct } from "@/lib/catalog";
+import { formatIDR } from "@/lib/format";
 import { site } from "@/lib/site";
 
+// Photo-backed products only: the homepage never shows the line-art placeholders.
 const featuredSlugs = [
-  "mesin-espresso-2-group", "oven-konveksi-5-tray", "meja-kerja-stainless",
-  "kursi-kafe-stackable", "showcase-kue-kaca", "chiller-freezer-2-pintu",
+  "mesin-espresso-2-group", "oven-konveksi-5-tray", "bar-counter-modular",
+  "sofa-lounge-2-dudukan", "kompor-gas-4-tungku", "kursi-kafe-stackable",
+];
+const tileLayout = [
+  "lg:col-span-7 lg:row-span-2 min-h-[460px] lg:min-h-[640px]",
+  "lg:col-span-5 min-h-[300px]",
+  "lg:col-span-5 min-h-[300px]",
+  "lg:col-span-4 min-h-[340px]",
+  "lg:col-span-4 min-h-[340px]",
+  "lg:col-span-4 min-h-[340px]",
 ];
 
 const benefits = [
-  { icon: Wallet, title: "Modal tetap lincah", text: "Gunakan dana untuk bahan baku, tim, dan pemasaran, bukan untuk membeli peralatan di awal." },
-  { icon: Repeat, title: "Fleksibel mengikuti bisnis", text: "Pilih durasi sewa, misalnya 1, 3, 6, atau 12 bulan (contoh), lalu perpanjang atau kembalikan sesuai kebutuhan." },
-  { icon: Shield, title: "Periksa sebelum membayar", text: "Anda memeriksa kondisi, spesifikasi, dan fungsi setelah barang tiba. Pembayaran baru dilakukan setelah Anda menyetujui." },
-  { icon: Truck, title: "Satu platform terpadu", text: "Furnitur, dapur, minuman, dan display dikoordinasikan dalam satu permintaan sewa." },
+  { title: "Modal tetap lincah", text: "Gunakan dana untuk bahan baku, tim, dan pemasaran, bukan untuk membeli peralatan di awal." },
+  { title: "Fleksibel mengikuti bisnis", text: "Pilih durasi sewa, misalnya 1, 3, 6, atau 12 bulan (contoh), lalu perpanjang atau kembalikan sesuai kebutuhan." },
+  { title: "Periksa sebelum membayar", text: "Anda memeriksa kondisi, spesifikasi, dan fungsi setelah barang tiba. Pembayaran baru dilakukan setelah Anda menyetujui." },
+  { title: "Satu platform terpadu", text: "Furnitur, dapur, minuman, dan display dikoordinasikan dalam satu permintaan sewa." },
 ];
 
 const renterSteps = [
@@ -30,30 +38,32 @@ const renterSteps = [
   { n: "05", t: "Inspeksi, lalu bayar", d: "Barang diantar, Anda periksa, dan bayar hanya setelah menyetujui." },
 ];
 
+const trust = [
+  { t: "Tindak lanjut oleh manusia", d: "Staf kami menghubungi Anda lewat WhatsApp untuk mengonfirmasi detail. Tidak ada otomatisasi WhatsApp yang diklaim." },
+  { t: "Kebijakan menyusul", d: "Deposit, pembatalan, denda, biaya antar, dan komisi belum ditetapkan. Semuanya dikonfirmasi sebelum Anda menyetujui apa pun." },
+  { t: "Aturan yang sudah tegas", d: "Tidak ada pembayaran saat permintaan dikirim. Bayar hanya setelah pengantaran, inspeksi, dan persetujuan. Aset pemilik tidak diambil atau ditayangkan sebelum inspeksi fisik dan perjanjian." },
+];
+
 export default function HomePage() {
   const featured = featuredSlugs.map(getProduct).filter((p): p is NonNullable<typeof p> => !!p);
   return (
     <>
       {/* HERO */}
       <section className="px-3 pt-3" aria-labelledby="judul-utama">
-        <div className="relative isolate flex min-h-[840px] flex-col overflow-hidden rounded-[28px] bg-deep lg:h-[calc(100svh-24px)] lg:min-h-[720px] lg:rounded-[36px]">
-          {heroPhoto && <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="-z-30 object-cover object-[68%_50%]" />}
+        <div className="relative isolate flex min-h-[860px] flex-col overflow-hidden rounded-[28px] bg-deep lg:h-[calc(100svh-24px)] lg:min-h-[780px] lg:rounded-[40px]">
+          {heroPhoto && <Image src={heroPhoto} alt="" fill priority sizes="100vw" className="hero-photo -z-30 object-cover object-[68%_50%]" />}
           <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-r from-[#0b0c0d] via-[#0b0c0d]/75 to-[#0b0c0d]/10" />
           <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-t from-[#0b0c0d]/95 via-transparent to-[#0b0c0d]/60" />
           <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: "radial-gradient(55% 60% at 88% 38%, rgb(255 121 0 / 0.28), transparent 70%)" }} />
 
           <div className="container-site relative flex flex-1 items-center pb-10 pt-32">
             <div className="rise max-w-5xl">
-              <p className="inline-flex rounded-full border border-white/20 bg-white/[0.08] px-4 py-1.5 text-[13px] font-medium text-white/90 backdrop-blur-md">
-                Sewa furnitur &amp; peralatan F&amp;B
-              </p>
-              <h1 id="judul-utama" className="mt-6 text-[clamp(36px,4.4vw,66px)] font-medium leading-[1.04] tracking-[-0.03em]">
-                Lengkapi Bisnis F&amp;B Anda
-                <span className="block">Tanpa Investasi Besar<span className="text-orange">.</span></span>
+              <h1 id="judul-utama" className="display">
+                Lengkapi bisnis <span className="text-orange">F&amp;B</span> Anda<span className="text-orange">.</span>
+                <span className="mt-5 block text-[clamp(22px,3.2vw,40px)] font-medium leading-tight tracking-[-0.02em] text-white/70">Tanpa investasi besar.</span>
               </h1>
-              <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/70">
-                Sewa furnitur dan peralatan komersial berkualitas untuk Coffee Shop, Bakery, Restoran, dan F&amp;B Tenant
-                melalui satu platform terpadu.
+              <p className="mt-7 max-w-lg text-[17px] leading-relaxed text-white/70">
+                Sewa furnitur dan peralatan komersial berkualitas untuk Coffee Shop, Bakery, Restoran, dan F&amp;B Tenant melalui satu platform terpadu.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <LinkButton href="/sewa" arrow>Jelajahi Produk</LinkButton>
@@ -83,95 +93,119 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* "Made for" band: business types only, no invented partners */}
-        <div className="mt-3 panel-glow rounded-[28px] px-6 py-7 lg:rounded-[36px]">
-          <div className="container-site flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-[10rem] text-[13px] leading-snug text-muted">Dirancang untuk bisnis F&amp;B seperti</p>
-            <ul className="flex flex-wrap gap-x-10 gap-y-3 text-[17px] font-medium">
-              {businessTypes.map((bt) => <li key={bt.slug}><Link href={`/sewa?kebutuhan=${bt.slug}`} className="transition-colors hover:text-orange-ink">{bt.name}</Link></li>)}
-            </ul>
+        {/* Category marquee: decorative; the categories are also linked from the catalogue section below */}
+        <div aria-hidden="true" className="mt-3 overflow-hidden rounded-[28px] border border-white/10 py-7 lg:rounded-[40px]">
+          <div className="marquee">
+            {[0, 1].map((half) => (
+              <div key={half} className="flex shrink-0 items-center">
+                {[...categories, ...categories].map((c, i) => (
+                  <span key={`${half}-${i}`} className="flex items-center">
+                    <span className="px-8 text-[clamp(26px,3.6vw,52px)] font-semibold tracking-[-0.03em] text-white/90">{c.name}</span>
+                    <span className="h-3 w-3 rounded-full bg-orange" />
+                  </span>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       <BusinessNeeds />
 
-      {/* CATEGORIES */}
-      <section aria-labelledby="kategori" className="section glow-section">
+      {/* CATALOGUE */}
+      <section aria-labelledby="unggulan" className="glow-section py-20 lg:py-28">
         <div className="container-site">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Kategori" title="Empat kategori untuk ruang bisnis F&B" />
-            <LinkButton href="/sewa" variant="outline" size="sm">Lihat semua produk</LinkButton>
-          </div>
-          <h2 id="kategori" className="sr-only">Daftar kategori produk</h2>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((c) => {
-              const sample = products.find((p) => p.categorySlug === c.slug)!;
-              const n = products.filter((p) => p.categorySlug === c.slug).length;
-              return (
-                <li key={c.slug}>
-                  <Link href={`/sewa?kategori=${c.slug}`} className="group block overflow-hidden rounded-lg border border-line bg-soft transition-all hover:-translate-y-0.5 hover:shadow-lift">
-                    <div className="aspect-[4/3] overflow-hidden"><ProductVisual kind={sample.kind} slug={sample.slug} label={c.name} className="transition-transform duration-500 group-hover:scale-105" /></div>
-                    <div className="p-5">
-                      <h3 className="text-[19px]">{c.name}</h3>
-                      <p className="mt-1 line-clamp-2 text-[14px] text-muted">{c.description}</p>
-                      <p className="mt-3 text-[13px] font-semibold">{n} produk demo</p>
-                    </div>
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-8">
+              <h2 id="unggulan" className="h-section max-w-3xl">Pilihan dari <span className="text-orange">katalog</span>.</h2>
+              <div className="flex max-w-xl flex-wrap gap-2">
+                {categories.map((c) => (
+                  <Link key={c.slug} href={`/sewa?kategori=${c.slug}`}
+                    className="rounded-full border border-white/20 bg-white/[0.05] px-4 py-2 text-[14px] font-medium transition-colors hover:border-orange hover:bg-orange hover:text-[#17191B]">
+                    {c.name}
                   </Link>
+                ))}
+              </div>
+            </div>
+            <p className="mt-5 max-w-xl text-[15px] text-muted">Semua produk, harga, dan ketersediaan di bawah adalah contoh demo sampai diverifikasi.</p>
+          </Reveal>
+
+          <ul className="mt-12 grid gap-4 lg:grid-cols-12">
+            {featured.map((p, i) => {
+              const photo = productPhotos[p.slug];
+              return (
+                <li key={p.slug} className={tileLayout[i]}>
+                  <Reveal delay={(i % 3) * 90} className="h-full">
+                    <Link href={`/sewa/${p.slug}`} className="group relative isolate flex h-full min-h-[inherit] flex-col justify-end overflow-hidden rounded-[28px] border border-white/10 p-6 lg:rounded-[32px] lg:p-8" style={{ minHeight: "inherit" }}>
+                      {photo && <Image src={photo} alt={`${p.name} (foto contoh demo)`} fill sizes="(min-width:1024px) 55vw, 100vw" className="-z-20 object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105" />}
+                      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0c0d]/90 via-[#0b0c0d]/20 to-transparent" />
+                      <span className="absolute left-5 top-5 rounded-full bg-obsidian px-3 py-1 text-[12px] font-semibold text-[#17191B]">Demo · foto contoh</span>
+                      <h3 className={`font-bold leading-[1.02] tracking-[-0.03em] ${i === 0 ? "text-[clamp(30px,3.6vw,52px)]" : "text-[clamp(22px,2.2vw,30px)]"}`}>{p.name}</h3>
+                      <p className="mt-2 flex items-center justify-between gap-4 text-[15px] text-white/80">
+                        <span><strong className="text-white">{formatIDR(p.demoMonthlyPrice)}</strong> / bulan (demo)</span>
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 transition-all group-hover:border-orange group-hover:bg-orange group-hover:text-[#17191B]"><ArrowRight width={20} height={20} /></span>
+                      </p>
+                    </Link>
+                  </Reveal>
                 </li>
               );
             })}
           </ul>
+          <div className="mt-10"><LinkButton href="/sewa" arrow>Buka katalog lengkap</LinkButton></div>
         </div>
       </section>
 
-      {/* FEATURED */}
-      <section aria-labelledby="unggulan" className="section glow-section" style={{ "--glow-x": "-10%", "--glow-y": "10%" } as React.CSSProperties}>
-        <div className="container-site">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Produk pilihan" title="Contoh produk yang bisa disewa"
-              description="Semua produk, harga, dan ketersediaan di bawah adalah contoh demo sampai diverifikasi." />
-            <LinkButton href="/sewa" variant="outline" size="sm">Buka katalog</LinkButton>
-          </div>
-          <h2 id="unggulan" className="sr-only">Produk pilihan</h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((p) => <li key={p.slug}><ProductCard product={p} /></li>)}
-          </ul>
+      {/* CINEMATIC STATEMENT */}
+      <section aria-labelledby="pernyataan" className="frame relative isolate flex min-h-[620px] items-end overflow-hidden lg:min-h-[720px]">
+        {heroPhoto && <Image src={heroPhoto} alt="" fill sizes="100vw" className="-z-20 object-cover object-[12%_70%]" />}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b0c0d] via-[#0b0c0d]/55 to-[#0b0c0d]/25" />
+        <div className="container-site w-full pb-14 pt-32 lg:pb-20">
+          <Reveal>
+            <h2 id="pernyataan" className="display max-w-5xl">Periksa dulu. <span className="text-orange">Bayar kemudian.</span></h2>
+            <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-white/75">
+              Pembayaran baru dilakukan setelah produk diantar dan Anda menyetujui kondisi, spesifikasi, kelengkapan, dan fungsinya.
+            </p>
+            <div className="mt-8"><LinkButton href="/cara-kerja" arrow>Lihat cara kerjanya</LinkButton></div>
+          </Reveal>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section aria-labelledby="alur" className="section panel-glow mx-3 rounded-[32px] text-obsidian lg:rounded-[56px]">
+      <section aria-labelledby="alur" className="py-20 lg:py-28">
         <div className="container-site">
-          <div className="max-w-2xl">
-            <p className="eyebrow mb-3">Cara kerja</p>
-            <h2 id="alur" className="text-[34px] sm:text-[44px] lg:text-[52px]">Dari pilih produk sampai sewa aktif</h2>
-            <p className="mt-4 text-[17px] text-on-dark-muted">Pengajuan tidak memerlukan pembayaran. Anda membayar hanya setelah produk diantar dan Anda menyetujuinya.</p>
-          </div>
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-5">
-            {renterSteps.map((s) => (
-              <li key={s.n} className="bg-deep p-6">
-                <span className="text-[13px] font-bold text-orange">{s.n}</span>
-                <h3 className="mt-3 text-[18px]">{s.t}</h3>
-                <p className="mt-2 text-[14.5px] text-on-dark-muted">{s.d}</p>
+          <Reveal>
+            <h2 id="alur" className="h-section max-w-4xl">Dari pilih produk sampai <span className="text-orange">sewa aktif</span>.</h2>
+            <p className="mt-5 max-w-xl text-[17px] text-muted">Pengajuan tidak memerlukan pembayaran. Anda membayar hanya setelah produk diantar dan Anda menyetujuinya.</p>
+          </Reveal>
+          <ol className="mt-16 grid gap-10 md:grid-cols-5 md:gap-6">
+            {renterSteps.map((s, i) => (
+              <li key={s.n} className="relative border-t border-white/20 pt-6">
+                <Reveal delay={i * 90}>
+                  <span aria-hidden="true" className="absolute -top-[5px] left-0 h-[9px] w-[9px] rounded-full bg-orange" />
+                  <span className="block text-[clamp(52px,5.4vw,76px)] font-bold leading-none tracking-[-0.05em] text-orange">{s.n}</span>
+                  <h3 className="mt-5 text-[19px] font-semibold">{s.t}</h3>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{s.d}</p>
+                </Reveal>
               </li>
             ))}
           </ol>
-          <div className="mt-8"><LinkButton href="/cara-kerja" variant="outline">Lihat alur lengkap penyewa &amp; pemilik aset</LinkButton></div>
+          <div className="mt-12"><LinkButton href="/cara-kerja" variant="outline">Lihat alur lengkap penyewa &amp; pemilik aset</LinkButton></div>
         </div>
       </section>
 
-      {/* BENEFITS */}
-      <section aria-labelledby="manfaat" className="section">
-        <div className="container-site">
-          <SectionHeading eyebrow="Manfaat menyewa" title="Mengapa menyewa, bukan membeli?" />
-          <h2 id="manfaat" className="sr-only">Manfaat menyewa</h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="card p-6">
-                <span className="grid h-11 w-11 place-items-center rounded-md bg-orange-tint text-orange-ink"><Icon /></span>
-                <h3 className="mt-5 text-[19px]">{title}</h3>
-                <p className="mt-2 text-[14.5px] text-muted">{text}</p>
+      {/* BENEFITS + TRUST */}
+      <section aria-labelledby="manfaat" className="frame panel-glow py-20 lg:py-28">
+        <div className="container-site grid gap-14 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <h2 id="manfaat" className="h-section lg:sticky lg:top-28">Mengapa <span className="text-orange">menyewa</span>, bukan membeli?</h2>
+          </Reveal>
+          <ul className="divide-y divide-white/15 border-y border-white/15 lg:col-span-7">
+            {benefits.map((b, i) => (
+              <li key={b.title}>
+                <Reveal delay={i * 70} className="py-8">
+                  <h3 className="text-[clamp(24px,2.6vw,34px)] font-bold tracking-[-0.03em]">{b.title}</h3>
+                  <p className="mt-2 max-w-xl text-[15.5px] leading-relaxed text-muted">{b.text}</p>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -179,68 +213,57 @@ export default function HomePage() {
       </section>
 
       {/* OWNER INVITATION */}
-      <section aria-labelledby="pemilik" className="section glow-section">
-        <div className="container-site grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="eyebrow mb-3">Untuk pemilik aset</p>
-            <h2 id="pemilik" className="text-[34px] sm:text-[44px] lg:text-[52px]">Furnitur dan peralatan menganggur? Jadikan produktif.</h2>
-            <p className="mt-4 text-[17px] text-muted">
+      <section aria-labelledby="pemilik" className="frame relative isolate mt-3 overflow-hidden">
+        <Image src="/images/products/meja-makan-kayu-4-orang.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0c0d] via-[#0b0c0d]/85 to-[#0b0c0d]/40" />
+        <div className="container-site grid items-end gap-12 py-20 lg:grid-cols-12 lg:py-28">
+          <Reveal className="lg:col-span-7">
+            <h2 id="pemilik" className="h-section">Furnitur dan peralatan menganggur? <span className="text-orange">Jadikan produktif.</span></h2>
+            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/75">
               Titipkan aset yang layak kepada FURNISHARE untuk disewakan (<strong>Titip Sewa</strong>) atau dijual (<strong>Titip Jual</strong>).
               Pengajuan Anda diverifikasi, diinspeksi langsung, dan disepakati lebih dulu sebelum aset diambil atau ditampilkan.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <LinkButton href="/titip-aset" arrow>Titipkan Aset</LinkButton>
               <LinkButton href="/cara-kerja#pemilik" variant="outline">Pelajari prosesnya</LinkButton>
             </div>
-          </div>
-          <ul className="grid gap-4 lg:col-span-6 sm:grid-cols-2">
-            {[
-              { t: "Titip Sewa", d: "Aset disewakan oleh FURNISHARE. Pembagian hasil sewa ditetapkan dalam perjanjian." },
-              { t: "Titip Jual", d: "Aset dijual melalui FURNISHARE. Komisi dan syarat penjualan ditetapkan dalam perjanjian." },
-            ].map((x) => (
-              <li key={x.t} className="card p-7">
-                <h3 className="text-[21px]">{x.t}</h3>
-                <p className="mt-2 text-[14.5px] text-muted">{x.d}</p>
-              </li>
-            ))}
-            <li className="rounded-[24px] border border-orange/30 bg-orange-tint/60 p-6 sm:col-span-2">
-              <p className="text-[14.5px]"><strong className="text-orange">Penting:</strong> mengirim formulir bukan berarti aset diterima. Inspeksi fisik dan perjanjian wajib sebelum aset diambil atau ditayangkan.</p>
-            </li>
-          </ul>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-5">
+            <ul className="divide-y divide-white/20 rounded-[24px] border border-white/20 bg-white/[0.06] backdrop-blur-xl">
+              {[
+                { t: "Titip Sewa", d: "Aset disewakan oleh FURNISHARE. Pembagian hasil sewa ditetapkan dalam perjanjian." },
+                { t: "Titip Jual", d: "Aset dijual melalui FURNISHARE. Komisi dan syarat penjualan ditetapkan dalam perjanjian." },
+              ].map((x) => (
+                <li key={x.t} className="p-6">
+                  <h3 className="text-[22px] font-bold tracking-tight">{x.t}</h3>
+                  <p className="mt-1.5 text-[14.5px] text-white/70">{x.d}</p>
+                </li>
+              ))}
+              <li className="p-6 text-[14.5px]"><strong className="text-orange">Penting:</strong> mengirim formulir bukan berarti aset diterima. Inspeksi fisik dan perjanjian wajib sebelum aset diambil atau ditayangkan.</li>
+            </ul>
+          </Reveal>
         </div>
       </section>
 
       {/* TRUST */}
-      <section aria-labelledby="layanan" className="section">
-        <div className="container-site grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading eyebrow="Layanan & kepercayaan" title="Transparan tentang apa yang sudah dan belum final" />
-            <h2 id="layanan" className="sr-only">Informasi layanan</h2>
-            <p className="mt-4 text-[16px] text-muted">
+      <section aria-labelledby="layanan" className="py-20 lg:py-28">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <h2 id="layanan" className="h-section">Transparan sejak <span className="text-orange">awal</span>.</h2>
+            <p className="mt-6 max-w-md text-[16px] leading-relaxed text-muted">
               {site.name} sedang dalam tahap pengembangan. Kami tidak menampilkan testimoni, rating, atau logo mitra sebelum benar-benar ada.
             </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            <div className="card p-6">
-              <Chat className="text-orange-ink" />
-              <h3 className="mt-4 text-[18px]">Tindak lanjut oleh manusia</h3>
-              <p className="mt-2 text-[14.5px] text-muted">Staf kami menghubungi Anda lewat WhatsApp untuk mengonfirmasi detail. Tidak ada otomatisasi WhatsApp yang diklaim.</p>
-            </div>
-            <div className="card p-6">
-              <Clipboard className="text-orange-ink" />
-              <h3 className="mt-4 text-[18px]">Kebijakan menyusul</h3>
-              <p className="mt-2 text-[14.5px] text-muted">Deposit, pembatalan, denda, biaya antar, dan komisi belum ditetapkan. Semuanya dikonfirmasi sebelum Anda menyetujui apa pun.</p>
-            </div>
-            <div className="card p-6 sm:col-span-2">
-              <Shield className="text-orange-ink" />
-              <h3 className="mt-4 text-[18px]">Aturan yang sudah tegas</h3>
-              <ul className="mt-2 space-y-1.5 text-[14.5px] text-muted">
-                <li>• Tidak ada pembayaran saat permintaan sewa dikirim.</li>
-                <li>• Pembayaran hanya setelah pengantaran, inspeksi, dan persetujuan penyewa.</li>
-                <li>• Aset pemilik tidak diambil atau ditayangkan sebelum inspeksi fisik dan perjanjian.</li>
-              </ul>
-            </div>
-          </div>
+          </Reveal>
+          <ul className="divide-y divide-white/15 border-y border-white/15 lg:col-span-7">
+            {trust.map((x, i) => (
+              <li key={x.t}>
+                <Reveal delay={i * 70} className="py-7">
+                  <h3 className="text-[clamp(22px,2.3vw,30px)] font-bold tracking-[-0.03em]">{x.t}</h3>
+                  <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">{x.d}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
