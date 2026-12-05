@@ -3,76 +3,76 @@
   "scenes": [
     {
       "id": 1,
-      "voFrames": 378,
+      "voFrames": 287,
       "voStart": 12,
       "startFrame": 0,
-      "durationFrames": 420,
-      "speed": 0.8571
+      "durationFrames": 330,
+      "speed": 1.0909
     },
     {
       "id": 2,
-      "voFrames": 130,
+      "voFrames": 116,
       "voStart": 12,
-      "startFrame": 420,
-      "durationFrames": 180,
-      "speed": 1
+      "startFrame": 330,
+      "durationFrames": 150,
+      "speed": 1.2
     },
     {
       "id": 3,
-      "voFrames": 198,
+      "voFrames": 150,
       "voStart": 12,
-      "startFrame": 600,
-      "durationFrames": 240,
-      "speed": 1
+      "startFrame": 480,
+      "durationFrames": 210,
+      "speed": 1.1429
     },
     {
       "id": 4,
-      "voFrames": 183,
+      "voFrames": 119,
       "voStart": 12,
-      "startFrame": 840,
+      "startFrame": 690,
       "durationFrames": 270,
       "speed": 1.1111
     },
     {
       "id": 5,
-      "voFrames": 144,
+      "voFrames": 108,
+      "voStart": 12,
+      "startFrame": 960,
+      "durationFrames": 150,
+      "speed": 1.2
+    },
+    {
+      "id": 6,
+      "voFrames": 149,
       "voStart": 12,
       "startFrame": 1110,
+      "durationFrames": 210,
+      "speed": 1.1429
+    },
+    {
+      "id": 7,
+      "voFrames": 138,
+      "voStart": 12,
+      "startFrame": 1320,
       "durationFrames": 180,
       "speed": 1
     },
     {
-      "id": 6,
-      "voFrames": 205,
-      "voStart": 12,
-      "startFrame": 1290,
-      "durationFrames": 240,
-      "speed": 1
-    },
-    {
-      "id": 7,
-      "voFrames": 198,
-      "voStart": 12,
-      "startFrame": 1530,
-      "durationFrames": 240,
-      "speed": 0.75
-    },
-    {
       "id": 8,
-      "voFrames": 257,
+      "voFrames": 203,
       "voStart": 12,
-      "startFrame": 1770,
-      "durationFrames": 300,
-      "speed": 1
+      "startFrame": 1500,
+      "durationFrames": 270,
+      "speed": 1.1111
     },
     {
       "id": 9,
-      "voFrames": 164,
+      "voFrames": 89,
       "voStart": 12,
-      "startFrame": 2070,
-      "durationFrames": 210,
-      "speed": 0.8571
+      "startFrame": 1770,
+      "durationFrames": 150,
+      "speed": 1.2
     }
   ],
-  "totalFrames": 2280
+  "totalFrames": 1920
 }

@@ -1,10 +1,10 @@
-"""Indonesian narration per scene with Edge TTS (id-ID-ArdiNeural) plus sentence timings -> src/subs.json."""
+"""English narration per scene with Edge TTS (en-US-AndrewNeural); Indonesian subtitle cues timed from the TTS sentences -> src/subs.json."""
 import json, os, re, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 scenes = json.load(open(f"{root}/src/script.json"))
 exe = sys.argv[1]  # path to edge-tts executable
 rate = sys.argv[2] if len(sys.argv) > 2 else "+12%"
-pitch = sys.argv[3] if len(sys.argv) > 3 else "+6Hz"
+pitch = sys.argv[3] if len(sys.argv) > 3 else "+4Hz"
 proxy = os.environ.get("HTTPS_PROXY", "")
 os.makedirs(f"{root}/public/audio", exist_ok=True)
 
@@ -28,16 +28,21 @@ def split_phrases(text, a, b, maxlen=44):
 subs = {}
 for s in scenes:
     base = f"{root}/public/audio/vo-{s['id']:02d}"
-    cmd = [exe, "--voice", "id-ID-ArdiNeural", f"--rate={rate}", f"--pitch={pitch}", "--text", s["spoken"], "--write-media", base + ".mp3", "--write-subtitles", base + ".vtt"]
+    cmd = [exe, "--voice", "en-US-AndrewNeural", f"--rate={rate}", f"--pitch={pitch}", "--text", s["spoken"], "--write-media", base + ".mp3", "--write-subtitles", base + ".vtt"]
     if proxy: cmd[1:1] = ["--proxy", proxy]
     subprocess.run(cmd, check=True)
-    cues = []
+    tts = []
     for blk in open(base + ".vtt", encoding="utf8").read().strip().split("\n\n"):
         lines = blk.strip().split("\n")
         if len(lines) < 3 or "-->" not in lines[1]: continue
-        a, b = [secs(x.strip()) for x in lines[1].split("-->")]
-        text = " ".join(lines[2:]).replace("Furni Share", "FURNISHARE")
-        cues += split_phrases(text, a, b)
+        x, y = [secs(v.strip()) for v in lines[1].split("-->")]
+        tts.append((x, y))
+    cues, k = [], 0
+    for en, idn in s["pairs"]:
+        n = len(re.findall(r"[.!?]+(?:\s|$)", en)) or 1
+        win = tts[k:k + n]; k += n
+        if not win: win = [tts[-1]]
+        cues += split_phrases(idn, win[0][0], win[-1][1])
     os.remove(base + ".vtt")
     subs[s["id"]] = [{"text": t, "from": round(a, 3), "to": round(b, 3)} for t, a, b in cues]
     print("wrote", base, len(cues), "cues")

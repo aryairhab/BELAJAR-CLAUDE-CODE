@@ -2,64 +2,146 @@
   {
     "id": 1,
     "vo": "Opening a cafe, a bakery or a restaurant takes more than a good idea. Tables, chairs, ovens, espresso machines. The equipment alone can cost a fortune.",
-    "spoken": "Mau buka kafe, toko roti, atau restoran? Butuh lebih dari sekadar ide! Meja, kursi, oven, mesin espresso. Peralatannya saja bisa bikin kantong jebol!",
-    "sub": "Membuka kafe, toko roti, atau restoran butuh lebih dari sekadar ide. Meja, kursi, oven, mesin espresso. Peralatannya saja bisa sangat mahal.",
-    "spokenEn": "Opening a cafe, a bakery or a restaurant takes more than a good idea. Tables, chairs, ovens, espresso machines. The equipment alone can cost a fortune."
+    "spoken": "Opening a cafe, a bakery or a restaurant takes more than a great idea! Tables, chairs, ovens, espresso machines. The equipment alone can cost a fortune!",
+    "sub": "Membuka kafe, toko roti, atau restoran butuh lebih dari sekadar ide! Meja, kursi, oven, mesin espresso. Peralatannya saja bisa bikin kantong jebol!",
+    "spokenEn": "Opening a cafe, a bakery or a restaurant takes more than a good idea. Tables, chairs, ovens, espresso machines. The equipment alone can cost a fortune.",
+    "pairs": [
+      [
+        "Opening a cafe, a bakery or a restaurant takes more than a great idea!",
+        "Membuka kafe, toko roti, atau restoran butuh lebih dari sekadar ide!"
+      ],
+      [
+        "Tables, chairs, ovens, espresso machines.",
+        "Meja, kursi, oven, mesin espresso."
+      ],
+      [
+        "The equipment alone can cost a fortune!",
+        "Peralatannya saja bisa bikin kantong jebol!"
+      ]
+    ]
   },
   {
     "id": 2,
     "vo": "Meanwhile, perfectly good furniture and equipment sit unused.",
-    "spoken": "Padahal di luar sana, banyak furnitur dan peralatan bagus yang menganggur!",
-    "sub": "Sementara itu, furnitur dan peralatan yang masih bagus menganggur tak terpakai.",
-    "spokenEn": "Meanwhile, perfectly good furniture and equipment sit unused."
+    "spoken": "Meanwhile, perfectly good furniture and equipment are sitting unused!",
+    "sub": "Padahal di luar sana, banyak furnitur dan peralatan bagus yang menganggur!",
+    "spokenEn": "Meanwhile, perfectly good furniture and equipment sit unused.",
+    "pairs": [
+      [
+        "Meanwhile, perfectly good furniture and equipment are sitting unused!",
+        "Padahal di luar sana, banyak furnitur dan peralatan bagus yang menganggur!"
+      ]
+    ]
   },
   {
     "id": 3,
     "vo": "Meet FURNISHARE. One platform connecting businesses that need equipment with owners who have it.",
-    "spoken": "Kenalkan Furni Share! Satu platform yang mempertemukan bisnis yang butuh peralatan, dengan pemilik yang punya!",
-    "sub": "Kenalkan FURNISHARE. Satu platform yang mempertemukan bisnis yang butuh peralatan dengan pemilik yang punya.",
-    "spokenEn": "Meet Furni Share. One platform connecting businesses that need equipment, with owners who have it."
+    "spoken": "Meet Furni Share! One platform connecting businesses that need equipment with owners who have it!",
+    "sub": "Kenalkan FURNISHARE! Satu platform yang mempertemukan bisnis yang butuh peralatan dengan pemilik yang punya!",
+    "spokenEn": "Meet Furni Share. One platform connecting businesses that need equipment, with owners who have it.",
+    "pairs": [
+      [
+        "Meet Furni Share!",
+        "Kenalkan FURNISHARE!"
+      ],
+      [
+        "One platform connecting businesses that need equipment with owners who have it!",
+        "Satu platform yang mempertemukan bisnis yang butuh peralatan dengan pemilik yang punya!"
+      ]
+    ]
   },
   {
     "id": 4,
     "vo": "Pick your business type, coffee shop, bakery, restaurant or tenant, for recommendations. Or browse the full catalog.",
-    "spoken": "Pilih jenis bisnis Anda, dapat rekomendasi. Atau langsung jelajahi seluruh katalog!",
-    "sub": "Pilih jenis bisnis Anda untuk mendapat rekomendasi, atau jelajahi seluruh katalog.",
-    "spokenEn": "Pick your business type, coffee shop, bakery, restaurant or tenant, for recommendations. Or browse the full catalog."
+    "spoken": "Pick your business type to get recommendations. Or browse the full catalog!",
+    "sub": "Pilih jenis bisnis Anda, dapat rekomendasi. Atau langsung jelajahi seluruh katalog!",
+    "spokenEn": "Pick your business type, coffee shop, bakery, restaurant or tenant, for recommendations. Or browse the full catalog.",
+    "pairs": [
+      [
+        "Pick your business type to get recommendations.",
+        "Pilih jenis bisnis Anda, dapat rekomendasi."
+      ],
+      [
+        "Or browse the full catalog!",
+        "Atau langsung jelajahi seluruh katalog!"
+      ]
+    ]
   },
   {
     "id": 5,
     "vo": "Choose your products, quantity and how long you need them.",
-    "spoken": "Pilih produk, tentukan jumlah dan durasi sewa. Mudah!",
-    "sub": "Pilih produk, jumlah, dan berapa lama Anda membutuhkannya.",
-    "spokenEn": "Choose your products, quantity, and how long you need them."
+    "spoken": "Choose your products, quantity and rental duration. Easy!",
+    "sub": "Pilih produk, tentukan jumlah dan durasi sewa. Mudah!",
+    "spokenEn": "Choose your products, quantity, and how long you need them.",
+    "pairs": [
+      [
+        "Choose your products, quantity and rental duration. Easy!",
+        "Pilih produk, tentukan jumlah dan durasi sewa. Mudah!"
+      ]
+    ]
   },
   {
     "id": 6,
     "vo": "Send a request. No payment yet. Our team confirms availability with you on WhatsApp.",
-    "spoken": "Kirim permintaan. Belum ada pembayaran! Tim kami konfirmasi ketersediaan lewat WhatsApp.",
-    "sub": "Kirim permintaan. Belum ada pembayaran. Tim kami mengonfirmasi ketersediaan lewat WhatsApp.",
-    "spokenEn": "Send a request. No payment yet. Our team confirms availability with you on WhatsApp."
+    "spoken": "Send a request. No payment yet! Our team confirms availability with you on WhatsApp.",
+    "sub": "Kirim permintaan. Belum ada pembayaran! Tim kami konfirmasi ketersediaan lewat WhatsApp.",
+    "spokenEn": "Send a request. No payment yet. Our team confirms availability with you on WhatsApp.",
+    "pairs": [
+      [
+        "Send a request. No payment yet!",
+        "Kirim permintaan. Belum ada pembayaran!"
+      ],
+      [
+        "Our team confirms availability with you on WhatsApp.",
+        "Tim kami konfirmasi ketersediaan lewat WhatsApp."
+      ]
+    ]
   },
   {
     "id": 7,
     "vo": "Delivered, inspected, approved. You pay only after you approve the condition.",
-    "spoken": "Barang diantar, diperiksa, disetujui. Bayar hanya setelah Anda setuju dengan kondisinya!",
-    "sub": "Diantar, diperiksa, disetujui. Anda membayar hanya setelah menyetujui kondisinya.",
-    "spokenEn": "Delivered, inspected, approved. You pay only after you approve the condition."
+    "spoken": "Delivered, inspected, approved. You pay only after you approve the condition!",
+    "sub": "Barang diantar, diperiksa, disetujui. Bayar hanya setelah Anda setuju dengan kondisinya!",
+    "spokenEn": "Delivered, inspected, approved. You pay only after you approve the condition.",
+    "pairs": [
+      [
+        "Delivered, inspected, approved.",
+        "Barang diantar, diperiksa, disetujui."
+      ],
+      [
+        "You pay only after you approve the condition!",
+        "Bayar hanya setelah Anda setuju dengan kondisinya!"
+      ]
+    ]
   },
   {
     "id": 8,
     "vo": "Got idle equipment? Consign it. We verify, inspect in person and agree on terms before anything is picked up.",
-    "spoken": "Punya peralatan menganggur? Titipkan! Kami verifikasi, periksa langsung, dan sepakati syaratnya sebelum apa pun dijemput.",
-    "sub": "Punya peralatan menganggur? Titipkan. Kami verifikasi, periksa langsung, dan sepakati syaratnya sebelum apa pun dijemput.",
-    "spokenEn": "Got idle equipment? Consign it. We verify, inspect in person, and agree on terms before anything is picked up."
+    "spoken": "Got idle equipment? Consign it! We verify, inspect in person, and agree on terms before anything is picked up.",
+    "sub": "Punya peralatan menganggur? Titipkan! Kami verifikasi, periksa langsung, dan sepakati syaratnya sebelum apa pun dijemput.",
+    "spokenEn": "Got idle equipment? Consign it. We verify, inspect in person, and agree on terms before anything is picked up.",
+    "pairs": [
+      [
+        "Got idle equipment? Consign it!",
+        "Punya peralatan menganggur? Titipkan!"
+      ],
+      [
+        "We verify, inspect in person, and agree on terms before anything is picked up.",
+        "Kami verifikasi, periksa langsung, dan sepakati syaratnya sebelum apa pun dijemput."
+      ]
+    ]
   },
   {
     "id": 9,
     "vo": "FURNISHARE. Rent smarter. Share more.",
-    "spoken": "Furni Share! Sewa lebih cerdas. Berbagi lebih banyak!",
-    "sub": "FURNISHARE. Sewa lebih cerdas. Berbagi lebih banyak.",
-    "spokenEn": "Furni Share. Rent smarter. Share more."
+    "spoken": "Furni Share! Rent smarter. Share more!",
+    "sub": "FURNISHARE! Sewa lebih cerdas. Berbagi lebih banyak!",
+    "spokenEn": "Furni Share. Rent smarter. Share more.",
+    "pairs": [
+      [
+        "Furni Share! Rent smarter. Share more!",
+        "FURNISHARE! Sewa lebih cerdas. Berbagi lebih banyak!"
+      ]
+    ]
   }
 ]
