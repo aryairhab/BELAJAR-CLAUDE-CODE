@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Sewa furnitur dan peralatan komersial untuk Coffee Shop, Bakery, Restoran, dan F&B Tenant. Titip Sewa dan Titip Jual untuk pemilik aset.",
 };
 
-export const viewport: Viewport = { themeColor: "#F1EEE7", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#131517", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

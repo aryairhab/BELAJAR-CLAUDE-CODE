@@ -7,11 +7,11 @@ import { nav } from "@/lib/site";
 import { useRentalList } from "@/components/RentalListProvider";
 import { Close, List, Menu } from "@/components/ui/Icons";
 
-export function Logo({ dark = false }: { dark?: boolean }) {
+export function Logo() {
   return (
     <span className="inline-flex items-center gap-2 text-[19px] font-bold tracking-tight">
-      <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-md bg-orange text-obsidian text-[17px] font-extrabold">F</span>
-      <span className={dark ? "text-soft" : "text-obsidian"}>FURNISHARE</span>
+      <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-md bg-orange text-[#17191B] text-[17px] font-extrabold">F</span>
+      <span className={"text-obsidian"}>FURNISHARE</span>
     </span>
   );
 }
@@ -43,7 +43,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-soft/95 backdrop-blur-sm">
-      <a href="#konten" className="sr-only-focusable fixed left-3 top-3 z-50 rounded-md bg-obsidian px-4 py-2 text-soft">Lewati ke konten</a>
+      <a href="#konten" className="sr-only-focusable fixed left-3 top-3 z-50 rounded-md bg-orange px-4 py-2 text-[#17191B]">Lewati ke konten</a>
       <div className="container-site flex h-[68px] items-center justify-between gap-6">
         <Link href="/" aria-label="FURNISHARE, ke beranda"><Logo /></Link>
 

@@ -22,7 +22,7 @@ export function BusinessNeeds() {
               <li key={b.slug}>
                 <Link href={`/sewa?kebutuhan=${b.slug}`}
                   className="card group flex h-full flex-col p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-obsidian hover:shadow-lift">
-                  <span className="grid h-12 w-12 place-items-center rounded-md bg-obsidian text-orange"><Icon width={24} height={24} /></span>
+                  <span className="grid h-12 w-12 place-items-center rounded-md bg-sand text-orange"><Icon width={24} height={24} /></span>
                   <h3 className="mt-5 text-[22px]">{b.name}</h3>
                   <p className="mt-2 text-[15px] text-muted">{b.description}</p>
                   <p className="mt-auto flex items-center justify-between pt-6 text-[14px] font-semibold">

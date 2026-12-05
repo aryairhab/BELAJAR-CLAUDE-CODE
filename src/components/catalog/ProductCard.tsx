@@ -13,7 +13,7 @@ export function ProductCard({ product, recommended = false }: { product: Product
         <ProductVisual kind={product.kind} label={product.name} className="transition-transform duration-500 group-hover:scale-[1.03]" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           <DemoBadge>Demo · ilustrasi</DemoBadge>
-          {recommended && <span className="badge bg-orange text-obsidian">Rekomendasi</span>}
+          {recommended && <span className="badge bg-orange text-[#17191B]">Rekomendasi</span>}
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">

@@ -103,7 +103,7 @@ export function CatalogView() {
       </div>
 
       {biz && (
-        <div role="status" className="mt-6 flex flex-col gap-3 rounded-lg border border-obsidian bg-obsidian p-5 text-soft sm:flex-row sm:items-center sm:justify-between">
+        <div role="status" className="mt-6 flex flex-col gap-3 rounded-lg border border-line bg-deep p-5 text-obsidian sm:flex-row sm:items-center sm:justify-between">
           <div className="flex gap-3">
             <Info className="mt-0.5 shrink-0 text-orange" />
             <p className="text-[15px]">
@@ -112,9 +112,9 @@ export function CatalogView() {
                 : <>Menampilkan <strong>rekomendasi untuk {biz.name}</strong>. Ini bukan paket tetap: Anda bebas menambah produk lain dari semua kategori.</>}
             </p>
           </div>
-          <div className="flex shrink-0 gap-2 on-dark">
+          <div className="flex shrink-0 gap-2">
             <Button size="sm" variant="outline" onClick={() => push({ semua: !query.semua })}>{query.semua ? "Hanya rekomendasi" : "Tampilkan semua produk"}</Button>
-            <Button size="sm" variant="ghost" className="text-soft hover:!bg-white/10" onClick={() => push({ kebutuhan: "", semua: false })} aria-label="Hapus pilihan kebutuhan bisnis"><Close width={18} height={18} /></Button>
+            <Button size="sm" variant="ghost"  onClick={() => push({ kebutuhan: "", semua: false })} aria-label="Hapus pilihan kebutuhan bisnis"><Close width={18} height={18} /></Button>
           </div>
         </div>
       )}
@@ -142,7 +142,7 @@ export function CatalogView() {
 
       {drawer && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filter produk">
-          <div className="absolute inset-0 bg-obsidian/60" onClick={() => setDrawer(false)} />
+          <div className="absolute inset-0 bg-black/70" onClick={() => setDrawer(false)} />
           <div className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-xl bg-soft p-6 shadow-lift">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-[20px]">Filter</h2>

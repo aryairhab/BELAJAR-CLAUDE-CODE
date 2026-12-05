@@ -23,7 +23,7 @@ export default function TitipAsetPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
             <div className="card p-6"><h2 className="text-[22px]">Titip Sewa</h2><p className="mt-2 text-[14.5px] text-muted">Aset Anda disewakan kepada pelaku usaha F&amp;B. Pemilik menerima bagiannya sesuai perjanjian setelah transaksi sewa.</p></div>
             <div className="card p-6"><h2 className="text-[22px]">Titip Jual</h2><p className="mt-2 text-[14.5px] text-muted">Aset Anda dijual melalui FURNISHARE. Pemilik menerima hasil penjualan sesuai perjanjian setelah transaksi.</p></div>
-            <p className="rounded-lg border border-obsidian bg-obsidian p-5 text-[14.5px] text-soft sm:col-span-2">
+            <p className="rounded-lg border border-line bg-deep p-5 text-[14.5px] text-obsidian sm:col-span-2">
               <strong className="text-orange">Belum ditetapkan:</strong> persentase bagi hasil, komisi, tanggung jawab perawatan dan penyimpanan akan
               dibahas dan disepakati tertulis, bukan ditentukan di formulir ini.
             </p>

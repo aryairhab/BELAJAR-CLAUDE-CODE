@@ -8,26 +8,28 @@
 @theme {
   /* Locked brand */
   --color-orange: #ff7900;
-  --color-obsidian: #17191b;
-  --color-soft: #f1eee7;
 
-  /* Supporting neutrals & accessible variants */
-  --color-orange-ink: #a64800; /* orange for TEXT on light surfaces (>=5:1) */
-  --color-orange-tint: #ffe6d1; /* soft orange surface */
-  --color-paper: #faf8f3; /* raised surface on soft white */
-  --color-sand: #e6e1d4; /* image wells, subtle fills */
-  --color-line: #d6d0c1; /* borders */
-  --color-muted: #5b5f62; /* secondary text (>=5.5:1 on soft) */
-  --color-obsidian-2: #24272a; /* raised dark surface */
-  --color-on-dark-muted: #b9bcbe; /* secondary text on obsidian */
+  /* DARK THEME. Token names are kept from the light design for continuity:
+     "obsidian" is now the foreground ink (Soft White #F1EEE7) and "soft" the dark canvas
+     (Obsidian-based). Brand hexes #17191B / #F1EEE7 / #FF7900 are all still used. */
+  --color-obsidian: #f1eee7; /* foreground ink (Soft White) */
+  --color-soft: #131517; /* page canvas */
+  --color-deep: #0b0c0d; /* deepest sections: footer, process, admin bar */
+  --color-paper: #1b1e21; /* raised surface / cards */
+  --color-sand: #272b2f; /* wells, subtle fills */
+  --color-line: #34393e; /* borders */
+  --color-muted: #a7abaf; /* secondary text (>=7:1 on canvas) */
+  --color-orange-ink: #ff9a45; /* orange used as TEXT on dark (>=8:1) */
+  --color-orange-tint: #3a2410; /* orange-tinted surface */
+  --color-on-dark-muted: #a7abaf;
 
-  /* Status (never rely on colour alone — always paired with text/icon) */
-  --color-ok: #1f6b3a;
-  --color-ok-tint: #dcefe2;
-  --color-warn: #8a5a00;
-  --color-warn-tint: #fbebc8;
-  --color-danger: #a3281d;
-  --color-danger-tint: #f7dcd8;
+  /* Status (always paired with text/icon) */
+  --color-ok: #7fd69c;
+  --color-ok-tint: #153123;
+  --color-warn: #f0c24f;
+  --color-warn-tint: #36290c;
+  --color-danger: #ff8f84;
+  --color-danger-tint: #3b1714;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -37,14 +39,14 @@
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-xl: 24px;
-  --shadow-card: 0 1px 2px rgb(23 25 27 / 0.06), 0 4px 16px rgb(23 25 27 / 0.05);
-  --shadow-lift: 0 2px 4px rgb(23 25 27 / 0.08), 0 12px 32px rgb(23 25 27 / 0.1);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 14px 36px rgb(0 0 0 / 0.5);
 
   --container-site: 1240px;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
@@ -72,14 +74,10 @@ h1, h2, h3, h4 {
   outline-offset: 3px;
   border-radius: 4px;
 }
-.on-dark :focus-visible,
-.on-dark:focus-visible {
-  outline-color: var(--color-orange);
-}
 
 ::selection {
   background: var(--color-orange);
-  color: var(--color-obsidian);
+  color: #17191b;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -111,7 +109,7 @@ h1, h2, h3, h4 {
     text-transform: uppercase;
     color: var(--color-orange-ink);
   }
-  .on-dark .eyebrow { color: var(--color-orange); }
+  
 
   /* Buttons */
   .btn {
@@ -136,18 +134,16 @@ h1, h2, h3, h4 {
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   .btn-sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
 
-  .btn-primary { background: var(--color-orange); color: var(--color-obsidian); }
-  .btn-primary:hover:not(:disabled) { background: #ff8e26; }
+  .btn-primary { background: var(--color-orange); color: #17191b; }
+  .btn-primary:hover:not(:disabled) { background: #ff9a3d; }
   .btn-secondary { background: var(--color-obsidian); color: var(--color-soft); }
-  .btn-secondary:hover:not(:disabled) { background: var(--color-obsidian-2); }
+  .btn-secondary:hover:not(:disabled) { background: #fff; }
   .btn-outline { background: transparent; color: var(--color-obsidian); border-color: var(--color-obsidian); }
   .btn-outline:hover:not(:disabled) { background: var(--color-obsidian); color: var(--color-soft); }
-  .on-dark .btn-outline { color: var(--color-soft); border-color: var(--color-soft); }
-  .on-dark .btn-outline:hover:not(:disabled) { background: var(--color-soft); color: var(--color-obsidian); }
   .btn-ghost { background: transparent; color: var(--color-obsidian); padding-inline: 12px; }
-  .btn-ghost:hover:not(:disabled) { background: rgb(23 25 27 / 0.07); }
-  .btn-danger { background: var(--color-danger); color: #fff; }
-  .btn-danger:hover:not(:disabled) { background: #8a2018; }
+  .btn-ghost:hover:not(:disabled) { background: rgb(255 255 255 / 0.08); }
+  .btn-danger { background: #b3261e; color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: #cf3a30; }
 
   .btn[data-loading="true"] { position: relative; pointer-events: none; }
   .spinner {
@@ -173,9 +169,9 @@ h1, h2, h3, h4 {
     transition: border-color 160ms ease, box-shadow 160ms ease;
   }
   textarea.input { min-height: 112px; resize: vertical; }
-  .input::placeholder { color: #80848a; }
-  .input:hover { border-color: #b3ac9a; }
-  .input:focus { outline: none; border-color: var(--color-obsidian); box-shadow: 0 0 0 3px rgb(255 121 0 / 0.45); }
+  .input::placeholder { color: #7d8187; }
+  .input:hover { border-color: #5a6066; }
+  .input:focus { outline: none; border-color: var(--color-obsidian); box-shadow: 0 0 0 3px rgb(255 121 0 / 0.55); }
   .input[aria-invalid="true"] { border-color: var(--color-danger); }
 
   .card {
@@ -190,7 +186,7 @@ h1, h2, h3, h4 {
     font-size: 12px; font-weight: 650; line-height: 1.3;
     border: 1px solid transparent;
   }
-  .badge-demo { background: var(--color-obsidian); color: var(--color-soft); }
+  .badge-demo { background: var(--color-obsidian); color: #17191b; }
   .badge-ok { background: var(--color-ok-tint); color: var(--color-ok); }
   .badge-warn { background: var(--color-warn-tint); color: var(--color-warn); }
   .badge-danger { background: var(--color-danger-tint); color: var(--color-danger); }

@@ -13,7 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const store = await getStore();
   return (
     <div>
-      <div className="on-dark bg-obsidian text-soft">
+      <div className="border-b border-line bg-deep text-obsidian">
         <div className="container-site flex flex-wrap items-center justify-between gap-3 py-3">
           <nav aria-label="Navigasi admin" className="flex flex-wrap items-center gap-1 text-[14px] font-semibold">
             <span className="mr-3 text-orange">ADMIN</span>

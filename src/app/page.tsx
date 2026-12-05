@@ -114,16 +114,16 @@ export default function HomePage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section aria-labelledby="alur" className="section on-dark bg-obsidian text-soft">
+      <section aria-labelledby="alur" className="section bg-deep text-obsidian">
         <div className="container-site">
           <div className="max-w-2xl">
             <p className="eyebrow mb-3">Cara kerja</p>
             <h2 id="alur" className="text-[30px] sm:text-[36px]">Dari pilih produk sampai sewa aktif</h2>
             <p className="mt-4 text-[17px] text-on-dark-muted">Pengajuan tidak memerlukan pembayaran. Anda membayar hanya setelah produk diantar dan Anda menyetujuinya.</p>
           </div>
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/15 bg-white/15 md:grid-cols-5">
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-5">
             {renterSteps.map((s) => (
-              <li key={s.n} className="bg-obsidian p-6">
+              <li key={s.n} className="bg-deep p-6">
                 <span className="text-[13px] font-bold text-orange">{s.n}</span>
                 <h3 className="mt-3 text-[18px]">{s.t}</h3>
                 <p className="mt-2 text-[14.5px] text-on-dark-muted">{s.d}</p>
@@ -176,7 +176,7 @@ export default function HomePage() {
                 <p className="mt-2 text-[14.5px] text-muted">{x.d}</p>
               </li>
             ))}
-            <li className="rounded-lg border border-obsidian bg-obsidian p-6 text-soft sm:col-span-2">
+            <li className="rounded-lg border border-line bg-deep p-6 text-obsidian sm:col-span-2">
               <p className="text-[14.5px]"><strong className="text-orange">Penting:</strong> mengirim formulir bukan berarti aset diterima. Inspeksi fisik dan perjanjian wajib sebelum aset diambil atau ditayangkan.</p>
             </li>
           </ul>

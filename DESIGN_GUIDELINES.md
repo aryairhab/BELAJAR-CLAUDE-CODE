@@ -176,3 +176,8 @@ and status messaging that does not rely on color alone.
 - **Imagery:** consistent 4:3 wells; current visuals are line-art illustrations with a "Demo · ilustrasi" badge. Replace with verified product photos only.
 - **Motion:** 160–420ms transitions; `prefers-reduced-motion` disables them.
 - **Accessibility:** skip link, landmarks, `aria-current`, `aria-live` for results/status, keyboard-operable menu and drawer (Esc closes menu), status never colour-only.
+
+## 12. Dark theme (current default)
+
+Requested by the project owner: the site uses a dark ambience. Brand colours are unchanged; Obsidian `#17191B` family is the canvas, Soft White `#F1EEE7` is the text colour, Electric Orange remains the CTA.
+For continuity the token names were kept, so in `globals.css`: `obsidian` = foreground ink (`#F1EEE7`), `soft` = canvas (`#131517`), `deep` = deepest sections (`#0B0C0D`), `paper`/`sand`/`line` = raised surfaces and borders. Orange text uses `orange-ink` (`#FF9A45`). Buttons on orange use fixed `#17191B` text. Product illustrations stay on light wells so they read like studio shots. The light theme is the earlier palette in §11 and can be restored by reverting the token block.
