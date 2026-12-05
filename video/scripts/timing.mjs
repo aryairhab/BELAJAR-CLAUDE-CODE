@@ -1,0 +1,21 @@
+// Measure each narration file and derive beat-snapped scene lengths into src/timing.json.
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname } from "node:path";
+
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const FPS = 30, BAR = 60, LEAD = 12, TAIL = 18;
+const scenes = JSON.parse(readFileSync(`${root}/src/script.json`, "utf8"));
+let start = 0;
+const out = scenes.map((s) => {
+  const file = `${root}/public/audio/vo-${String(s.id).padStart(2, "0")}.mp3`;
+  const sec = parseFloat(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString());
+  const voFrames = Math.ceil(sec * FPS);
+  const durationFrames = Math.ceil((voFrames + LEAD + TAIL) / BAR) * BAR;
+  const row = { id: s.id, voFrames, voStart: LEAD, startFrame: start, durationFrames };
+  start += durationFrames;
+  return row;
+});
+writeFileSync(`${root}/src/timing.json`, JSON.stringify({ fps: FPS, scenes: out, totalFrames: start }, null, 2));
+console.log(out.map((r) => `${r.id}: vo ${r.voFrames}f -> ${r.durationFrames}f`).join("\n"), "\ntotal", start, "frames =", (start / FPS).toFixed(1), "s");

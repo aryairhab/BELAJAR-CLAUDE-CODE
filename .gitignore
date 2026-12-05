@@ -42,3 +42,7 @@ next-env.d.ts
 
 # local dev data store (demo mode)
 /.data/
+
+# motion video
+video/node_modules
+video/out
