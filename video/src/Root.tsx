@@ -1,13 +1,32 @@
-import { AbsoluteFill, Composition, Img, staticFile } from "remotion";
-import { brand } from "./brand";
+import { Composition, Series } from "remotion";
+import { Scene01Problem } from "./scenes/Scene01Problem";
+import { Scene02Idle } from "./scenes/Scene02Idle";
+import { Scene03Reveal } from "./scenes/Scene03Reveal";
+import { Scene04Needs } from "./scenes/Scene04Needs";
+import { Scene05Catalog } from "./scenes/Scene05Catalog";
+import { Scene06Request } from "./scenes/Scene06Request";
+import { Scene07Delivery } from "./scenes/Scene07Delivery";
+import { Scene08Owner } from "./scenes/Scene08Owner";
+import { Scene09Close } from "./scenes/Scene09Close";
+import { Mix } from "./Mix";
+import timing from "./timing.json";
 import "./fonts";
 
-const Placeholder = () => (
-  <AbsoluteFill style={{ background: brand.obsidian, alignItems: "center", justifyContent: "center" }}>
-    <Img src={staticFile("img/logo-wordmark.png")} style={{ width: 640 }} />
-  </AbsoluteFill>
+const scenes = [Scene01Problem, Scene02Idle, Scene03Reveal, Scene04Needs, Scene05Catalog, Scene06Request, Scene07Delivery, Scene08Owner, Scene09Close];
+
+const Furnishare: React.FC = () => (
+  <>
+  <Series>
+    {scenes.map((S, i) => (
+      <Series.Sequence key={i} durationInFrames={timing.scenes[i].durationFrames} name={`Scene ${i + 1}`}>
+        <S />
+      </Series.Sequence>
+    ))}
+  </Series>
+  <Mix />
+  </>
 );
 
 export const RemotionRoot = () => (
-  <Composition id="Furnishare" component={Placeholder} durationInFrames={90} fps={30} width={1920} height={1080} />
+  <Composition id="Furnishare" component={Furnishare} durationInFrames={timing.totalFrames} fps={30} width={1920} height={1080} />
 );
