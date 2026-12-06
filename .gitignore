@@ -49,3 +49,5 @@ video/out
 
 # mockup intermediates (regenerate with docs/mockup/shot.cjs)
 docs/mockup/*.png
+docs/mockup/out/
+docs/mockup/t/
