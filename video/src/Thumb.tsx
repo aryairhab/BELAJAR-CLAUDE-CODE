@@ -1,20 +1,21 @@
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { Audio } from "@remotion/media";
 import { brand } from "./brand";
 
-export const THUMB_FRAMES = 45;
+/** The cover is a single frame: Canva (and most players) show the first frame as the poster before Play. */
+export const THUMB_FRAMES = 1;
+const SETTLED = 30;
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** Cover card. `hold` freezes the animation at its settled state (used for the still export). */
 export const ThumbCard: React.FC<{ hold?: boolean }> = ({ hold }) => {
   const raw = useCurrentFrame();
-  const f = hold ? 30 : raw;
-  const bgScale = interpolate(f, [0, THUMB_FRAMES], [1.12, 1.0], clamp);
+  const f = hold ? SETTLED : raw;
+  const bgScale = interpolate(f, [0, 45], [1.12, 1.0], clamp);
   const logo = interpolate(f, [2, 16], [0, 1], { ...clamp, easing: ease });
   const head = interpolate(f, [8, 22], [0, 1], { ...clamp, easing: ease });
   const sub = interpolate(f, [16, 30], [0, 1], { ...clamp, easing: ease });
-  const out = hold ? 1 : interpolate(raw, [THUMB_FRAMES - 8, THUMB_FRAMES], [1, 0], { ...clamp, easing: Easing.bezier(0.4, 0, 0.6, 1) });
+  const out = 1;
   return (
     <AbsoluteFill style={{ background: brand.deep, overflow: "hidden" }}>
       <Img src={staticFile("img/hero.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${bgScale})`, filter: "blur(14px) saturate(1.1)", opacity: 0.9 }} />
@@ -36,11 +37,5 @@ export const ThumbCard: React.FC<{ hold?: boolean }> = ({ hold }) => {
   );
 };
 
-/** First 1.5 s of the video: the cover card with a soft low boom and a bell. */
-export const Thumb: React.FC = () => (
-  <>
-    <ThumbCard />
-    <Audio src={staticFile("audio/sfx-hit.wav")} volume={0.55} />
-    <Audio src={staticFile("audio/sfx-chime.wav")} volume={0.3} />
-  </>
-);
+/** First frame of the video: the settled cover card, silent. */
+export const Thumb: React.FC = () => <ThumbCard hold />;
