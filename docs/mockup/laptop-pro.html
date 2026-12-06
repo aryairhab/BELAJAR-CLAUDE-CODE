@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent;overflow:hidden;font-family:Montserrat,system-ui,sans-serif}
+#scene{position:absolute;left:0;top:0;perspective-origin:50% 50%}
+.anchor{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.world,.model,.deck,.lid,.ped{transform-style:preserve-3d;position:absolute;left:0;top:0;width:0;height:0}
+/* ---------- deck ---------- */
+.top{position:absolute;left:-1780px;top:0;width:3560px;height:2300px;transform-origin:50% 0;transform:rotateX(90deg);border-radius:34px 34px 110px 110px;
+  background:linear-gradient(180deg,#e6e8eb 0%,#cfd2d6 35%,#bfc2c7 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),inset 0 -8px 30px rgba(0,0,0,.12)}
+.well{position:absolute;left:236px;top:150px;width:3088px;height:1130px;border-radius:26px;background:#08090a;box-shadow:inset 0 0 0 3px #000,0 2px 0 rgba(255,255,255,.35)}
+.rows{position:absolute;inset:34px 28px;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:16px;flex:1}
+.row.fn{flex:.62}
+.k{flex:var(--u);display:grid;place-items:center;border-radius:15px;background:linear-gradient(180deg,#31343a 0%,#17181c 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.04),0 4px 0 #000;color:#aeb4bd;font-size:38px;font-weight:600;letter-spacing:.02em}
+.row.fn .k{font-size:26px}
+.grille{position:absolute;top:150px;width:200px;height:1130px;background:radial-gradient(circle,#6c7076 5px,transparent 6px) 0 0/26px 26px;opacity:.55}
+.pad{position:absolute;left:1030px;top:1450px;width:1500px;height:690px;border-radius:30px;background:linear-gradient(180deg,#d4d7db,#c3c6ca);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),inset 0 -5px 14px rgba(0,0,0,.14),0 0 0 2px rgba(0,0,0,.1)}
+.front{position:absolute;left:-1780px;top:0;width:3560px;height:72px;transform:translateZ(2300px);background:linear-gradient(180deg,#f2f3f5,#a9acb1 60%,#8b8e93);border-radius:0 0 110px 110px/0 0 60px 60px;box-shadow:inset 0 3px 0 rgba(255,255,255,.9)}
+.side{position:absolute;top:0;width:2300px;height:72px;transform-origin:0 0;transform:rotateY(-90deg);background:linear-gradient(180deg,#d9dbdf,#8b8e93)}
+.sl{left:-1780px}.sr{left:1780px}
+.bottom{position:absolute;left:-1780px;top:72px;width:3560px;height:2300px;transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(180deg,#9a9da2,#6c6f74)}
+/* ---------- lid ---------- */
+.lid{left:-1780px;top:-2258px;width:3560px;height:2258px;transform-origin:50% 100%}
+.face{position:absolute;inset:0;border-radius:70px 70px 24px 24px;backface-visibility:hidden}
+.fr{background:linear-gradient(180deg,#f0f1f3,#b4b7bc);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.blk{position:absolute;inset:11px;border-radius:60px 60px 16px 16px;background:#030304}
+.bz{position:absolute;left:44px;top:44px;width:3472px;height:2170px;border-radius:24px;background:#050506;overflow:hidden}
+.bz img{display:block;width:3472px;height:2170px}
+.gl{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 30%,transparent 46%)}
+.notch{position:absolute;left:1590px;top:44px;width:380px;height:64px;background:#030304;border-radius:0 0 28px 28px}
+.cam{position:absolute;left:1771px;top:62px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2f3b5e,#05060a 70%)}
+.bk{transform:rotateY(180deg) translateZ(26px);background:linear-gradient(160deg,#eceef0,#b2b5ba 60%,#989ba0);display:grid;place-items:center}
+.bk img{width:520px;filter:grayscale(1) brightness(.35) contrast(1.2);opacity:.55}
+.edge{position:absolute;background:linear-gradient(90deg,#e5e7ea,#9b9ea3)}
+.el,.er{top:0;width:26px;height:2258px;transform-origin:0 0;transform:rotateY(90deg)}
+.el{left:0}.er{left:3560px}
+/* ---------- pedestal ---------- */
+.pf,.pb,.pl,.pr,.pt{position:absolute;backface-visibility:visible}
+</style></head><body><div id="scene"><div class="anchor" id="anchor"><div class="world" id="world"><div class="model" id="model">
+ <div class="deck" id="deck">
+  <div class="top"><div class="grille" style="left:18px"></div><div class="grille" style="right:18px"></div><div class="well"><div class="rows" id="rows"></div></div><div class="pad"></div></div>
+  <div class="bottom"></div><div class="front"></div><div class="side sl"></div><div class="side sr"></div>
+ </div>
+ <div class="lid" id="lid">
+  <div class="face fr"><div class="blk"></div><div class="bz"><img id="scr"><div class="gl"></div></div><div class="notch"></div><div class="cam"></div></div>
+  <div class="face bk"><img src="logo-hd.png"></div>
+  <div class="edge el"></div><div class="edge er"></div>
+ </div>
+ <div class="ped" id="ped"></div>
+</div></div></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+const W=+q.get("w")||3840,H=+q.get("h")||2160, yaw=+q.get("yaw")||0, pitch=+q.get("pitch")||0, open=q.get("open")||"12", sc=+q.get("scale")||1;
+const persp=+q.get("persp")||20000, cx=+q.get("cx")||W/2, cy=+q.get("cy")||H/2, show=q.get("show")||"laptop", mx=+q.get("mx")||0, my=+q.get("my")||560, mz=+q.get("mz")||-1100;
+const px0=+q.get("px0")||-300, px1=+q.get("px1")||2500, pz0=+q.get("pz0")||-600, pz1=+q.get("pz1")||2900, ph=+q.get("ph")||7000;
+const sceneEl=document.getElementById("scene"); sceneEl.style.width=W+"px"; sceneEl.style.height=H+"px"; sceneEl.style.perspective=persp+"px";
+const an=document.getElementById("anchor"); an.style.left=cx+"px"; an.style.top=cy+"px";
+document.getElementById("world").style.transform=`rotateX(${pitch}deg) rotateY(${yaw}deg) scale(${sc})`;
+document.getElementById("model").style.transform=`translate3d(${mx}px,${my}px,${mz}px)`;
+document.getElementById("lid").style.transform=`rotateX(${open}deg)`;
+document.getElementById("scr").src=q.get("screen")||"screen-home.png";
+// keyboard
+const rowsDef=[
+ {fn:1,k:[["esc",1.4],...[..."F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12".split(" ")].map(x=>[x,1]),["",1],["",1.1]]},
+ {k:[..."`1234567890-=".split("").map(x=>[x,1]),["delete",1.5]]},
+ {k:[["tab",1.5],..."QWERTYUIOP[]".split("").map(x=>[x,1]),["\\",1]]},
+ {k:[["caps",1.75],..."ASDFGHJKL;'".split("").map(x=>[x,1]),["return",1.75]]},
+ {k:[["shift",2.25],..."ZXCVBNM,./".split("").map(x=>[x,1]),["shift",2.25]]},
+ {k:[["fn",1],["ctrl",1],["opt",1],["cmd",1.25],["",5],["cmd",1.25],["opt",1],["",1],["",1],["",1]]},
+];
+const rows=document.getElementById("rows");
+rowsDef.forEach(r=>{const d=document.createElement("div");d.className="row"+(r.fn?" fn":"");r.k.forEach(([t,u])=>{const k=document.createElement("div");k.className="k";k.style.setProperty("--u",u);k.textContent=t;d.appendChild(k)});rows.appendChild(d)});
+// pedestal
+const ped=document.getElementById("ped"), Wp=px1-px0, Dp=pz1-pz0, ty=72;
+const f=(cls,css,tf,bg)=>{const e=document.createElement("div");e.className=cls;e.style.cssText=css+";transform:"+tf+";background:"+bg;ped.appendChild(e)};
+f("pf",`left:${px0}px;top:${ty}px;width:${Wp}px;height:${ph}px`,`translateZ(${pz1}px)`,"linear-gradient(180deg,#141416 0%,#0b0b0c 40%,#050506 100%)");
+f("pr",`left:0;top:${ty}px;width:${Dp}px;height:${ph}px;transform-origin:0 0`,`translate3d(${px1}px,0,${pz0}px) rotateY(-90deg)`,"linear-gradient(90deg,#2c2d31 0%,#1b1c1f 100%)");
+f("pl",`left:0;top:${ty}px;width:${Dp}px;height:${ph}px;transform-origin:0 0`,`translate3d(${px0}px,0,${pz0}px) rotateY(-90deg)`,"linear-gradient(90deg,#0c0c0d,#050506)");
+f("pt",`left:0;top:${ty}px;width:${Wp}px;height:${Dp}px;transform-origin:0 0`,`translate3d(${px0}px,0,${pz0}px) rotateX(90deg)`,"linear-gradient(160deg,#35373c 0%,#1d1e21 55%,#121214 100%)");
+document.getElementById("deck").style.display=show==="ped"?"none":"";
+document.getElementById("lid").style.display=show==="ped"?"none":"";
+ped.style.display=show==="laptop"?"none":"";
+</script></body></html>
